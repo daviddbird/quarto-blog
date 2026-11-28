@@ -1,0 +1,124 @@
+---
+title: "Where is England's waste handled?"
+description: "Hexagon maps of waste received at permitted sites in England, by waste type."
+date: "2026-11-28"
+categories: [Python, geospatial, maps, public data]
+# image: thumbnail.png
+draft: true
+jupyter: python3
+execute:
+  warning: false
+---
+
+```{python}
+#| label: setup
+#| include: false
+import os, sys
+from pathlib import Path
+
+# find the repo root (the folder containing _quarto.yml), wherever Quarto runs from
+root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "_quarto.yml").exists())
+os.chdir(root)
+sys.path.append("src")
+
+from waste_operators.hexmap import site_waste, small_multiples, interactive_map
+
+bad_sites = bad_sites = ["EPR/ZP3433AQ", "EPR/DP3992FD", "EPR/CB3404XA", "EPR/XP3207PZ"]  # Whitehead Landfill: easting matches address, northing ~49 km out
+df = site_waste("ewc_chapter", exclude_epr=bad_sites)
+```
+
+## Summary
+
+TODO: 2 to 3 sentences, written last, after you have explored the map. For example:
+which waste types are received almost everywhere, which are concentrated in a few
+places, and one thing that surprised you.
+
+## What the map shows
+
+Each permitted waste site in England reports the tonnes of waste it receives. This map
+adds those tonnes up inside hexagons, one waste type at a time. Each hexagon covers
+roughly 250 square kilometres. A darker hexagon means more waste was received at
+sites inside it.
+
+It shows where waste is **received**, which is where the processing capacity is. It
+does not show where the waste came from. A city with a large transfer station will
+stand out even if its waste was collected somewhere else.
+
+## Explore the map
+
+Use the dropdown to change the waste type, and hover over a hexagon to see the tonnes
+and the number of site locations in it. Colours use a log scale, because a few very
+large sites would otherwise hide everything else. Each waste type has its own colour
+scale, so compare patterns between types, not shades.
+
+```{python}
+#| label: map
+interactive_map(df)
+```
+
+*Tonnes of waste received at permitted sites in England, 2025, by waste type (EWC chapter 19 excluded).*
+
+### All waste types at a glance
+
+```{python}
+#| label: fig-panels
+#| fig-cap: "The eight largest waste types, each on its own colour scale."
+small_multiples(df);
+```
+
+TODO: 3 to 4 sentences on what you notice. Check these against the maps before keeping
+them: which types are spread across the whole country, which cluster around particular
+regions, and where there are gaps.
+
+## Data and method
+
+- **Data:** Environment Agency 2025 Waste Data Interrogator, "Wastes received" (Version 2).
+- **Locations:** each site has an easting and northing on the British National Grid. I
+  converted these to latitude and longitude, and checked that a scatter plot of the
+  sites draws the outline of England.
+- **Hexagons:** sites are assigned to H3 hexagons at resolution 5, and tonnes are summed
+  for each waste type.
+- **Waste types:** European Waste Catalogue chapters, the top eight by tonnage.
+- **Scope:** EWC chapter 19 (waste and water treatment wastes) is excluded, as in my
+  [analysis of waste site operators](../waste-operators/index.qmd), because it is mostly
+  sewage sludge and the output of other treatment sites. Every site in scope had usable coordinates, so no tonnes were left off the map.
+- **Mobile plants and doubtful locations.** Mobile plants are left off the map because they have no fixed site: 117 permits and about 2.4 million tonnes (1.5% of the in-scope total). Nearly all of them (111 permits) share a single placeholder location in the sea off Cornwall, which I found by investigating a hexagon that contained no land. I also compared each remaining site's location with its postcode district. Fifteen sites (about 0.3% of the tonnage) were more than 25 km from the other sites in their district. I checked the three largest: [Whitehead Landfill's easting matched its address but its northing was about 49 km out, so I excluded it from the map; fill in the other two]. The other twelve are left in.
+
+## Data checks
+
+A map is only as good as the numbers under it, so I checked the data before drawing it. Several things looked wrong. None of them is proof of an error, but each was unusual enough that I handled it as set out below.
+
+| Check | What I found | What I did |
+|---|---|---|
+| Totals against the EA's own report | The removed-waste file (114,259,980 tonnes) matches the report exactly, including the totals by waste chapter, fate and destination region. [Received file: TODO.] | Nothing needed. |
+| A hexagon with no land in it | 111 mobile plant permits (2.3 million tonnes) share a placeholder location in the sea off Cornwall. Mobile plants have no fixed site. | Left all 117 mobile plants (2.4 million tonnes, 1.5% of the total) off the map. They are kept in my analysis of operators. |
+| Site locations against postcodes | 15 sites (about 0.3% of the tonnage) were more than 25 km from the other sites in their postcode district. | Checked the three largest. Whitehead Landfill's easting matched its address, but its northing was about 49 km out, so I excluded it. [Armoury Road and Recycled Asphalt Products: TODO.] The other twelve are left in. |
+| Unusually large sites | For each waste code I compared the biggest site with the total for that code and with the runner-up. Most large sites were what you would expect, such as effluent treatment works, ash disposal sites, cement works and a paper mill. | Looked at the two outliers below. |
+| Tamworth Borough Council transfer station | It reported 901,654 tonnes received, including 515,214 tonnes of street sweepings: 26% of everything reported under that waste code, and almost ten times the next largest site. For the roughly 80,000 households served by the [Lichfield and Tamworth joint waste service](https://www.lichfielddc.gov.uk/downloads/file/3200/joint-waste-business-plan---2026---2027), that is over six tonnes of street sweepings per household. The site reports removing 739,377 tonnes, and I could not find it in the 2024 data. | Excluded from the map. I could not tell whether this is a units error, a regional hub or something else. [Add: whether you asked the EA, and any reply.] |
+| Laurel House | It reported 384,800 tonnes of plastic packaging, 58% of the total for that waste code. | [TODO: say what you found, and what you did.] |
+
+In total, the exclusions remove [TODO]% of the tonnage in scope.
+
+### What these checks cannot do
+
+They look for sites that are unusual, not for every error. A wrong figure at a small site, or a wrong figure that happens to look plausible, would pass. I also did not check every value against a second source, so the exclusions are judgements, and I have listed them so they can be checked.
+
+## Limitations
+
+- **Received, not generated.** Waste often passes through several sites, so the tonnes
+  measure throughput at sites. They are not how much waste an area produces.
+- **Hexagon size changes the picture.** Smaller or shifted hexagons would group the
+  sites differently, and one large landfill or incinerator can dominate a hexagon.
+- **Colour scales differ between waste types**, so shades cannot be compared across
+  types.
+- **One year, permitted sites only.** The data covers 2025 and excludes exempt facilities.
+- **No names.** The map shows hexagons, not sites or operators.
+
+## Sources and licences
+
+- Waste data: [2025 Waste Data Interrogator](https://www.data.gov.uk/dataset/b90c23d6-3bf7-4e6d-9d7b-304dc2640c27/2025-waste-data-interrogator), Environment Agency, Version 2. © Environment Agency copyright. Used under the [Environment Agency Conditional Licence](https://www.gov.uk/government/publications/environment-agency-conditional-licence/environment-agency-conditional-licence).
+- Basemap: © CARTO, map data © OpenStreetMap contributors.
+
+This is my own analysis. The Environment Agency has not reviewed or endorsed it.
+
+Code: TODO link to the repository.
