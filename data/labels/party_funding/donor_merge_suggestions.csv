@@ -1,0 +1,1006 @@
+donor_key,merge_into,candidate_name,anchor_name,candidate_gbp,anchor_gbp,shared_parties,initials_conflict,group_size
+name:ind:michael farmer,name:ind:michael s farmer,michael farmer,michael s farmer,3979516.0,7164214.34,1,False,2
+name:ind:peter k hargreaves,name:ind:peter hargreaves,peter k hargreaves,peter hargreaves,2010000.0,6400000.0,0,False,2
+name:ind:david w harding,name:ind:david harding,david w harding,david harding,1727220.0,2299664.98,1,True,3
+name:ind:david j rowland,name:ind:david rowland,david j rowland,david rowland,1301148.0,5290515.52,2,False,2
+name:ind:andrew law,name:ind:andrew e law,andrew law,andrew e law,1261868.34,3667140.0,1,False,2
+name:ind:peter j wood,name:ind:peter wood,peter j wood,peter wood,1010000.0,1202300.0,1,False,2
+name:ind:john gore,name:ind:john e gore,john gore,john e gore,1000000.0,5606549.0,1,False,2
+name:ind:christopher c rokos,name:ind:christopher rokos,christopher c rokos,christopher rokos,994000.0,1137350.0,1,False,2
+name:ind:mark j bamford,name:ind:mark j c bamford,mark j bamford,mark j c bamford,983000.0,3161499.0,1,False,3
+name:ind:michael i freeman,name:ind:michael freeman,michael i freeman,michael freeman,927200.0,1071400.0,1,False,2
+name:ind:derek j webb,name:ind:derek webb,derek j webb,derek webb,897000.0,1437000.0,0,False,2
+name:ind:john d sainsbury,name:ind:john sainsbury,john d sainsbury,john sainsbury,850000.0,11762435.21,1,False,2
+name:ind:peter a cruddas,name:ind:peter cruddas,peter a cruddas,peter cruddas,808000.0,1884195.66,1,False,2
+name:ind:jeremy j hosking,name:ind:jeremy hosking,jeremy j hosking,jeremy hosking,681600.0,10273815.58,1,False,2
+name:ind:matthew a oakeshott,name:ind:matthew oakeshott,matthew a oakeshott,matthew oakeshott,622500.0,717250.0,0,False,2
+name:ind:john wheeler,name:ind:john s wheeler,john wheeler,john s wheeler,621459.0,3933300.9,0,True,3
+name:ind:david e brownlow,name:ind:david e d brownlow,david e brownlow,david e d brownlow,492554.66,1566605.69,1,False,3
+name:ind:ian r taylor,name:ind:ian taylor,ian r taylor,ian taylor,482500.0,914000.0,1,False,2
+name:ind:anthony h reeves,name:ind:anthony reeves,anthony h reeves,anthony reeves,400000.0,536012.0,1,False,2
+name:ind:richard c girling,name:ind:richard girling,richard c girling,richard girling,386060.0,536222.34,1,False,2
+name:ind:michael d bishop,name:ind:michael bishop,michael d bishop,michael bishop,360000.0,750000.0,1,False,2
+name:ind:hans a rausing,name:ind:hans rausing,hans a rausing,hans rausing,344000.0,439500.0,1,False,2
+name:ind:jeremy m isaacs,name:ind:jeremy isaacs,jeremy m isaacs,jeremy isaacs,338500.0,468000.0,1,False,2
+name:ind:john beckwith,name:ind:john l beckwith,john beckwith,john l beckwith,329160.0,870996.45,1,False,2
+name:ind:john cook,name:ind:john c cook,john cook,john c cook,326000.0,405307.06,1,False,2
+name:ind:john armitage,name:ind:john c armitage,john armitage,john c armitage,323990.0,3232500.0,1,False,2
+name:ind:lesley a jackson,name:ind:lesley jackson,lesley a jackson,lesley jackson,321560.0,593954.0,1,False,2
+name:ind:james d thomas,name:ind:james s thomas,james d thomas,james s thomas,307103.0,328845.0,1,True,3
+name:ind:ewan kirk,name:ind:ewan m kirk,ewan kirk,ewan m kirk,295000.0,352500.0,0,False,2
+name:ind:john p griffin,name:ind:john griffin,john p griffin,john griffin,271500.0,4058500.0,1,False,2
+name:ind:nicholas a c candy,name:ind:nicholas candy,nicholas a c candy,nicholas candy,270599.0,990000.0,0,False,2
+name:ind:andrew h scott,name:ind:andrew scott,andrew h scott,andrew scott,264332.0,287995.0,1,False,2
+name:ind:paul c strasburger,name:ind:paul strasburger,paul c strasburger,paul strasburger,263166.72,632373.68,1,False,2
+name:ind:john b h singer,name:ind:john b singer,john b h singer,john b singer,260000.0,337703.38,1,False,2
+name:ind:peter hall,name:ind:peter j hall,peter hall,peter j hall,257000.0,575040.0,0,False,2
+name:ind:michael davis,name:ind:michael l davis,michael davis,michael l davis,251000.0,5727449.47,1,False,2
+name:ind:fitriani hay,name:ind:fitriani h hay,fitriani hay,fitriani h hay,250000.0,1171200.0,0,False,2
+name:ind:ronald m cohen,name:ind:ronald cohen,ronald m cohen,ronald cohen,250000.0,2557000.0,1,False,2
+name:ind:stephen j catlin,name:ind:stephen j o catlin,stephen j catlin,stephen j o catlin,250000.0,262000.0,1,False,2
+name:ind:mark c samworth,name:ind:mark c c samworth,mark c samworth,mark c c samworth,245000.0,639999.04,1,False,3
+name:ind:david brownlow,name:ind:david e d brownlow,david brownlow,david e d brownlow,219500.0,1566605.69,1,False,3
+name:ind:jeremy knight adams,name:ind:jeremy g knight adams,jeremy knight adams,jeremy g knight adams,216900.0,504200.0,1,False,2
+name:ind:david g p lilley,name:ind:david lilley,david g p lilley,david lilley,208500.0,683400.0,1,False,2
+name:ind:bruce w ritchie,name:ind:bruce ritchie,bruce w ritchie,bruce ritchie,207500.0,211999.0,1,False,2
+name:ind:michael lynch,name:ind:michael r lynch,michael lynch,michael r lynch,200000.0,200500.0,0,False,2
+name:ind:david ross,name:ind:david p ross,david ross,david p ross,191403.48,1560160.0,1,True,4
+name:ind:jon moynihan,name:ind:jon p moynihan,jon moynihan,jon p moynihan,178445.48,270264.0,0,False,2
+name:ind:douglas w j shaw,name:ind:douglas shaw,douglas w j shaw,douglas shaw,172700.0,205000.0,1,False,2
+name:ind:barbara yerolemou,name:ind:barbara c yerolemou,barbara yerolemou,barbara c yerolemou,170630.0,298100.0,1,False,2
+name:ind:peter harris,name:ind:peter w harris,peter harris,peter w harris,166914.0,307918.75,0,False,2
+name:ind:christopher c harborne,name:ind:christopher harborne,christopher c harborne,christopher harborne,166388.0,28767616.76,0,False,3
+name:ind:edward wray,name:ind:edward j wray,edward wray,edward j wray,159600.0,200000.0,1,False,2
+name:ind:jonathan marland,name:ind:jonathan p marland,jonathan marland,jonathan p marland,157845.0,221943.67,1,False,2
+name:ind:mark bamford,name:ind:mark j c bamford,mark bamford,mark j c bamford,154494.94,3161499.0,0,False,3
+name:ind:simon ruddick,name:ind:simon b ruddick,simon ruddick,simon b ruddick,153433.22,300000.0,1,False,2
+name:ind:abduladem el mayet,name:ind:abduladem m el mayet,abduladem el mayet,abduladem m el mayet,150000.0,168000.0,1,False,2
+name:ind:alasdair locke,name:ind:alasdair j d locke,alasdair locke,alasdair j d locke,148500.0,1642662.24,1,False,3
+name:ind:duncan greenland,name:ind:duncan t greenland,duncan greenland,duncan t greenland,147438.41,260970.54,1,False,2
+name:ind:philip k c gibbs,name:ind:philip k gibbs,philip k c gibbs,philip k gibbs,146700.0,404631.24,1,False,3
+name:ind:matthew ferrey,name:ind:matthew r ferrey,matthew ferrey,matthew r ferrey,146000.0,691750.0,1,False,2
+name:ind:john james,name:ind:john e james,john james,john e james,141163.15,228600.0,0,True,3
+name:ind:roger gabb,name:ind:roger m gabb,roger gabb,roger m gabb,137600.0,684850.0,1,False,2
+name:ind:allen jackson,name:ind:allen r jackson,allen jackson,allen r jackson,135050.0,141600.0,1,False,2
+name:ind:malik n karim,name:ind:malik karim,malik n karim,malik karim,134793.03,1763297.03,1,False,2
+name:ind:paul r c marshall,name:ind:paul marshall,paul r c marshall,paul marshall,133578.78,843032.13,1,False,2
+name:ind:brian a roper,name:ind:brian roper,brian a roper,brian roper,130000.0,375675.85,1,False,2
+name:ind:charles wigoder,name:ind:charles f wigoder,charles wigoder,charles f wigoder,129400.0,350500.0,1,False,2
+name:ind:michael d daffey,name:ind:michael daffey,michael d daffey,michael daffey,125000.0,332500.0,1,False,2
+name:ind:michael slade,name:ind:michael e slade,michael slade,michael e slade,118999.0,672727.9,1,False,2
+name:ind:christopher c s harborne,name:ind:christopher harborne,christopher c s harborne,christopher harborne,112500.0,28767616.76,0,False,3
+name:ind:ramez f sousou,name:ind:ramez sousou,ramez f sousou,ramez sousou,108500.0,441700.0,1,False,2
+name:ind:andrew green,name:ind:andrew c green,andrew green,andrew c green,107500.0,1091550.0,0,True,3
+name:ind:simon l keswick,name:ind:simon keswick,simon l keswick,simon keswick,107500.0,416500.0,1,False,2
+name:ind:michael clare,name:ind:michael g clare,michael clare,michael g clare,105000.0,187000.0,1,False,2
+name:ind:stephen c fitzgerald,name:ind:stephen fitzgerald,stephen c fitzgerald,stephen fitzgerald,104000.0,193500.0,1,False,2
+name:ind:graham edwards,name:ind:graham h edwards,graham edwards,graham h edwards,103500.0,6082791.81,0,False,2
+name:ind:simon nuttall,name:ind:simon j nuttall,simon nuttall,simon j nuttall,102000.0,107000.0,1,False,2
+name:ind:john a frieda,name:ind:john frieda,john a frieda,john frieda,100915.0,439272.0,1,False,2
+name:ind:anthony h wilkinson,name:ind:anthony wilkinson,anthony h wilkinson,anthony wilkinson,100000.0,274045.55,1,False,2
+name:ind:anthony p bamford,name:ind:anthony bamford,anthony p bamford,anthony bamford,100000.0,181249.0,1,False,2
+name:ind:david c allen,name:ind:david allen,david c allen,david allen,100000.0,286737.0,1,True,3
+name:ind:david coldman,name:ind:david j coldman,david coldman,david j coldman,100000.0,848798.5,1,False,2
+name:ind:gareth d quarry,name:ind:gareth quarry,gareth d quarry,gareth quarry,100000.0,155000.0,0,False,2
+name:ind:j stuart wheeler,name:ind:stuart wheeler,j stuart wheeler,stuart wheeler,100000.0,1020952.09,1,False,2
+name:ind:malcolm healey,name:ind:malcolm s healey,malcolm healey,malcolm s healey,100000.0,3260000.0,1,False,2
+name:ind:michael glendonbrook,name:ind:michael d glendonbrook,michael glendonbrook,michael d glendonbrook,100000.0,1533000.0,0,False,2
+name:ind:michael platt,name:ind:michael e platt,michael platt,michael e platt,100000.0,125000.0,1,False,2
+name:ind:steven parkin,name:ind:steven n parkin,steven parkin,steven n parkin,100000.0,655000.0,1,False,2
+name:ind:joan edwards,name:ind:joan l b edwards,joan edwards,joan l b edwards,99423.0,420576.0,0,False,2
+name:ind:ali a mosawi,name:ind:ali mosawi,ali a mosawi,ali mosawi,97870.0,760000.0,0,False,2
+name:ind:roger carlsson,name:ind:roger e carlsson,roger carlsson,roger e carlsson,97000.0,304534.0,1,False,2
+name:ind:marit rausing,name:ind:marit m rausing,marit rausing,marit m rausing,96500.0,196000.0,1,False,2
+name:ind:henry n l keswick,name:ind:henry keswick,henry n l keswick,henry keswick,96250.0,925000.0,1,False,3
+name:ind:edward k eisler,name:ind:edward eisler,edward k eisler,edward eisler,95000.0,110000.0,1,False,2
+name:ind:roger b nagioff,name:ind:roger nagioff,roger b nagioff,roger nagioff,95000.0,554360.0,1,False,2
+name:ind:james diner,name:ind:james e diner,james diner,james e diner,92100.0,417000.0,1,False,2
+name:ind:glen r manchester,name:ind:glen manchester,glen r manchester,glen manchester,90500.0,115000.0,1,False,2
+name:ind:julian schild,name:ind:julian d schild,julian schild,julian d schild,90200.0,151114.32,1,False,2
+name:ind:julian m dunkerton,name:ind:julian dunkerton,julian m dunkerton,julian dunkerton,90000.0,340000.0,0,False,2
+name:ind:michael s bradfield,name:ind:michael bradfield,michael s bradfield,michael bradfield,86500.0,193500.0,1,False,2
+name:ind:david mowat,name:ind:david t mowat,david mowat,david t mowat,86462.29,87800.0,1,False,2
+name:ind:james lupton,name:ind:james r lupton,james lupton,james r lupton,85000.0,125000.0,1,False,2
+name:ind:michael wombwell,name:ind:michael a wombwell,michael wombwell,michael a wombwell,83863.6,208000.0,0,False,2
+name:ind:gordon phillips,name:ind:gordon h phillips,gordon phillips,gordon h phillips,83100.0,91786.0,1,False,2
+name:ind:john h lewis,name:ind:john lewis,john h lewis,john lewis,83000.0,86086.47,1,True,5
+name:ind:alasdair j locke,name:ind:alasdair j d locke,alasdair j locke,alasdair j d locke,82305.0,1642662.24,1,False,3
+name:ind:henry n keswick,name:ind:henry keswick,henry n keswick,henry keswick,82000.0,925000.0,1,False,3
+name:ind:christian levett,name:ind:christian c levett,christian levett,christian c levett,81000.0,275750.0,1,False,2
+name:ind:john nash,name:ind:john a s nash,john nash,john a s nash,81000.0,760555.0,1,False,2
+name:ind:ivor i braka,name:ind:ivor braka,ivor i braka,ivor braka,79124.63,123692.77,1,False,2
+name:ind:margaret a roper,name:ind:margaret roper,margaret a roper,margaret roper,75000.0,562962.0,1,False,2
+name:ind:mark r tyndall,name:ind:mark tyndall,mark r tyndall,mark tyndall,75000.0,100000.0,1,False,2
+name:ind:richard harpin,name:ind:richard d harpin,richard harpin,richard d harpin,75000.0,3792201.91,1,False,2
+name:ind:william richards,name:ind:william p richards,william richards,william p richards,75000.0,130000.0,0,False,2
+name:ind:philip c harris,name:ind:philip harris,philip c harris,philip harris,74988.13,1104955.47,1,False,2
+name:ind:malcolm j scott,name:ind:malcolm scott,malcolm j scott,malcolm scott,74000.0,868046.8,1,False,2
+name:ind:alan howard,name:ind:alan e howard,alan howard,alan e howard,73060.05,83000.0,0,False,2
+name:ind:christopher j sharples,name:ind:christopher sharples,christopher j sharples,christopher sharples,72000.0,91000.0,1,False,2
+name:ind:david stevens,name:ind:david g stevens,david stevens,david g stevens,71193.0,792745.0,1,False,2
+name:ind:andrew j cook,name:ind:andrew cook,andrew j cook,andrew cook,70800.0,186600.0,1,False,2
+name:ind:stephen massey,name:ind:stephen l massey,stephen massey,stephen l massey,70500.0,412700.0,1,False,2
+name:ind:edward g p sells,name:ind:edward a p sells,edward g p sells,edward a p sells,70000.0,110900.0,1,True,3
+name:ind:paul beecroft,name:ind:paul a beecroft,paul beecroft,paul a beecroft,70000.0,1407576.0,1,False,2
+name:ind:thomas r scott,name:ind:thomas scott,thomas r scott,thomas scott,70000.0,638320.0,1,False,2
+name:ind:michael p aiken,name:ind:michael aiken,michael p aiken,michael aiken,69750.0,206600.0,1,False,2
+name:ind:howard leigh,name:ind:howard d leigh,howard leigh,howard d leigh,69432.79,263223.38,1,False,2
+name:ind:carolyn ward,name:ind:carolyn j ward,carolyn ward,carolyn j ward,68937.7,138510.38,1,False,2
+name:ind:david c ross,name:ind:david p ross,david c ross,david p ross,68750.0,1560160.0,1,True,4
+name:ind:james williamson,name:ind:james h williamson,james williamson,james h williamson,67500.0,80000.0,0,False,2
+name:ind:zac goldsmith,name:ind:zac f goldsmith,zac goldsmith,zac f goldsmith,67262.81,160250.0,1,False,2
+name:ind:andrew s perloff,name:ind:andrew perloff,andrew s perloff,andrew perloff,67000.0,90000.0,0,False,2
+name:ind:daniel green,name:ind:daniel m green,daniel green,daniel m green,66500.0,428000.0,0,False,2
+name:ind:john j lewis,name:ind:john lewis,john j lewis,john lewis,65500.0,86086.47,1,True,5
+name:ind:james c miller,name:ind:james miller,james c miller,james miller,65492.0,87766.0,1,False,2
+name:ind:george t farmer,name:ind:george farmer,george t farmer,george farmer,65000.0,236500.0,1,False,2
+name:ind:john spurling,name:ind:john d spurling,john spurling,john d spurling,65000.0,107500.0,0,False,2
+name:ind:michael a spencer,name:ind:michael spencer,michael a spencer,michael spencer,65000.0,436539.59,1,False,2
+name:ind:richard oldfield,name:ind:richard j oldfield,richard oldfield,richard j oldfield,64900.0,430195.0,1,False,2
+name:ind:christopher c gent,name:ind:christopher gent,christopher c gent,christopher gent,64625.0,111500.0,1,False,2
+name:ind:oluwole kolade,name:ind:oluwole o kolade,oluwole kolade,oluwole o kolade,64000.0,1233542.0,0,False,2
+name:ind:joanna kenny,name:ind:joanna n kenny,joanna kenny,joanna n kenny,63770.8,125492.21,1,False,2
+name:ind:dominic johnson,name:ind:dominic r johnson,dominic johnson,dominic r johnson,63734.24,84919.62,1,False,2
+name:ind:ranbir suri,name:ind:ranbir s suri,ranbir suri,ranbir s suri,62860.0,98220.0,1,False,2
+name:ind:julian smith,name:ind:julian l smith,julian smith,julian l smith,60300.0,65000.0,1,False,2
+name:ind:ian mcveigh,name:ind:ian j mcveigh,ian mcveigh,ian j mcveigh,60000.0,195000.0,0,False,2
+name:ind:anna l rausing,name:ind:anna rausing,anna l rausing,anna rausing,58500.0,500000.0,0,False,2
+name:ind:fares fares,name:ind:fares i fares,fares fares,fares i fares,58500.0,180500.0,1,False,2
+name:ind:william hobhouse,name:ind:william a hobhouse,william hobhouse,william a hobhouse,56350.0,63000.0,0,False,2
+name:ind:david mayhew,name:ind:david l mayhew,david mayhew,david l mayhew,55000.0,679400.0,1,False,2
+name:ind:francis brooke,name:ind:francis g brooke,francis brooke,francis g brooke,54977.17,110000.0,1,False,3
+name:ind:frederick m forsyth,name:ind:frederick forsyth,frederick m forsyth,frederick forsyth,54000.0,76750.0,1,False,2
+name:ind:philip j brown,name:ind:philip brown,philip j brown,philip brown,53500.0,89441.09,1,False,2
+name:ind:angus j tulloch,name:ind:angus tulloch,angus j tulloch,angus tulloch,52500.0,155500.0,1,False,2
+name:ind:patrick evershed,name:ind:patrick r evershed,patrick evershed,patrick r evershed,50164.0,459140.47,1,False,2
+name:ind:andrew stewart,name:ind:andrew m stewart,andrew stewart,andrew m stewart,50000.0,50000.0,1,False,2
+name:ind:anthony fobel,name:ind:anthony p fobel,anthony fobel,anthony p fobel,50000.0,245000.0,1,False,2
+name:ind:christopher b wood,name:ind:christopher wood,christopher b wood,christopher wood,50000.0,708029.3,1,True,3
+name:ind:david r allen,name:ind:david allen,david r allen,david allen,50000.0,286737.0,1,True,3
+name:ind:edwina a herrmann,name:ind:edwina herrmann,edwina a herrmann,edwina herrmann,50000.0,129500.0,1,False,2
+name:ind:francis rothwell,name:ind:francis l rothwell,francis rothwell,francis l rothwell,50000.0,55000.0,1,False,2
+name:ind:james stunt,name:ind:james r stunt,james stunt,james r stunt,50000.0,130000.0,1,False,2
+name:ind:lionel e caplan,name:ind:lionel caplan,lionel e caplan,lionel caplan,50000.0,135360.0,1,False,2
+name:ind:mark burch,name:ind:mark l burch,mark burch,mark l burch,50000.0,199156.2,1,False,2
+name:ind:mark foster brown,name:ind:mark w foster brown,mark foster brown,mark w foster brown,50000.0,77500.0,1,False,2
+name:ind:mark samworth,name:ind:mark c c samworth,mark samworth,mark c c samworth,50000.0,639999.04,0,False,3
+name:ind:martin n calderbank,name:ind:martin calderbank,martin n calderbank,martin calderbank,50000.0,150000.0,0,False,2
+name:ind:randolph howard,name:ind:randolph h f howard,randolph howard,randolph h f howard,50000.0,53000.0,0,False,2
+name:ind:roger orf,name:ind:roger g orf,roger orf,roger g orf,50000.0,768345.0,0,False,2
+name:ind:ryan robson,name:ind:ryan j robson,ryan robson,ryan j robson,50000.0,267866.45,1,False,2
+name:ind:stephen m peel,name:ind:stephen peel,stephen m peel,stephen peel,50000.0,60000.0,0,False,2
+name:ind:thomas n hall,name:ind:thomas hall,thomas n hall,thomas hall,50000.0,95000.0,1,False,2
+name:ind:hugh p sloane,name:ind:hugh sloane,hugh p sloane,hugh sloane,48046.0,724599.25,1,False,2
+name:ind:michael a ashcroft,name:ind:michael ashcroft,michael a ashcroft,michael ashcroft,47980.0,139331.25,0,False,2
+name:ind:michael a alen buckley,name:ind:michael alen buckley,michael a alen buckley,michael alen buckley,47400.0,112000.0,1,False,2
+name:ind:jeremy j e lefroy,name:ind:jeremy j lefroy,jeremy j e lefroy,jeremy j lefroy,47316.99,58808.55,1,True,5
+name:ind:george robinson,name:ind:george e robinson,george robinson,george e robinson,47000.0,264600.0,1,False,2
+name:ind:christopher leach,name:ind:christopher d leach,christopher leach,christopher d leach,46000.0,235600.0,1,False,2
+name:ind:chippendale s keswick,name:ind:chippendale keswick,chippendale s keswick,chippendale keswick,45000.0,47750.0,1,False,2
+name:ind:michael stone,name:ind:michael j stone,michael stone,michael j stone,45000.0,356767.82,0,False,2
+name:ind:richard lewis,name:ind:richard w lewis,richard lewis,richard w lewis,45000.0,50000.0,0,True,3
+name:ind:nicholas brougham,name:ind:nicholas d l brougham,nicholas brougham,nicholas d l brougham,43567.91,59313.0,1,False,2
+name:ind:phillip j brown,name:ind:phillip brown,phillip j brown,phillip brown,42912.05,180886.98,1,False,2
+name:ind:paul r baker,name:ind:paul baker,paul r baker,paul baker,42593.0,47835.48,1,False,2
+name:ind:kevin m coyle,name:ind:kevin coyle,kevin m coyle,kevin coyle,42260.0,73854.0,1,False,2
+name:ind:emma h nicholson,name:ind:emma nicholson,emma h nicholson,emma nicholson,41519.97,48333.28,1,False,2
+name:ind:charles a pearson,name:ind:charles pearson,charles a pearson,charles pearson,40400.0,61402.47,1,False,2
+name:ind:anthony clarke,name:ind:anthony p clarke,anthony clarke,anthony p clarke,40000.0,100000.0,0,True,3
+name:ind:edward a sells,name:ind:edward a p sells,edward a sells,edward a p sells,40000.0,110900.0,1,True,3
+name:ind:geoffrey de jager,name:ind:geoffrey j de jager,geoffrey de jager,geoffrey j de jager,40000.0,96800.0,0,False,2
+name:ind:herbert a cann,name:ind:herbert cann,herbert a cann,herbert cann,40000.0,114500.0,1,False,2
+name:ind:james a findlay,name:ind:james findlay,james a findlay,james findlay,40000.0,75000.0,1,False,2
+name:ind:john pemberton,name:ind:john l pemberton,john pemberton,john l pemberton,40000.0,142000.0,1,False,2
+name:ind:malcolm i offord,name:ind:malcolm offord,malcolm i offord,malcolm offord,40000.0,147500.0,1,False,2
+name:ind:michael samuel,name:ind:michael j samuel,michael samuel,michael j samuel,40000.0,215000.0,1,False,2
+name:ind:roy peires,name:ind:roy l peires,roy peires,roy l peires,40000.0,130000.0,1,False,2
+name:ind:thomas m biggart,name:ind:thomas biggart,thomas m biggart,thomas biggart,40000.0,70000.0,1,False,2
+name:ind:nigel mcnair scott,name:ind:nigel g mcnair scott,nigel mcnair scott,nigel g mcnair scott,39000.0,118914.45,1,False,2
+name:ind:stewart newton,name:ind:stewart w newton,stewart newton,stewart w newton,39000.0,92000.0,1,False,2
+name:ind:nicholas c trimmatis,name:ind:nicholas trimmatis,nicholas c trimmatis,nicholas trimmatis,37950.0,50000.0,1,False,2
+name:ind:ian c carter,name:ind:ian r carter,ian c carter,ian r carter,37500.0,60000.0,1,True,2
+name:ind:heather stevens,name:ind:heather v stevens,heather stevens,heather v stevens,37389.0,445760.0,1,False,2
+name:ind:william salomon,name:ind:william h salomon,william salomon,william h salomon,37102.24,1065782.0,1,True,3
+name:ind:peter dubens,name:ind:peter a dubens,peter dubens,peter a dubens,36500.0,456854.0,1,False,2
+name:ind:alan morgan,name:ind:alan w morgan,alan morgan,alan w morgan,35000.0,104300.0,0,False,2
+name:ind:dev dadral,name:ind:dev g dadral,dev dadral,dev g dadral,35000.0,60000.0,0,False,2
+name:ind:james a reuben,name:ind:james reuben,james a reuben,james reuben,35000.0,74500.0,1,False,2
+name:ind:richard p steer,name:ind:richard steer,richard p steer,richard steer,35000.0,87750.0,1,False,2
+name:ind:nicholas bacon,name:ind:nicholas f bacon,nicholas bacon,nicholas f bacon,33000.0,159465.5,0,False,2
+name:ind:david williams,name:ind:david j williams,david williams,david j williams,32500.0,50000.0,0,True,3
+name:ind:timothy r jones,name:ind:timothy jones,timothy r jones,timothy jones,32500.0,415000.0,1,True,3
+name:ind:nicolas roach,name:ind:nicolas j roach,nicolas roach,nicolas j roach,32400.0,144070.0,1,False,2
+name:ind:dominic slade,name:ind:dominic j slade,dominic slade,dominic j slade,32000.0,200800.0,1,False,3
+name:ind:robin odey,name:ind:robin c odey,robin odey,robin c odey,32000.0,255418.34,0,False,2
+name:ind:james thomas,name:ind:james s thomas,james thomas,james s thomas,31798.0,328845.0,1,True,3
+name:ind:john s cooper,name:ind:john m cooper,john s cooper,john m cooper,31254.2,40000.0,1,True,3
+name:ind:stanley w arnold,name:ind:stanley arnold,stanley w arnold,stanley arnold,31000.0,97128.0,1,False,2
+name:ind:janet grauberg,name:ind:janet c grauberg,janet grauberg,janet c grauberg,30966.16,47455.0,1,False,2
+name:ind:charles d pugh,name:ind:charles pugh,charles d pugh,charles pugh,30950.0,31500.0,0,False,2
+name:ind:sarah ingham,name:ind:sarah j ingham,sarah ingham,sarah j ingham,30950.0,42000.0,1,False,2
+name:ind:anne lawley,name:ind:anne k lawley,anne lawley,anne k lawley,30500.0,52000.0,1,False,2
+name:ind:derek r sayer,name:ind:derek sayer,derek r sayer,derek sayer,30250.0,55000.0,0,False,2
+name:ind:adam bates,name:ind:adam d bates,adam bates,adam d bates,30000.0,114000.0,0,False,2
+name:ind:alexander w adam,name:ind:alexander adam,alexander w adam,alexander adam,30000.0,59500.0,0,False,2
+name:ind:alexander wilmot sitwell,name:ind:alexander s wilmot sitwell,alexander wilmot sitwell,alexander s wilmot sitwell,30000.0,105000.0,0,False,2
+name:ind:brian a kingham,name:ind:brian kingham,brian a kingham,brian kingham,30000.0,149550.0,1,False,2
+name:ind:david halsall,name:ind:david a halsall,david halsall,david a halsall,30000.0,89000.0,0,False,2
+name:ind:james e chestnut,name:ind:james chestnut,james e chestnut,james chestnut,30000.0,76500.0,1,False,2
+name:ind:john c c stevens,name:ind:john stevens,john c c stevens,john stevens,30000.0,31460.0,0,True,3
+name:ind:mark petterson,name:ind:mark e petterson,mark petterson,mark e petterson,30000.0,1947998.3,0,False,2
+name:ind:robert lloyd george,name:ind:robert j lloyd george,robert lloyd george,robert j lloyd george,30000.0,70000.0,1,False,2
+name:ind:stephen l ellis,name:ind:stephen ellis,stephen l ellis,stephen ellis,30000.0,40000.0,0,False,2
+name:ind:stuart w mitchell,name:ind:stuart mitchell,stuart w mitchell,stuart mitchell,30000.0,82500.0,1,False,2
+name:ind:alison a frost,name:ind:alison frost,alison a frost,alison frost,29118.0,140400.68,1,False,2
+name:ind:john dodd,name:ind:john e dodd,john dodd,john e dodd,29000.0,108000.0,1,False,2
+name:ind:richard c duncalf,name:ind:richard duncalf,richard c duncalf,richard duncalf,28500.0,208163.5,1,False,2
+name:ind:john leavesley,name:ind:john w leavesley,john leavesley,john w leavesley,28407.75,192340.7,1,False,2
+name:ind:andrew white,name:ind:andrew g white,andrew white,andrew g white,28000.0,268465.95,0,False,2
+name:ind:christopher a nicholson,name:ind:christopher nicholson,christopher a nicholson,christopher nicholson,27800.0,293899.64,1,False,2
+name:ind:john d cotton,name:ind:john cotton,john d cotton,john cotton,27250.0,55000.0,1,False,2
+name:ind:john m tilney,name:ind:john tilney,john m tilney,john tilney,27000.0,35000.0,1,False,2
+name:ind:timothy sanderson,name:ind:timothy w sanderson,timothy sanderson,timothy w sanderson,27000.0,54500.0,1,False,2
+name:ind:dounia k nadar,name:ind:dounia nadar,dounia k nadar,dounia nadar,26675.0,40000.0,0,False,2
+name:ind:christopher a butler,name:ind:christopher butler,christopher a butler,christopher butler,26159.6,74617.06,1,False,2
+name:ind:andrew little,name:ind:andrew t little,andrew little,andrew t little,26000.0,60000.0,1,False,2
+name:ind:david monaghan,name:ind:david b monaghan,david monaghan,david b monaghan,26000.0,210000.0,1,False,2
+name:ind:matthew h taylor,name:ind:matthew d taylor,matthew h taylor,matthew d taylor,26000.0,37500.0,0,True,2
+name:ind:mustafa mohammed,name:ind:mustafa t mohammed,mustafa mohammed,mustafa t mohammed,25809.69,188600.0,0,False,2
+name:ind:jane l mactaggart,name:ind:jane mactaggart,jane l mactaggart,jane mactaggart,25743.0,68065.8,1,False,2
+name:ind:arunasalam s yogeswaran,name:ind:arunasalam yogeswaran,arunasalam s yogeswaran,arunasalam yogeswaran,25609.83,50866.7,0,False,2
+name:ind:trevor pears,name:ind:trevor s pears,trevor pears,trevor s pears,25500.0,43150.0,1,False,2
+name:ind:jessica m frankopan,name:ind:jessica frankopan,jessica m frankopan,jessica frankopan,25390.0,80923.0,1,False,2
+name:ind:stephen curran,name:ind:stephen w curran,stephen curran,stephen w curran,25250.0,157500.0,1,False,2
+name:ind:vincent cable,name:ind:j vincent cable,vincent cable,j vincent cable,25020.0,83903.26,1,False,2
+name:ind:arron f banks,name:ind:arron banks,arron f banks,arron banks,25000.0,192110.65,0,False,2
+name:ind:david j sainsbury,name:ind:david sainsbury,david j sainsbury,david sainsbury,25000.0,48980545.01,0,False,2
+name:ind:derek w johnson,name:ind:derek johnson,derek w johnson,derek johnson,25000.0,50000.0,1,False,2
+name:ind:francis g w brooke,name:ind:francis g brooke,francis g w brooke,francis g brooke,25000.0,110000.0,1,False,3
+name:ind:malcolm c walker,name:ind:malcolm walker,malcolm c walker,malcolm walker,25000.0,140000.0,1,False,2
+name:ind:michael i brehme,name:ind:michael brehme,michael i brehme,michael brehme,25000.0,50000.0,1,False,2
+name:ind:nathaniel rothschild,name:ind:nathaniel c j rothschild,nathaniel rothschild,nathaniel c j rothschild,25000.0,28400.0,1,False,2
+name:ind:paul orchard lisle,name:ind:paul d orchard lisle,paul orchard lisle,paul d orchard lisle,25000.0,34000.0,1,False,2
+name:ind:thomas f t harrison,name:ind:thomas f harrison,thomas f t harrison,thomas f harrison,25000.0,132459.84,1,False,2
+name:ind:thomas gosling,name:ind:thomas j gosling,thomas gosling,thomas j gosling,25000.0,60000.0,1,False,2
+name:ind:timothy m jones,name:ind:timothy jones,timothy m jones,timothy jones,25000.0,415000.0,1,True,3
+name:ind:michael dulverton,name:ind:michael t dulverton,michael dulverton,michael t dulverton,24840.0,50000.0,1,False,2
+name:ind:john r lee,name:ind:john lee,john r lee,john lee,24200.0,620000.0,0,True,3
+name:ind:james macpherson,name:ind:james t macpherson,james macpherson,james t macpherson,24084.0,339546.72,1,False,2
+name:ind:franck petitgas,name:ind:franck r petitgas,franck petitgas,franck r petitgas,24000.0,35000.0,0,False,3
+name:ind:emmanuel davidson,name:ind:emmanuel w davidson,emmanuel davidson,emmanuel w davidson,23500.0,35750.0,1,False,2
+name:ind:anthony h daniell,name:ind:anthony daniell,anthony h daniell,anthony daniell,23400.0,202000.0,1,False,2
+name:ind:james n manktelow,name:ind:james manktelow,james n manktelow,james manktelow,23000.0,34500.0,1,False,2
+name:ind:richard wilson,name:ind:richard s wilson,richard wilson,richard s wilson,22763.85,145200.0,0,False,2
+name:ind:theresa roberts,name:ind:theresa d roberts,theresa roberts,theresa d roberts,22700.0,30000.0,1,False,2
+name:ind:simon m robertson,name:ind:simon robertson,simon m robertson,simon robertson,22500.0,979500.0,1,False,2
+name:ind:andrew d williams,name:ind:andrew williams,andrew d williams,andrew williams,22050.0,25197.0,1,False,2
+name:ind:coral samuel,name:ind:coral c samuel,coral samuel,coral c samuel,22000.0,30000.0,1,False,2
+name:ind:john o howson,name:ind:john howson,john o howson,john howson,22000.0,45700.0,1,False,2
+name:ind:john ross,name:ind:john t ross,john ross,john t ross,22000.0,58000.0,1,True,3
+name:ind:kenneth costa,name:ind:kenneth j costa,kenneth costa,kenneth j costa,22000.0,766575.0,0,False,2
+name:ind:chris a nicholson,name:ind:chris nicholson,chris a nicholson,chris nicholson,21000.0,65909.62,1,False,2
+name:ind:barrie g cooper,name:ind:barrie cooper,barrie g cooper,barrie cooper,20800.0,32200.0,1,False,2
+name:ind:anthony k clarke,name:ind:anthony p clarke,anthony k clarke,anthony p clarke,20794.0,100000.0,1,True,3
+name:ind:hugh e osmond,name:ind:hugh osmond,hugh e osmond,hugh osmond,20700.0,94000.0,1,False,2
+name:ind:colin a kinnear,name:ind:colin kinnear,colin a kinnear,colin kinnear,20600.0,55260.0,1,False,2
+name:ind:richard w evans,name:ind:richard evans,richard w evans,richard evans,20500.0,45000.0,1,False,2
+name:ind:michael d watson,name:ind:michael watson,michael d watson,michael watson,20166.03,62500.0,0,False,2
+name:ind:andrew baxter,name:ind:andrew n baxter,andrew baxter,andrew n baxter,20000.0,117382.12,0,True,3
+name:ind:andrew dawber,name:ind:andrew j dawber,andrew dawber,andrew j dawber,20000.0,253293.0,0,False,2
+name:ind:andrew j jukes,name:ind:andrew jukes,andrew j jukes,andrew jukes,20000.0,42250.0,1,False,2
+name:ind:andrew j roberts,name:ind:andrew roberts,andrew j roberts,andrew roberts,20000.0,32000.0,0,True,3
+name:ind:anthony gallagher,name:ind:anthony c gallagher,anthony gallagher,anthony c gallagher,20000.0,110000.0,1,False,2
+name:ind:anthony j ford,name:ind:anthony ford,anthony j ford,anthony ford,20000.0,54000.0,0,False,2
+name:ind:bruce mclain,name:ind:bruce h mclain,bruce mclain,bruce h mclain,20000.0,185586.52,0,False,2
+name:ind:david roper,name:ind:david a roper,david roper,david a roper,20000.0,191375.0,0,False,2
+name:ind:dominic brisby,name:ind:dominic j brisby,dominic brisby,dominic j brisby,20000.0,58400.0,0,False,2
+name:ind:gerry j robinson,name:ind:gerry robinson,gerry j robinson,gerry robinson,20000.0,50000.0,1,False,2
+name:ind:james hanson,name:ind:james d hanson,james hanson,james d hanson,20000.0,74280.0,1,False,2
+name:ind:mark page,name:ind:mark j page,mark page,mark j page,20000.0,300218.3,1,False,2
+name:ind:michael w freund,name:ind:michael freund,michael w freund,michael freund,20000.0,200000.0,1,False,2
+name:ind:paul ruddock,name:ind:paul m ruddock,paul ruddock,paul m ruddock,20000.0,989732.64,1,False,2
+name:ind:philip gibbs,name:ind:philip k gibbs,philip gibbs,philip k gibbs,20000.0,404631.24,0,False,3
+name:ind:robert kirkland,name:ind:robert m kirkland,robert kirkland,robert m kirkland,20000.0,154641.65,0,False,2
+name:ind:susan m anstey,name:ind:susan anstey,susan m anstey,susan anstey,20000.0,659439.71,0,False,2
+name:ind:chris mathias,name:ind:chris a mathias,chris mathias,chris a mathias,19998.0,39998.0,1,False,2
+name:ind:aamer sarfraz,name:ind:aamer a sarfraz,aamer sarfraz,aamer a sarfraz,19750.0,167500.0,0,False,2
+name:ind:william j edwards,name:ind:william r edwards,william j edwards,william r edwards,19300.0,30200.0,0,True,3
+name:ind:andrew j wilkinson,name:ind:andrew wilkinson,andrew j wilkinson,andrew wilkinson,19250.0,48000.0,0,False,2
+name:ind:michael wade,name:ind:michael j wade,michael wade,michael j wade,18900.0,127500.0,0,False,2
+name:ind:ian hannam,name:ind:ian c hannam,ian hannam,ian c hannam,18500.0,50000.0,1,False,2
+name:ind:patrick snowball,name:ind:patrick j snowball,patrick snowball,patrick j snowball,18500.0,34200.0,1,False,2
+name:ind:susan kramer,name:ind:susan v kramer,susan kramer,susan v kramer,18310.34,46743.05,1,False,2
+name:ind:francis brake,name:ind:francis r brake,francis brake,francis r brake,18050.0,20900.0,1,False,2
+name:ind:anthony r banks,name:ind:anthony banks,anthony r banks,anthony banks,18000.0,30000.0,0,False,2
+name:ind:james l aitken,name:ind:james aitken,james l aitken,james aitken,18000.0,60000.0,1,False,2
+name:ind:john maxted,name:ind:john r maxted,john maxted,john r maxted,18000.0,106000.0,1,False,2
+name:ind:alan r reece,name:ind:alan reece,alan r reece,alan reece,17975.0,25000.0,1,False,2
+name:ind:matthew r cavanagh,name:ind:matthew cavanagh,matthew r cavanagh,matthew cavanagh,17750.0,25600.0,1,False,2
+name:ind:ari p laakkonen,name:ind:ari laakkonen,ari p laakkonen,ari laakkonen,17500.0,48000.0,0,False,2
+name:ind:geoffrey w guy,name:ind:geoffrey guy,geoffrey w guy,geoffrey guy,17500.0,50000.0,1,False,2
+name:ind:franck r m petitgas,name:ind:franck r petitgas,franck r m petitgas,franck r petitgas,17450.0,35000.0,1,False,3
+name:ind:mohamed i sheikh,name:ind:mohamed sheikh,mohamed i sheikh,mohamed sheikh,17100.0,92910.0,0,False,2
+name:ind:sarah davidson,name:ind:sarah k davidson,sarah davidson,sarah k davidson,17000.0,23100.0,1,False,2
+name:ind:james gaggero,name:ind:james p gaggero,james gaggero,james p gaggero,16950.0,50000.0,1,False,2
+name:ind:zacharias f goldsmith,name:ind:zacharias goldsmith,zacharias f goldsmith,zacharias goldsmith,16850.0,316515.33,1,False,2
+name:ind:neville baxter,name:ind:neville a baxter,neville baxter,neville a baxter,16750.0,513054.95,1,False,2
+name:ind:rodney s berman,name:ind:rodney berman,rodney s berman,rodney berman,16677.6,20066.38,1,True,3
+name:ind:mike h nattrass,name:ind:mike nattrass,mike h nattrass,mike nattrass,16674.54,96055.76,1,False,2
+name:ind:robin m houldsworth,name:ind:robin houldsworth,robin m houldsworth,robin houldsworth,16500.0,27650.0,1,False,2
+name:ind:daniel alexander,name:ind:daniel g alexander,daniel alexander,daniel g alexander,16046.87,35500.0,1,False,2
+name:ind:britt shaw,name:ind:britt a shaw,britt shaw,britt a shaw,16000.0,215450.0,0,False,2
+name:ind:bridget fox,name:ind:bridget c fox,bridget fox,bridget c fox,15550.58,57151.6,1,False,2
+name:ind:richard r burns,name:ind:richard burns,richard r burns,richard burns,15500.0,48500.0,1,False,2
+name:ind:benjamin goldsmith,name:ind:benjamin j goldsmith,benjamin goldsmith,benjamin j goldsmith,15000.0,63500.0,1,False,2
+name:ind:caroline g lawrie,name:ind:caroline lawrie,caroline g lawrie,caroline lawrie,15000.0,132270.0,1,False,2
+name:ind:corin v graeff,name:ind:corin graeff,corin v graeff,corin graeff,15000.0,128603.38,1,False,2
+name:ind:damon de laszlo,name:ind:damon p de laszlo,damon de laszlo,damon p de laszlo,15000.0,36001.0,1,False,2
+name:ind:debbie fiorentino,name:ind:debbie s fiorentino,debbie fiorentino,debbie s fiorentino,15000.0,69329.25,1,False,2
+name:ind:dominic j h slade,name:ind:dominic j slade,dominic j h slade,dominic j slade,15000.0,200800.0,1,False,3
+name:ind:james neidpath,name:ind:james d neidpath,james neidpath,james d neidpath,15000.0,15000.0,1,False,2
+name:ind:john r holmes,name:ind:john holmes,john r holmes,john holmes,15000.0,15000.0,0,False,2
+name:ind:michael hutchinson,name:ind:michael j hutchinson,michael hutchinson,michael j hutchinson,15000.0,121040.0,1,False,2
+name:ind:peter m black,name:ind:peter black,peter m black,peter black,15000.0,54561.8,1,False,2
+name:ind:reade griffith,name:ind:reade e griffith,reade griffith,reade e griffith,15000.0,547575.0,0,False,2
+name:ind:savvas savouri,name:ind:savvas p savouri,savvas savouri,savvas p savouri,15000.0,20000.0,0,False,2
+name:ind:simon d palley,name:ind:simon palley,simon d palley,simon palley,15000.0,75000.0,1,False,2
+name:ind:arthur j taylor,name:ind:arthur h taylor,arthur j taylor,arthur h taylor,14500.0,155917.43,1,True,2
+name:ind:tim farron,name:ind:tim j farron,tim farron,tim j farron,14260.0,30000.0,1,False,2
+name:ind:christopher e jesman,name:ind:christopher jesman,christopher e jesman,christopher jesman,14000.0,15000.0,1,False,2
+name:ind:vincent cable mp,name:ind:j vincent cable mp,vincent cable mp,j vincent cable mp,14000.0,14476.11,1,False,2
+name:ind:george g brown,name:ind:george brown,george g brown,george brown,13800.0,100000.0,0,False,2
+name:ind:robert smith,name:ind:robert t smith,robert smith,robert t smith,13700.0,15000.0,1,False,2
+name:ind:john f wheeler,name:ind:john s wheeler,john f wheeler,john s wheeler,13390.0,3933300.9,0,True,3
+name:ind:david harrison,name:ind:david g harrison,david harrison,david g harrison,13000.0,29850.0,0,False,2
+name:ind:peter c rich,name:ind:peter rich,peter c rich,peter rich,13000.0,32774.0,1,False,2
+name:ind:william f reeve,name:ind:william reeve,william f reeve,william reeve,13000.0,20040.0,0,False,2
+name:ind:peter wilson,name:ind:peter j wilson,peter wilson,peter j wilson,12703.96,25100.0,0,False,2
+name:ind:peter s chadlington,name:ind:peter chadlington,peter s chadlington,peter chadlington,12555.84,52356.07,1,False,2
+name:ind:alan sharr,name:ind:alan m sharr,alan sharr,alan m sharr,12500.0,20000.0,0,False,2
+name:ind:eleanor holloway,name:ind:eleanor b holloway,eleanor holloway,eleanor b holloway,12500.0,53500.0,1,False,2
+name:ind:huw d phillips,name:ind:huw phillips,huw d phillips,huw phillips,12500.0,15000.0,1,False,2
+name:ind:james gibson,name:ind:james e gibson,james gibson,james e gibson,12500.0,50000.0,1,False,2
+name:ind:kenneth j douglas,name:ind:kenneth douglas,kenneth j douglas,kenneth douglas,12500.0,70000.0,1,False,2
+name:ind:michael a heller,name:ind:michael heller,michael a heller,michael heller,12500.0,25000.0,1,False,2
+name:ind:robin m birley,name:ind:robin birley,robin m birley,robin birley,12100.0,478999.4,1,False,2
+name:ind:anna turley,name:ind:anna c turley,anna turley,anna c turley,12000.0,15744.0,1,False,2
+name:ind:bruce smith,name:ind:bruce d smith,bruce smith,bruce d smith,12000.0,15000.0,1,False,2
+name:ind:giles archibald,name:ind:giles c archibald,giles archibald,giles c archibald,12000.0,322707.75,1,False,2
+name:ind:john martin,name:ind:john s martin,john martin,john s martin,12000.0,222118.0,0,False,2
+name:ind:khaled r said,name:ind:khaled said,khaled r said,khaled said,12000.0,85000.0,0,False,2
+name:ind:neil c clifford,name:ind:neil clifford,neil c clifford,neil clifford,12000.0,31800.0,1,False,2
+name:ind:nicholas munday,name:ind:nicholas c munday,nicholas munday,nicholas c munday,12000.0,15250.0,1,False,2
+name:ind:richard stone,name:ind:richard w stone,richard stone,richard w stone,12000.0,20000.0,1,False,2
+name:ind:robert armour,name:ind:robert m armour,robert armour,robert m armour,12000.0,24140.0,1,False,2
+name:ind:stephen j fitzpatrick,name:ind:stephen fitzpatrick,stephen j fitzpatrick,stephen fitzpatrick,12000.0,338620.0,0,False,2
+name:ind:tessa e keswick,name:ind:tessa keswick,tessa e keswick,tessa keswick,12000.0,84738.6,1,False,2
+name:ind:timothy rice,name:ind:timothy m b rice,timothy rice,timothy m b rice,12000.0,13000.0,1,False,2
+name:ind:robert iliffe,name:ind:robert p iliffe,robert iliffe,robert p iliffe,11838.0,30000.0,1,False,2
+name:ind:stephen knight,name:ind:stephen c knight,stephen knight,stephen c knight,11800.0,65000.0,0,True,3
+name:ind:david l franks,name:ind:david franks,david l franks,david franks,11500.0,103000.0,1,False,2
+name:ind:david p j ross,name:ind:david p ross,david p j ross,david p ross,11500.0,1560160.0,1,True,4
+name:ind:richard sharp,name:ind:richard s sharp,richard sharp,richard s sharp,11269.1,354920.0,1,False,2
+name:ind:david j brown,name:ind:david h brown,david j brown,david h brown,11126.0,24500.0,1,True,3
+name:ind:brendan doyle,name:ind:brendan p doyle,brendan doyle,brendan p doyle,11000.0,113814.0,1,False,2
+name:ind:edmund h vestey,name:ind:edmund vestey,edmund h vestey,edmund vestey,11000.0,34050.0,1,False,2
+name:ind:justinian ash,name:ind:justinian j ash,justinian ash,justinian j ash,11000.0,683350.0,1,False,2
+name:ind:mark futter,name:ind:mark s futter,mark futter,mark s futter,11000.0,25000.0,1,False,2
+name:ind:martyn bond,name:ind:martyn a bond,martyn bond,martyn a bond,11000.0,14000.0,1,False,2
+name:ind:peter g thurnham,name:ind:peter thurnham,peter g thurnham,peter thurnham,11000.0,39000.0,1,False,2
+name:ind:peter michael,name:ind:peter c michael,peter michael,peter c michael,11000.0,48975.0,1,False,2
+name:ind:robert d kilgour,name:ind:robert kilgour,robert d kilgour,robert kilgour,11000.0,63800.0,1,False,2
+name:ind:simon a wolfson,name:ind:simon wolfson,simon a wolfson,simon wolfson,10850.0,755850.0,1,False,2
+name:ind:paul hodgkinson,name:ind:paul r hodgkinson,paul hodgkinson,paul r hodgkinson,10676.0,13578.0,1,False,2
+name:ind:stephen brook,name:ind:stephen o brook,stephen brook,stephen o brook,10500.0,43250.0,1,False,2
+name:ind:mary rainey,name:ind:mary t rainey,mary rainey,mary t rainey,10400.0,15000.0,1,False,2
+name:ind:keith j rawlings,name:ind:keith rawlings,keith j rawlings,keith rawlings,10370.0,15110.0,1,True,3
+name:ind:alan r bekhor,name:ind:alan bekhor,alan r bekhor,alan bekhor,10285.0,37678.0,1,False,2
+name:ind:gary s mond,name:ind:gary mond,gary s mond,gary mond,10250.0,22000.0,0,False,2
+name:ind:keith angus,name:ind:keith a angus,keith angus,keith a angus,10170.0,17641.37,1,False,2
+name:ind:brian ashby,name:ind:brian a ashby,brian ashby,brian a ashby,10000.0,38060.0,1,False,2
+name:ind:cameron marshall,name:ind:cameron j marshall,cameron marshall,cameron j marshall,10000.0,99847.06,0,False,2
+name:ind:claire enders,name:ind:claire w enders,claire enders,claire w enders,10000.0,22000.0,0,False,2
+name:ind:clive r lewis,name:ind:clive lewis,clive r lewis,clive lewis,10000.0,355000.0,0,False,2
+name:ind:david bell,name:ind:david c m bell,david bell,david c m bell,10000.0,13000.0,1,False,2
+name:ind:david j peacock,name:ind:david peacock,david j peacock,david peacock,10000.0,49500.0,1,False,2
+name:ind:desmond h pitcher,name:ind:desmond pitcher,desmond h pitcher,desmond pitcher,10000.0,33500.0,1,False,2
+name:ind:donald lewin,name:ind:donald j lewin,donald lewin,donald j lewin,10000.0,154500.0,0,False,2
+name:ind:edward mccullagh,name:ind:edward m mccullagh,edward mccullagh,edward m mccullagh,10000.0,20000.0,1,False,2
+name:ind:edward w powell,name:ind:edward powell,edward w powell,edward powell,10000.0,90490.0,1,False,2
+name:ind:evan m davies,name:ind:evan davies,evan m davies,evan davies,10000.0,15017.0,0,False,2
+name:ind:geoffrey p mansfield,name:ind:geoffrey mansfield,geoffrey p mansfield,geoffrey mansfield,10000.0,26000.0,1,False,2
+name:ind:george m e hollingbery,name:ind:george m hollingbery,george m e hollingbery,george m hollingbery,10000.0,241722.64,0,False,3
+name:ind:gilbert willett,name:ind:gilbert t willett,gilbert willett,gilbert t willett,10000.0,204287.72,1,False,2
+name:ind:graham h jones obe,name:ind:graham jones obe,graham h jones obe,graham jones obe,10000.0,48400.0,1,False,2
+name:ind:graham marchant,name:ind:graham d marchant,graham marchant,graham d marchant,10000.0,62249.78,0,False,2
+name:ind:guy pinsent,name:ind:guy h pinsent,guy pinsent,guy h pinsent,10000.0,137500.0,0,False,2
+name:ind:guy r a readman,name:ind:guy readman,guy r a readman,guy readman,10000.0,40000.0,1,False,2
+name:ind:ivor s dunbar,name:ind:ivor dunbar,ivor s dunbar,ivor dunbar,10000.0,100000.0,0,False,2
+name:ind:james a arbib,name:ind:james arbib,james a arbib,james arbib,10000.0,22500.0,1,False,2
+name:ind:james a mcalpine,name:ind:james mcalpine,james a mcalpine,james mcalpine,10000.0,35000.0,1,True,3
+name:ind:james m hay,name:ind:james hay,james m hay,james hay,10000.0,377950.0,1,False,2
+name:ind:james m mcalpine,name:ind:james mcalpine,james m mcalpine,james mcalpine,10000.0,35000.0,1,True,3
+name:ind:john chatfeild roberts,name:ind:john h chatfeild roberts,john chatfeild roberts,john h chatfeild roberts,10000.0,81530.0,0,False,2
+name:ind:john e m cooper,name:ind:john m cooper,john e m cooper,john m cooper,10000.0,40000.0,0,True,3
+name:ind:kevin d mcgrath,name:ind:kevin mcgrath,kevin d mcgrath,kevin mcgrath,10000.0,165479.0,0,False,2
+name:ind:lev mikheev,name:ind:lev v mikheev,lev mikheev,lev v mikheev,10000.0,209500.0,0,False,2
+name:ind:martin rayner,name:ind:w martin rayner,martin rayner,w martin rayner,10000.0,22200.0,1,False,2
+name:ind:michael campbell,name:ind:michael d campbell,michael campbell,michael d campbell,10000.0,18700.0,0,False,2
+name:ind:michael j dudley,name:ind:michael dudley,michael j dudley,michael dudley,10000.0,20000.0,1,False,2
+name:ind:mohammed a matin,name:ind:mohammed matin,mohammed a matin,mohammed matin,10000.0,22500.0,0,False,2
+name:ind:peter j hearn,name:ind:peter hearn,peter j hearn,peter hearn,10000.0,905470.75,0,False,2
+name:ind:peter steward,name:ind:peter m steward,peter steward,peter m steward,10000.0,148468.4,1,False,2
+name:ind:ranjit baxi,name:ind:ranjit s baxi,ranjit baxi,ranjit s baxi,10000.0,20800.0,0,False,2
+name:ind:richard w george,name:ind:richard george,richard w george,richard george,10000.0,150000.0,1,False,2
+name:ind:roderick m evans,name:ind:roderick evans,roderick m evans,roderick evans,10000.0,30000.0,1,False,2
+name:ind:roy gardner,name:ind:roy a gardner,roy gardner,roy a gardner,10000.0,10000.0,1,False,2
+name:ind:stephen j r dawson,name:ind:stephen dawson,stephen j r dawson,stephen dawson,10000.0,545000.0,1,False,2
+name:ind:susan m tobbell,name:ind:susan tobbell,susan m tobbell,susan tobbell,10000.0,245000.0,0,False,2
+name:ind:timothy clement jones,name:ind:timothy f clement jones,timothy clement jones,timothy f clement jones,10000.0,30200.0,1,False,2
+name:ind:william edwards,name:ind:william r edwards,william edwards,william r edwards,10000.0,30200.0,0,True,3
+name:ind:peter c hambro,name:ind:peter hambro,peter c hambro,peter hambro,9950.0,10000.0,1,False,2
+name:ind:nicholas couldrey,name:ind:nicholas j couldrey,nicholas couldrey,nicholas j couldrey,9875.0,19115.0,1,False,2
+name:ind:george p bull,name:ind:george j bull,george p bull,george j bull,9750.0,16000.0,1,True,2
+name:ind:robert edmiston,name:ind:robert n edmiston,robert edmiston,robert n edmiston,9717.0,288500.0,1,False,2
+name:ind:hugh facey,name:ind:hugh d facey,hugh facey,hugh d facey,9700.0,49100.0,1,False,2
+name:ind:john d winter,name:ind:john h winter,john d winter,john h winter,9500.0,16926.38,1,True,3
+name:ind:robert markwick,name:ind:robert j markwick,robert markwick,robert j markwick,9500.0,20000.0,1,False,2
+name:ind:jeremy lefroy,name:ind:jeremy j lefroy,jeremy lefroy,jeremy j lefroy,9481.0,58808.55,1,True,5
+name:ind:john hanson,name:ind:john m hanson,john hanson,john m hanson,9460.0,10000.0,0,False,2
+name:ind:mark w quinn,name:ind:mark quinn,mark w quinn,mark quinn,9450.0,12000.0,0,False,2
+name:ind:sheena evershed,name:ind:sheena a evershed,sheena evershed,sheena a evershed,9325.0,58590.0,1,False,2
+name:ind:kartar lalvani,name:ind:kartar s lalvani,kartar lalvani,kartar s lalvani,9224.0,21000.0,0,False,2
+name:ind:carl hughes,name:ind:carl d hughes,carl hughes,carl d hughes,9040.0,12650.0,1,False,2
+name:ind:david r williams,name:ind:david j williams,david r williams,david j williams,9000.0,50000.0,0,True,3
+name:ind:gerald a davidson,name:ind:gerald davidson,gerald a davidson,gerald davidson,9000.0,21411.86,1,False,2
+name:ind:stephen jordan,name:ind:stephen a jordan,stephen jordan,stephen a jordan,8776.0,28012.0,1,False,3
+name:ind:david flux,name:ind:david j flux,david flux,david j flux,8750.0,20000.0,1,False,2
+name:ind:edmund g i f truell,name:ind:edmund g truell,edmund g i f truell,edmund g truell,8500.0,60000.0,1,False,2
+name:ind:john kennedy,name:ind:john t kennedy,john kennedy,john t kennedy,8500.0,146150.0,1,False,2
+name:ind:keith c brown,name:ind:keith brown,keith c brown,keith brown,8500.0,24595.0,1,False,2
+name:ind:roderick brooks,name:ind:roderick h brooks,roderick brooks,roderick h brooks,8500.0,487061.0,1,False,2
+name:ind:christopher l french,name:ind:christopher g french,christopher l french,christopher g french,8400.0,216500.0,1,True,2
+name:ind:hilary stone,name:ind:hilary a stone,hilary stone,hilary a stone,8150.0,15000.0,1,True,3
+name:ind:david k alexander,name:ind:david alexander,david k alexander,david alexander,8000.0,113000.0,0,False,2
+name:ind:george hollingbery,name:ind:george m hollingbery,george hollingbery,george m hollingbery,8000.0,241722.64,0,False,3
+name:ind:gerald h elliot,name:ind:gerald elliot,gerald h elliot,gerald elliot,8000.0,85500.0,1,False,2
+name:ind:henry davis,name:ind:henry w davis,henry davis,henry w davis,8000.0,216500.0,0,False,2
+name:ind:keith bradshaw,name:ind:keith g bradshaw,keith bradshaw,keith g bradshaw,8000.0,530000.0,1,False,2
+name:ind:nicholas p clegg,name:ind:nicholas w p clegg,nicholas p clegg,nicholas w p clegg,8000.0,40000.0,1,True,3
+name:ind:nicholas r bowers,name:ind:nicholas bowers,nicholas r bowers,nicholas bowers,8000.0,76963.82,0,False,2
+name:ind:nigel j kempner,name:ind:nigel kempner,nigel j kempner,nigel kempner,8000.0,10001.0,0,False,2
+name:ind:stephen a c jordan,name:ind:stephen a jordan,stephen a c jordan,stephen a jordan,8000.0,28012.0,1,False,3
+name:ind:neil r sherlock,name:ind:neil sherlock,neil r sherlock,neil sherlock,7762.73,200195.16,1,False,2
+name:ind:colin tickner,name:ind:colin w tickner,colin tickner,colin w tickner,7750.0,12250.0,1,False,2
+name:ind:philip gosling,name:ind:philip g gosling,philip gosling,philip g gosling,7720.0,22425.0,1,False,2
+name:ind:john jarvis,name:ind:john f jarvis,john jarvis,john f jarvis,7700.0,10000.0,0,False,2
+name:ind:robert bryce,name:ind:robert d bryce,robert bryce,robert d bryce,7692.0,8500.0,1,False,2
+name:ind:david a peake,name:ind:david peake,david a peake,david peake,7600.0,15100.0,1,False,2
+name:ind:stephen e h howard,name:ind:stephen howard,stephen e h howard,stephen howard,7560.0,95920.0,1,False,2
+name:ind:adam keswick,name:ind:adam p c keswick,adam keswick,adam p c keswick,7500.0,20000.0,0,False,2
+name:ind:adam knight,name:ind:adam d knight,adam knight,adam d knight,7500.0,127602.56,0,False,2
+name:ind:david e ord,name:ind:david c ord,david e ord,david c ord,7500.0,606914.0,1,True,3
+name:ind:david pearl,name:ind:david b pearl,david pearl,david b pearl,7500.0,40000.0,0,False,2
+name:ind:eric a flack,name:ind:eric flack,eric a flack,eric flack,7500.0,17500.0,1,False,2
+name:ind:henry r l lumley,name:ind:henry lumley,henry r l lumley,henry lumley,7500.0,35000.0,1,False,2
+name:ind:john roberts,name:ind:john c roberts,john roberts,john c roberts,7500.0,407495.0,1,True,3
+name:ind:katherine e smyth,name:ind:katherine smyth,katherine e smyth,katherine smyth,7500.0,31775.0,1,False,2
+name:ind:mark blandford,name:ind:mark r blandford,mark blandford,mark r blandford,7500.0,10000.0,1,False,2
+name:ind:simon curtis,name:ind:simon r curtis,simon curtis,simon r curtis,7500.0,9500.0,1,False,2
+name:ind:alexander f c darwall,name:ind:alexander darwall,alexander f c darwall,alexander darwall,7400.0,92999.0,0,False,2
+name:ind:giles currie,name:ind:giles e currie,giles currie,giles e currie,7301.0,11202.0,1,False,2
+name:ind:william v cole,name:ind:william cole,william v cole,william cole,7250.0,11500.0,0,False,2
+name:ind:richard farrell,name:ind:richard r farrell,richard farrell,richard r farrell,7100.0,7550.0,1,False,2
+name:ind:angela m gallagher,name:ind:angela gallagher,angela m gallagher,angela gallagher,7000.0,14641.0,1,False,2
+name:ind:george reed,name:ind:george e reed,george reed,george e reed,7000.0,20000.0,0,False,2
+name:ind:james g wallace,name:ind:james wallace,james g wallace,james wallace,7000.0,18711.87,0,False,2
+name:ind:john y ross,name:ind:john t ross,john y ross,john t ross,7000.0,58000.0,0,True,3
+name:ind:michael j woods,name:ind:michael woods,michael j woods,michael woods,7000.0,7104.0,1,False,2
+name:ind:yakub i patel,name:ind:yakub patel,yakub i patel,yakub patel,7000.0,31500.0,1,False,2
+name:ind:chris white,name:ind:chris j white,chris white,chris j white,6892.0,8624.0,1,False,2
+name:ind:anne winstanley,name:ind:anne m winstanley,anne winstanley,anne m winstanley,6841.0,35845.38,1,False,2
+name:ind:michael wheatley,name:ind:a michael wheatley,michael wheatley,a michael wheatley,6827.18,13016.0,1,True,3
+name:ind:john lawrie,name:ind:john f lawrie,john lawrie,john f lawrie,6700.0,15600.0,1,False,2
+name:ind:scirard lancelyn green,name:ind:scirard r lancelyn green,scirard lancelyn green,scirard r lancelyn green,6600.0,8400.0,1,False,2
+name:ind:william rogers,name:ind:william j g rogers,william rogers,william j g rogers,6600.0,28800.0,1,False,2
+name:ind:anthony todd,name:ind:anthony j todd,anthony todd,anthony j todd,6500.0,10000.0,1,False,2
+name:ind:john p keane,name:ind:john keane,john p keane,john keane,6400.0,7750.0,1,False,2
+name:ind:stephen p charge,name:ind:stephen charge,stephen p charge,stephen charge,6200.0,14613.0,1,False,2
+name:ind:bartholomew e smith,name:ind:bartholomew smith,bartholomew e smith,bartholomew smith,6189.63,13359.75,1,False,2
+name:ind:george e allan,name:ind:george allan,george e allan,george allan,6148.8,6491.47,1,False,2
+name:ind:john h j lewis,name:ind:john lewis,john h j lewis,john lewis,6072.0,86086.47,1,True,5
+name:ind:dorothy townsend,name:ind:dorothy e townsend,dorothy townsend,dorothy e townsend,6069.0,14451.03,1,False,2
+name:ind:adrian r johnson,name:ind:adrian r b johnson,adrian r johnson,adrian r b johnson,6000.0,46500.0,1,False,2
+name:ind:edward c chelsea,name:ind:edward chelsea,edward c chelsea,edward chelsea,6000.0,10000.0,0,False,2
+name:ind:lucy lake,name:ind:lucy e lake,lucy lake,lucy e lake,6000.0,6000.0,1,False,2
+name:ind:neville b bosworth,name:ind:neville bosworth,neville b bosworth,neville bosworth,6000.0,14750.0,1,False,2
+name:ind:peter j yeldon,name:ind:peter yeldon,peter j yeldon,peter yeldon,6000.0,78360.0,0,False,2
+name:ind:richard a perkins,name:ind:richard perkins,richard a perkins,richard perkins,6000.0,9000.0,1,False,2
+name:ind:martin n haslam,name:ind:martin haslam,martin n haslam,martin haslam,5950.0,7746.23,1,False,2
+name:ind:david wright,name:ind:david w wright,david wright,david w wright,5850.0,10750.0,1,True,3
+name:ind:sean brennan,name:ind:sean f brennan,sean brennan,sean f brennan,5850.0,7020.0,1,False,2
+name:ind:james j berry,name:ind:james j g berry,james j berry,james j g berry,5625.0,14924.11,1,False,2
+name:ind:joan m spiers,name:ind:joan spiers,joan m spiers,joan spiers,5600.0,21922.0,1,False,2
+name:ind:stephen p white,name:ind:stephen f white,stephen p white,stephen f white,5600.0,8500.0,1,True,2
+name:ind:terry cann,name:ind:terry j cann,terry cann,terry j cann,5600.0,6800.0,1,False,2
+name:ind:adrian e white,name:ind:adrian white,adrian e white,adrian white,5575.0,30000.0,0,False,2
+name:ind:andrew e sells,name:ind:andrew sells,andrew e sells,andrew sells,5500.0,141250.0,1,False,2
+name:ind:glyn k hopkin,name:ind:glyn hopkin,glyn k hopkin,glyn hopkin,5500.0,12510.0,1,False,2
+name:ind:stephen a rumsey,name:ind:stephen rumsey,stephen a rumsey,stephen rumsey,5500.0,19500.0,1,False,2
+name:ind:robert calrow obe,name:ind:robert d calrow obe,robert calrow obe,robert d calrow obe,5400.0,170000.0,1,False,2
+name:ind:john k stevens,name:ind:john stevens,john k stevens,john stevens,5350.0,31460.0,1,True,3
+name:ind:thomas a hesketh,name:ind:thomas hesketh,thomas a hesketh,thomas hesketh,5300.0,22386.08,1,False,2
+name:ind:robert d morrell,name:ind:robert morrell,robert d morrell,robert morrell,5250.0,23152.38,0,False,2
+name:ind:kevin r lang,name:ind:kevin lang,kevin r lang,kevin lang,5141.0,20826.06,1,False,2
+name:ind:michael j mumford,name:ind:michael mumford,michael j mumford,michael mumford,5100.0,11500.0,1,False,2
+name:ind:adrian m sanders,name:ind:adrian sanders,adrian m sanders,adrian sanders,5000.0,5660.29,1,False,2
+name:ind:alastair e salvesen,name:ind:alastair salvesen,alastair e salvesen,alastair salvesen,5000.0,30450.0,1,False,2
+name:ind:alison r cundall,name:ind:alison cundall,alison r cundall,alison cundall,5000.0,7000.0,1,False,2
+name:ind:andrew d roberts,name:ind:andrew roberts,andrew d roberts,andrew roberts,5000.0,32000.0,0,True,3
+name:ind:andrew harrington,name:ind:andrew p harrington,andrew harrington,andrew p harrington,5000.0,33714.8,1,False,2
+name:ind:andrew p baxter,name:ind:andrew n baxter,andrew p baxter,andrew n baxter,5000.0,117382.12,0,True,3
+name:ind:angela hamilton,name:ind:angela j hamilton,angela hamilton,angela j hamilton,5000.0,6300.0,1,False,2
+name:ind:anthony kingsley,name:ind:anthony j kingsley,anthony kingsley,anthony j kingsley,5000.0,33400.0,1,False,2
+name:ind:anthony v cochrane,name:ind:anthony cochrane,anthony v cochrane,anthony cochrane,5000.0,5029.28,1,False,2
+name:ind:bruno l schroder,name:ind:bruno schroder,bruno l schroder,bruno schroder,5000.0,182885.07,1,False,2
+name:ind:burhan al chalabi,name:ind:burhan m al chalabi,burhan al chalabi,burhan m al chalabi,5000.0,14900.0,0,False,2
+name:ind:charles mcdowell,name:ind:charles w j mcdowell,charles mcdowell,charles w j mcdowell,5000.0,50245.0,0,False,2
+name:ind:charles p skene,name:ind:charles skene,charles p skene,charles skene,5000.0,50250.0,1,False,2
+name:ind:christine j leach,name:ind:christine leach,christine j leach,christine leach,5000.0,40000.0,1,False,2
+name:ind:christopher higgins,name:ind:christopher m higgins,christopher higgins,christopher m higgins,5000.0,9658.0,0,False,2
+name:ind:christopher j smith,name:ind:christopher smith,christopher j smith,christopher smith,5000.0,9562.26,1,False,2
+name:ind:christopher scott,name:ind:christopher j scott,christopher scott,christopher j scott,5000.0,7499.0,1,False,2
+name:ind:david p young,name:ind:david young,david p young,david young,5000.0,137887.24,1,True,4
+name:ind:dorothy suttie,name:ind:dorothy e suttie,dorothy suttie,dorothy e suttie,5000.0,8000.0,0,False,2
+name:ind:duncan r hunter,name:ind:duncan hunter,duncan r hunter,duncan hunter,5000.0,15000.0,1,False,2
+name:ind:elizabeth desmond,name:ind:elizabeth a desmond,elizabeth desmond,elizabeth a desmond,5000.0,717866.15,0,False,2
+name:ind:estelle h goodwin,name:ind:estelle goodwin,estelle h goodwin,estelle goodwin,5000.0,5000.0,1,False,2
+name:ind:evelyn a boscawen,name:ind:evelyn boscawen,evelyn a boscawen,evelyn boscawen,5000.0,14999.99,1,False,2
+name:ind:farouk r sheikh,name:ind:farouk sheikh,farouk r sheikh,farouk sheikh,5000.0,15000.0,0,False,2
+name:ind:graham berkeley,name:ind:graham j berkeley,graham berkeley,graham j berkeley,5000.0,10000.0,1,False,2
+name:ind:gregory w knight,name:ind:gregory r knight,gregory w knight,gregory r knight,5000.0,27500.0,1,True,2
+name:ind:gurdev s dadral,name:ind:gurdev dadral,gurdev s dadral,gurdev dadral,5000.0,33000.0,0,False,2
+name:ind:haroon sheikh,name:ind:haroon r sheikh,haroon sheikh,haroon r sheikh,5000.0,10000.0,1,False,2
+name:ind:henry c tinsley,name:ind:henry tinsley,henry c tinsley,henry tinsley,5000.0,25750.0,1,False,2
+name:ind:hilary j stone,name:ind:hilary a stone,hilary j stone,hilary a stone,5000.0,15000.0,1,True,3
+name:ind:john r mills,name:ind:john mills,john r mills,john mills,5000.0,1708261.08,0,False,2
+name:ind:john s watson,name:ind:john c watson,john s watson,john c watson,5000.0,5000.0,0,True,2
+name:ind:jonathan j conibear,name:ind:jonathan conibear,jonathan j conibear,jonathan conibear,5000.0,5000.0,0,False,2
+name:ind:jonathan milner,name:ind:jonathan s milner,jonathan milner,jonathan s milner,5000.0,5500.0,1,False,2
+name:ind:keith black,name:ind:keith j black,keith black,keith j black,5000.0,9500.0,0,False,2
+name:ind:kenneth carter,name:ind:kenneth a carter,kenneth carter,kenneth a carter,5000.0,43046.29,1,False,2
+name:ind:mark e bennett,name:ind:mark bennett,mark e bennett,mark bennett,5000.0,5300.0,0,False,2
+name:ind:martin bellamy,name:ind:martin j bellamy,martin bellamy,martin j bellamy,5000.0,150000.0,0,False,2
+name:ind:maxwell c ward,name:ind:maxwell c b ward,maxwell c ward,maxwell c b ward,5000.0,146550.0,1,False,2
+name:ind:michael pass,name:ind:michael a pass,michael pass,michael a pass,5000.0,10500.0,0,False,2
+name:ind:miles q morland,name:ind:miles morland,miles q morland,miles morland,5000.0,15000.0,1,False,2
+name:ind:neil eckert,name:ind:neil d eckert,neil eckert,neil d eckert,5000.0,50000.0,0,False,2
+name:ind:neil p record,name:ind:neil record,neil p record,neil record,5000.0,551315.38,1,False,2
+name:ind:nicholas clegg,name:ind:nicholas w p clegg,nicholas clegg,nicholas w p clegg,5000.0,40000.0,0,True,3
+name:ind:noel manns,name:ind:noel g manns,noel manns,noel g manns,5000.0,5000.0,0,False,2
+name:ind:oliver hemsley,name:ind:oliver a hemsley,oliver hemsley,oliver a hemsley,5000.0,75000.0,0,False,2
+name:ind:oliver pawle,name:ind:oliver j pawle,oliver pawle,oliver j pawle,5000.0,21100.0,0,False,2
+name:ind:patrick j j boyle,name:ind:patrick t boyle,patrick j j boyle,patrick t boyle,5000.0,6000.0,0,True,2
+name:ind:paul killik,name:ind:paul g killik,paul killik,paul g killik,5000.0,264709.17,0,False,2
+name:ind:peter m crystal,name:ind:peter crystal,peter m crystal,peter crystal,5000.0,31104.53,0,False,2
+name:ind:philip shelley,name:ind:philip j shelley,philip shelley,philip j shelley,5000.0,5500.0,1,False,2
+name:ind:ravi mehrotra,name:ind:ravi k mehrotra,ravi mehrotra,ravi k mehrotra,5000.0,5000.0,1,False,2
+name:ind:richard c breen,name:ind:richard breen,richard c breen,richard breen,5000.0,59340.0,0,False,2
+name:ind:robert d sansom,name:ind:robert sansom,robert d sansom,robert sansom,5000.0,105000.0,1,False,2
+name:ind:robert j chicken,name:ind:robert chicken,robert j chicken,robert chicken,5000.0,31516.38,0,False,2
+name:ind:robert v serafin,name:ind:robert serafin,robert v serafin,robert serafin,5000.0,7500.0,0,False,2
+name:ind:roderick fleming,name:ind:roderick j fleming,roderick fleming,roderick j fleming,5000.0,204000.0,0,False,2
+name:ind:stephen jones,name:ind:stephen c jones,stephen jones,stephen c jones,5000.0,10000.0,1,False,2
+name:ind:susan h green,name:ind:susan green,susan h green,susan green,5000.0,8500.0,1,False,2
+name:ind:thomas h martin,name:ind:thomas g martin,thomas h martin,thomas g martin,5000.0,5000.0,1,True,2
+name:ind:victoria getty,name:ind:victoria j getty,victoria getty,victoria j getty,5000.0,15000.0,1,False,2
+name:ind:william d thomas,name:ind:william thomas,william d thomas,william thomas,5000.0,51817.0,0,False,2
+name:ind:william davies,name:ind:william h davies,william davies,william h davies,5000.0,20013.33,1,False,2
+name:ind:margaret jones,name:ind:margaret w jones,margaret jones,margaret w jones,4967.09,5108.4,1,False,2
+name:ind:anthony h rogers,name:ind:anthony rogers,anthony h rogers,anthony rogers,4923.95,8592.0,1,False,2
+name:ind:maurice f avent,name:ind:maurice avent,maurice f avent,maurice avent,4850.0,5000.0,0,False,2
+name:ind:navroz udwadia,name:ind:navroz d udwadia,navroz udwadia,navroz d udwadia,4825.82,307892.38,1,False,2
+name:ind:martin lewis,name:ind:martin d lewis,martin lewis,martin d lewis,4800.0,14000.0,1,False,2
+name:ind:natalie l bennett,name:ind:natalie bennett,natalie l bennett,natalie bennett,4797.58,30640.39,1,False,2
+name:ind:robert a laurence,name:ind:robert laurence,robert a laurence,robert laurence,4750.0,162500.0,1,False,2
+name:ind:john brennan,name:ind:john p brennan,john brennan,john p brennan,4680.0,14500.0,1,True,3
+name:ind:matthew g wright,name:ind:matthew wright,matthew g wright,matthew wright,4540.0,110000.0,1,False,2
+name:ind:edward lee,name:ind:edward m lee,edward lee,edward m lee,4500.0,237900.0,0,False,2
+name:ind:keith r rawlings,name:ind:keith rawlings,keith r rawlings,keith rawlings,4500.0,15110.0,1,True,3
+name:ind:nicholas jenkins,name:ind:nicholas d jenkins,nicholas jenkins,nicholas d jenkins,4500.0,184000.0,1,False,2
+name:ind:simon r m baynes,name:ind:simon r baynes,simon r m baynes,simon r baynes,4500.0,21405.0,1,False,2
+name:ind:charlie elphicke,name:ind:charlie b elphicke,charlie elphicke,charlie b elphicke,4466.5,7656.35,1,True,3
+name:ind:andrew j green,name:ind:andrew c green,andrew j green,andrew c green,4250.0,1091550.0,1,True,3
+name:ind:pauline penneck,name:ind:pauline a penneck,pauline penneck,pauline a penneck,4250.0,6050.0,1,False,2
+name:ind:michael c warshaw,name:ind:michael warshaw,michael c warshaw,michael warshaw,4203.93,5500.0,1,False,2
+name:ind:fred r thompson,name:ind:fred thompson,fred r thompson,fred thompson,4160.0,17000.0,1,False,2
+name:ind:jeremy w lefroy,name:ind:jeremy j lefroy,jeremy w lefroy,jeremy j lefroy,4150.0,58808.55,1,True,5
+name:ind:patrick kennedy,name:ind:patrick j kennedy,patrick kennedy,patrick j kennedy,4150.0,55000.0,1,False,2
+name:ind:brian m winterflood,name:ind:brian winterflood,brian m winterflood,brian winterflood,4146.0,60500.0,1,False,2
+name:ind:ivan shenkman,name:ind:ivan a shenkman,ivan shenkman,ivan a shenkman,4100.0,20000.0,0,False,2
+name:ind:nicholas s howard,name:ind:nicholas howard,nicholas s howard,nicholas howard,4100.0,20038.0,1,False,2
+name:ind:philip g matthew,name:ind:philip matthew,philip g matthew,philip matthew,4100.0,4400.0,1,False,2
+name:ind:charlie c b elphicke,name:ind:charlie b elphicke,charlie c b elphicke,charlie b elphicke,4024.83,7656.35,1,True,3
+name:ind:camilla j appleby,name:ind:camilla appleby,camilla j appleby,camilla appleby,4015.0,5000.0,1,False,2
+name:ind:adrian mcalpine,name:ind:adrian n mcalpine,adrian mcalpine,adrian n mcalpine,4000.0,23300.0,1,False,2
+name:ind:christopher thompson,name:ind:christopher j thompson,christopher thompson,christopher j thompson,4000.0,5000.0,1,False,2
+name:ind:d clayton jones,name:ind:clayton jones,d clayton jones,clayton jones,4000.0,13567.0,0,False,2
+name:ind:david a jones,name:ind:david jones,david a jones,david jones,4000.0,47472.99,1,True,4
+name:ind:david a wright,name:ind:david w wright,david a wright,david w wright,4000.0,10750.0,0,True,3
+name:ind:david e young,name:ind:david young,david e young,david young,4000.0,137887.24,1,True,4
+name:ind:david j scott,name:ind:david scott,david j scott,david scott,4000.0,10000.0,0,False,2
+name:ind:david w green,name:ind:david green,david w green,david green,4000.0,10000.0,1,False,2
+name:ind:edward bonham carter,name:ind:edward h bonham carter,edward bonham carter,edward h bonham carter,4000.0,15000.0,1,False,2
+name:ind:keith bruce smith,name:ind:keith j bruce smith,keith bruce smith,keith j bruce smith,4000.0,11500.0,1,False,2
+name:ind:natalie l chester,name:ind:natalie chester,natalie l chester,natalie chester,4000.0,51900.0,1,False,2
+name:ind:philip g burley,name:ind:philip burley,philip g burley,philip burley,4000.0,10000.0,1,False,2
+name:ind:robert t mackay,name:ind:robert i mackay,robert t mackay,robert i mackay,4000.0,9000.0,1,True,2
+name:ind:robert wilson,name:ind:robert n wilson,robert wilson,robert n wilson,4000.0,9999.0,1,False,2
+name:ind:robin c a walker,name:ind:robin walker,robin c a walker,robin walker,4000.0,5000.0,1,False,2
+name:ind:roger h williams,name:ind:roger williams,roger h williams,roger williams,4000.0,8950.0,1,False,2
+name:ind:selwyn b goldsmith,name:ind:selwyn m goldsmith,selwyn b goldsmith,selwyn m goldsmith,4000.0,10000.0,1,True,2
+name:ind:sophie smith,name:ind:sophie c smith,sophie smith,sophie c smith,4000.0,29000.0,0,False,2
+name:ind:stephen morant,name:ind:stephen p morant,stephen morant,stephen p morant,4000.0,329000.0,0,False,2
+name:ind:toby a c anstruther,name:ind:toby anstruther,toby a c anstruther,toby anstruther,4000.0,7500.0,1,False,2
+name:ind:paul beresford,name:ind:paul p beresford,paul beresford,paul p beresford,3920.0,4461.5,1,False,2
+name:ind:colin b moynihan,name:ind:colin moynihan,colin b moynihan,colin moynihan,3900.0,9500.0,0,False,2
+name:ind:john winter,name:ind:john h winter,john winter,john h winter,3900.0,16926.38,0,True,3
+name:ind:mark d stephens,name:ind:mark stephens,mark d stephens,mark stephens,3886.96,21875.74,1,False,2
+name:ind:alan a craig,name:ind:alan craig,alan a craig,alan craig,3814.92,39482.32,1,False,2
+name:ind:lucy lenigas,name:ind:lucy s lenigas,lucy lenigas,lucy s lenigas,3800.0,42500.0,1,False,2
+name:ind:john o nesbitt,name:ind:john nesbitt,john o nesbitt,john nesbitt,3650.0,5000.0,1,False,2
+name:ind:john f brennan,name:ind:john p brennan,john f brennan,john p brennan,3630.0,14500.0,1,True,3
+name:ind:theresa hall,name:ind:theresa w hall,theresa hall,theresa w hall,3600.0,17360.0,1,False,2
+name:ind:susan v kramer mp,name:ind:susan kramer mp,susan v kramer mp,susan kramer mp,3558.59,15369.14,1,False,2
+name:ind:daniel hearsum,name:ind:daniel p hearsum,daniel hearsum,daniel p hearsum,3550.0,30853.6,0,False,2
+name:ind:simon j sacher,name:ind:simon sacher,simon j sacher,simon sacher,3535.0,5000.0,1,False,2
+name:ind:jeremy l lefroy,name:ind:jeremy j lefroy,jeremy l lefroy,jeremy j lefroy,3501.0,58808.55,1,True,5
+name:ind:alistair mackechnie,name:ind:alistair j mackechnie,alistair mackechnie,alistair j mackechnie,3500.0,13000.0,1,False,2
+name:ind:andrea j leadsom,name:ind:andrea leadsom,andrea j leadsom,andrea leadsom,3500.0,8573.3,1,False,2
+name:ind:f m james stewart,name:ind:james stewart,f m james stewart,james stewart,3500.0,484255.0,0,False,2
+name:ind:hilda worth,name:ind:hilda r worth,hilda worth,hilda r worth,3500.0,182650.0,0,False,2
+name:ind:richard hughes,name:ind:richard i hughes,richard hughes,richard i hughes,3500.0,50000.0,1,False,2
+name:ind:stephen r williams,name:ind:stephen williams,stephen r williams,stephen williams,3500.0,7650.0,1,False,2
+name:ind:valerie dixon,name:ind:valerie d dixon,valerie dixon,valerie d dixon,3500.0,30000.0,1,False,2
+name:ind:margot james,name:ind:margot c james,margot james,margot c james,3466.5,30574.0,1,False,2
+name:ind:william j ives,name:ind:william ives,william j ives,william ives,3375.0,17600.0,1,False,2
+name:ind:richard g purdy,name:ind:richard purdy,richard g purdy,richard purdy,3370.65,12283.55,1,False,2
+name:ind:david j nuttall,name:ind:david nuttall,david j nuttall,david nuttall,3200.0,5000.0,1,False,2
+name:ind:william l wilson,name:ind:william wilson,william l wilson,william wilson,3120.0,10000.0,0,False,2
+name:ind:denzil k freeth,name:ind:denzil freeth,denzil k freeth,denzil freeth,3038.0,3545.0,1,False,2
+name:ind:michael tandy,name:ind:michael j tandy,michael tandy,michael j tandy,3000.69,10969.0,1,False,2
+name:ind:alan lee,name:ind:alan l lee,alan lee,alan l lee,3000.0,45000.0,0,False,2
+name:ind:andrew p godson,name:ind:andrew godson,andrew p godson,andrew godson,3000.0,36661.0,1,False,2
+name:ind:antony j hook,name:ind:antony hook,antony j hook,antony hook,3000.0,11000.0,1,False,2
+name:ind:carol j brown,name:ind:carol brown,carol j brown,carol brown,3000.0,10250.0,1,False,2
+name:ind:colin shenton,name:ind:colin j shenton,colin shenton,colin j shenton,3000.0,44260.0,0,False,2
+name:ind:david j lawrence,name:ind:david lawrence,david j lawrence,david lawrence,3000.0,6600.0,0,False,2
+name:ind:david mond,name:ind:david e mond,david mond,david e mond,3000.0,37000.0,0,False,2
+name:ind:david wilson,name:ind:david w wilson,david wilson,david w wilson,3000.0,3000.0,1,False,2
+name:ind:howard marshall,name:ind:howard l marshall,howard marshall,howard l marshall,3000.0,5000.0,1,False,2
+name:ind:ian r elder,name:ind:ian elder,ian r elder,ian elder,3000.0,53000.0,1,False,2
+name:ind:ivor e holland,name:ind:ivor holland,ivor e holland,ivor holland,3000.0,4500.0,1,False,2
+name:ind:john white,name:ind:john r white,john white,john r white,3000.0,3200.0,0,False,2
+name:ind:kailash suri,name:ind:kailash c suri,kailash suri,kailash c suri,3000.0,5000.0,1,False,2
+name:ind:kenneth mcalpine,name:ind:kenneth g mcalpine,kenneth mcalpine,kenneth g mcalpine,3000.0,8925.0,1,False,2
+name:ind:lawrence parkhouse eke,name:ind:lawrence a parkhouse eke,lawrence parkhouse eke,lawrence a parkhouse eke,3000.0,27827.0,0,False,2
+name:ind:lindsay bury,name:ind:lindsay c bury,lindsay bury,lindsay c bury,3000.0,7500.0,1,False,2
+name:ind:m bevis gillett,name:ind:bevis gillett,m bevis gillett,bevis gillett,3000.0,14000.0,0,False,2
+name:ind:mark g jewell,name:ind:mark jewell,mark g jewell,mark jewell,3000.0,11005.81,1,False,2
+name:ind:michael j foster,name:ind:michael foster,michael j foster,michael foster,3000.0,17000.0,0,True,3
+name:ind:nadhmi auchi,name:ind:nadhmi s auchi,nadhmi auchi,nadhmi s auchi,3000.0,11110.75,0,False,2
+name:ind:nicholas j thomas,name:ind:nicholas thomas,nicholas j thomas,nicholas thomas,3000.0,5000.0,0,False,2
+name:ind:paul c smith,name:ind:paul smith,paul c smith,paul smith,3000.0,23665.0,0,False,2
+name:ind:peter h giles,name:ind:peter giles,peter h giles,peter giles,3000.0,6000.0,1,False,2
+name:ind:peter j v holt,name:ind:peter j holt,peter j v holt,peter j holt,3000.0,3785.0,1,False,3
+name:ind:richard benyon,name:ind:richard h r benyon,richard benyon,richard h r benyon,3000.0,10000.0,1,False,2
+name:ind:richard j tice,name:ind:richard tice,richard j tice,richard tice,3000.0,39750.0,0,False,2
+name:ind:richard l powell,name:ind:richard powell,richard l powell,richard powell,3000.0,18000.0,0,False,2
+name:ind:roderick lynch,name:ind:roderick j lynch,roderick lynch,roderick j lynch,3000.0,22446.0,1,False,2
+name:ind:rodney leach,name:ind:rodney l leach,rodney leach,rodney l leach,3000.0,10000.0,1,False,2
+name:ind:susan shield,name:ind:susan j shield,susan shield,susan j shield,3000.0,22490.0,1,False,2
+name:ind:trevor s abrahmsohn,name:ind:trevor abrahmsohn,trevor s abrahmsohn,trevor abrahmsohn,3000.0,9600.0,1,False,2
+name:ind:william w salomon,name:ind:william h salomon,william w salomon,william h salomon,3000.0,1065782.0,1,True,3
+name:ind:john biggs,name:ind:john r biggs,john biggs,john r biggs,2900.0,5300.0,0,False,2
+name:ind:joan stocker,name:ind:joan e stocker,joan stocker,joan e stocker,2890.0,4500.0,1,False,2
+name:ind:j michael wheatley,name:ind:a michael wheatley,j michael wheatley,a michael wheatley,2800.0,13016.0,1,True,3
+name:ind:michael j huscroft,name:ind:michael huscroft,michael j huscroft,michael huscroft,2743.29,3785.39,1,False,2
+name:ind:richard j derricutt,name:ind:richard derricutt,richard j derricutt,richard derricutt,2700.12,4036.0,1,False,2
+name:ind:denis c loretto,name:ind:denis loretto,denis c loretto,denis loretto,2650.0,4100.0,1,False,2
+name:ind:john f mason,name:ind:john mason,john f mason,john mason,2623.67,15355.0,1,False,2
+name:ind:david marwood,name:ind:david c marwood,david marwood,david c marwood,2600.0,3230.0,1,False,2
+name:ind:nicholas p r king,name:ind:nicholas p king,nicholas p r king,nicholas p king,2518.25,38703.94,1,False,2
+name:ind:nicol stephen,name:ind:nicol r stephen,nicol stephen,nicol r stephen,2516.27,72000.0,1,False,2
+name:ind:rodney p berman,name:ind:rodney berman,rodney p berman,rodney berman,2500.08,20066.38,1,True,3
+name:ind:andrew bedford,name:ind:andrew i bedford,andrew bedford,andrew i bedford,2500.0,10000.0,1,False,2
+name:ind:andrew j byrne,name:ind:andrew d byrne,andrew j byrne,andrew d byrne,2500.0,38500.0,1,True,2
+name:ind:craig fletcher,name:ind:craig a fletcher,craig fletcher,craig a fletcher,2500.0,56791.79,0,False,2
+name:ind:david a laws,name:ind:david laws,david a laws,david laws,2500.0,7950.0,1,False,2
+name:ind:doris flack,name:ind:doris e flack,doris flack,doris e flack,2500.0,7500.0,1,False,2
+name:ind:ernest travis,name:ind:ernest r travis,ernest travis,ernest r travis,2500.0,167225.88,0,False,2
+name:ind:george b burnett,name:ind:george g burnett,george b burnett,george g burnett,2500.0,4100.0,1,True,2
+name:ind:j donald hanson,name:ind:donald hanson,j donald hanson,donald hanson,2500.0,10000.0,0,False,2
+name:ind:james e sharp,name:ind:james e h sharp,james e sharp,james e h sharp,2500.0,10000.0,0,False,2
+name:ind:james h henderson,name:ind:james henderson,james h henderson,james henderson,2500.0,11000.0,1,False,2
+name:ind:jeremy m webb,name:ind:jeremy webb,jeremy m webb,jeremy webb,2500.0,19089.36,1,False,2
+name:ind:john a fenwick,name:ind:john fenwick,john a fenwick,john fenwick,2500.0,3000.0,0,False,2
+name:ind:john aldridge,name:ind:john s aldridge,john aldridge,john s aldridge,2500.0,45000.0,1,False,2
+name:ind:john h wells,name:ind:john wells,john h wells,john wells,2500.0,11975.0,1,True,3
+name:ind:john sunley,name:ind:john w sunley,john sunley,john w sunley,2500.0,20000.0,1,False,2
+name:ind:leslie r hurst,name:ind:leslie hurst,leslie r hurst,leslie hurst,2500.0,158800.0,1,False,2
+name:ind:manubhai madhvani,name:ind:manubhai m madhvani,manubhai madhvani,manubhai m madhvani,2500.0,5000.0,0,False,2
+name:ind:mark s fullbrook,name:ind:mark fullbrook,mark s fullbrook,mark fullbrook,2500.0,20000.0,1,False,2
+name:ind:martin d a stanley,name:ind:martin stanley,martin d a stanley,martin stanley,2500.0,15000.0,1,False,2
+name:ind:matthew w ridley,name:ind:matthew ridley,matthew w ridley,matthew ridley,2500.0,40727.86,0,False,2
+name:ind:michael c foster,name:ind:michael foster,michael c foster,michael foster,2500.0,17000.0,0,True,3
+name:ind:michael k moore,name:ind:michael moore,michael k moore,michael moore,2500.0,8450.0,0,False,2
+name:ind:neil osborn,name:ind:neil f osborn,neil osborn,neil f osborn,2500.0,12750.0,0,False,2
+name:ind:patrick c dalby,name:ind:patrick dalby,patrick c dalby,patrick dalby,2500.0,5500.0,1,False,2
+name:ind:peter j taylor,name:ind:peter taylor,peter j taylor,peter taylor,2500.0,4973.0,1,False,2
+name:ind:peter lloyd,name:ind:peter j lloyd,peter lloyd,peter j lloyd,2500.0,20000.0,0,False,2
+name:ind:peter m shawyer,name:ind:peter shawyer,peter m shawyer,peter shawyer,2500.0,5000.0,0,False,2
+name:ind:philip kaziewicz,name:ind:philip b kaziewicz,philip kaziewicz,philip b kaziewicz,2500.0,9000.0,0,False,2
+name:ind:qais zakaria,name:ind:qais e zakaria,qais zakaria,qais e zakaria,2500.0,25000.0,0,False,2
+name:ind:rhoderick m swire,name:ind:rhoderick swire,rhoderick m swire,rhoderick swire,2500.0,23125.0,1,False,2
+name:ind:richard dixon,name:ind:richard m dixon,richard dixon,richard m dixon,2500.0,3000.0,1,False,2
+name:ind:richard g carss,name:ind:richard carss,richard g carss,richard carss,2500.0,25000.0,0,False,2
+name:ind:richard pym,name:ind:richard a pym,richard pym,richard a pym,2500.0,18336.95,1,False,2
+name:ind:robert a james,name:ind:robert james,robert a james,robert james,2500.0,3352.5,0,False,2
+name:ind:robert r lewis,name:ind:robert j lewis,robert r lewis,robert j lewis,2500.0,5000.0,1,True,2
+name:ind:theodore m fraser,name:ind:theodore fraser,theodore m fraser,theodore fraser,2500.0,2500.0,0,False,2
+name:ind:timothy s rowe,name:ind:timothy rowe,timothy s rowe,timothy rowe,2500.0,2500.0,1,False,2
+name:ind:william w stroud,name:ind:william stroud,william w stroud,william stroud,2500.0,14784.13,0,False,2
+name:ind:john l dixon,name:ind:john dixon,john l dixon,john dixon,2463.91,27819.64,1,False,2
+name:ind:david i young,name:ind:david young,david i young,david young,2450.0,137887.24,1,True,4
+name:ind:gregan crawford,name:ind:gregan f crawford,gregan crawford,gregan f crawford,2450.0,8517.0,1,False,2
+name:ind:george w mallinckrodt,name:ind:george mallinckrodt,george w mallinckrodt,george mallinckrodt,2350.0,9500.0,1,False,2
+name:ind:william dorman,name:ind:william h dorman,william dorman,william h dorman,2350.0,8365.0,1,False,2
+name:ind:david r harding,name:ind:david harding,david r harding,david harding,2343.0,2299664.98,1,True,3
+name:ind:simon j wakefield,name:ind:simon wakefield,simon j wakefield,simon wakefield,2286.96,12356.96,1,False,2
+name:ind:paul w kempe,name:ind:paul kempe,paul w kempe,paul kempe,2250.0,50000.0,1,False,2
+name:ind:sara c phillips,name:ind:sara phillips,sara c phillips,sara phillips,2250.0,7060.0,1,False,2
+name:ind:terence j sullivan,name:ind:terence sullivan,terence j sullivan,terence sullivan,2250.0,3000.0,0,False,2
+name:ind:v kirsty rees,name:ind:kirsty rees,v kirsty rees,kirsty rees,2243.0,5656.0,1,False,2
+name:ind:robert i wright,name:ind:robert wright,robert i wright,robert wright,2240.0,4250.0,1,True,3
+name:ind:andrew m waller,name:ind:andrew waller,andrew m waller,andrew waller,2236.05,3303.96,1,False,2
+name:ind:paul gray,name:ind:paul d gray,paul gray,paul d gray,2225.0,7000.0,1,False,2
+name:ind:andrew kempston parkes,name:ind:andrew g kempston parkes,andrew kempston parkes,andrew g kempston parkes,2200.0,11000.0,1,False,2
+name:ind:michael j cowan,name:ind:michael cowan,michael j cowan,michael cowan,2180.0,20000.0,1,False,2
+name:ind:paul r holmes,name:ind:paul holmes,paul r holmes,paul holmes,2175.0,16673.26,1,False,2
+name:ind:sheila m hobden,name:ind:sheila hobden,sheila m hobden,sheila hobden,2160.0,3240.0,1,False,2
+name:ind:robert r hiscox,name:ind:robert hiscox,robert r hiscox,robert hiscox,2100.0,115000.0,1,False,2
+name:ind:simon fisher,name:ind:simon r fisher,simon fisher,simon r fisher,2100.0,7630.0,1,False,2
+name:ind:william f macdougall,name:ind:william macdougall,william f macdougall,william macdougall,2100.0,38000.0,1,False,2
+name:ind:james w martin,name:ind:james t martin,james w martin,james t martin,2050.0,2500.0,1,True,2
+name:ind:john a m nicholls,name:ind:john a nicholls,john a m nicholls,john a nicholls,2049.0,5500.0,1,False,2
+name:ind:robert evans,name:ind:robert j evans,robert evans,robert j evans,2040.0,3400.0,0,False,2
+name:ind:steven webb,name:ind:steven j webb,steven webb,steven j webb,2040.0,40760.0,1,False,2
+name:ind:e annie feltham,name:ind:annie feltham,e annie feltham,annie feltham,2025.0,9025.74,1,False,2
+name:ind:alan g gibbs,name:ind:alan gibbs,alan g gibbs,alan gibbs,2000.0,5000.0,1,False,2
+name:ind:alexander russell,name:ind:alexander c t w russell,alexander russell,alexander c t w russell,2000.0,2000.0,0,False,2
+name:ind:alexia d florman,name:ind:alexia florman,alexia d florman,alexia florman,2000.0,79000.0,0,False,2
+name:ind:alistair barr,name:ind:alistair g barr,alistair barr,alistair g barr,2000.0,215958.73,0,False,2
+name:ind:andrew duff mep,name:ind:andrew n duff mep,andrew duff mep,andrew n duff mep,2000.0,5000.0,1,False,2
+name:ind:andrew fletcher,name:ind:r andrew fletcher,andrew fletcher,r andrew fletcher,2000.0,4400.0,1,False,2
+name:ind:andrew j thompson,name:ind:andrew thompson,andrew j thompson,andrew thompson,2000.0,5500.0,1,False,2
+name:ind:ann g limb,name:ind:ann limb,ann g limb,ann limb,2000.0,56700.0,0,False,2
+name:ind:anthony j bowen,name:ind:anthony bowen,anthony j bowen,anthony bowen,2000.0,2000.0,1,False,2
+name:ind:antony hichens,name:ind:antony p hichens,antony hichens,antony p hichens,2000.0,14000.0,0,False,2
+name:ind:austen reid,name:ind:austen d reid,austen reid,austen d reid,2000.0,2000.0,1,False,2
+name:ind:charles jackson,name:ind:charles r jackson,charles jackson,charles r jackson,2000.0,2500.0,1,False,2
+name:ind:chris g b simpson,name:ind:chris simpson,chris g b simpson,chris simpson,2000.0,12800.0,1,False,2
+name:ind:christopher g davies,name:ind:christopher davies,christopher g davies,christopher davies,2000.0,3000.0,1,False,2
+name:ind:christopher j k fordham,name:ind:christopher fordham,christopher j k fordham,christopher fordham,2000.0,10000.0,1,False,2
+name:ind:christopher j wood,name:ind:christopher wood,christopher j wood,christopher wood,2000.0,708029.3,0,True,3
+name:ind:christopher moore,name:ind:christopher e moore,christopher moore,christopher e moore,2000.0,6000.0,1,False,2
+name:ind:david a turner,name:ind:david turner,david a turner,david turner,2000.0,23550.0,0,False,2
+name:ind:david d sieff,name:ind:david sieff,david d sieff,david sieff,2000.0,11150.0,1,False,2
+name:ind:david f sutherland,name:ind:david sutherland,david f sutherland,david sutherland,2000.0,10000.0,0,False,2
+name:ind:david g gladstone,name:ind:david gladstone,david g gladstone,david gladstone,2000.0,10000.0,1,False,2
+name:ind:david h thomas,name:ind:david g thomas,david h thomas,david g thomas,2000.0,8000.0,0,True,2
+name:ind:david ord,name:ind:david c ord,david ord,david c ord,2000.0,606914.0,0,True,3
+name:ind:david s stevenson,name:ind:david stevenson,david s stevenson,david stevenson,2000.0,28750.0,0,False,2
+name:ind:diane tod,name:ind:diane c tod,diane tod,diane c tod,2000.0,7500.0,1,False,2
+name:ind:edward huw o evans,name:ind:edward huw evans,edward huw o evans,edward huw evans,2000.0,28300.0,1,False,2
+name:ind:esther tager,name:ind:esther m tager,esther tager,esther m tager,2000.0,20500.0,0,False,2
+name:ind:evelyn j collishaw,name:ind:evelyn collishaw,evelyn j collishaw,evelyn collishaw,2000.0,2025.0,1,False,2
+name:ind:frank burke,name:ind:frank j burke,frank burke,frank j burke,2000.0,30000.0,1,False,2
+name:ind:g peter ellis,name:ind:peter ellis,g peter ellis,peter ellis,2000.0,7350.0,1,False,2
+name:ind:george pinto,name:ind:george r pinto,george pinto,george r pinto,2000.0,261231.23,1,False,2
+name:ind:james d buxton,name:ind:james buxton,james d buxton,james buxton,2000.0,7500.0,1,False,2
+name:ind:james draper,name:ind:james d draper,james draper,james d draper,2000.0,4400.0,1,False,2
+name:ind:james fuller,name:ind:james h fuller,james fuller,james h fuller,2000.0,4410.0,1,False,2
+name:ind:james nelson,name:ind:james j nelson,james nelson,james j nelson,2000.0,2000.0,0,False,2
+name:ind:james s morris,name:ind:james morris,james s morris,james morris,2000.0,7500.0,1,False,2
+name:ind:janice flawn cbe,name:ind:janice e flawn cbe,janice flawn cbe,janice e flawn cbe,2000.0,71435.68,1,False,2
+name:ind:jeremy lloyd,name:ind:jeremy w lloyd,jeremy lloyd,jeremy w lloyd,2000.0,84051.0,0,False,2
+name:ind:jill f bristow,name:ind:jill bristow,jill f bristow,jill bristow,2000.0,7000.0,1,False,2
+name:ind:john a guthrie,name:ind:john guthrie,john a guthrie,john guthrie,2000.0,39000.0,1,False,2
+name:ind:john baker,name:ind:john r baker,john baker,john r baker,2000.0,141813.89,0,False,2
+name:ind:john clothier,name:ind:john c clothier,john clothier,john c clothier,2000.0,14000.0,1,False,2
+name:ind:john cluff,name:ind:john g cluff,john cluff,john g cluff,2000.0,5001.0,0,False,2
+name:ind:john d caudwell,name:ind:john caudwell,john d caudwell,john caudwell,2000.0,75000.0,0,False,2
+name:ind:john k lewis,name:ind:john lewis,john k lewis,john lewis,2000.0,86086.47,1,True,5
+name:ind:john l walker,name:ind:john walker,john l walker,john walker,2000.0,3010.0,0,False,2
+name:ind:john m b l kerr,name:ind:john a kerr,john m b l kerr,john a kerr,2000.0,2000.0,0,True,2
+name:ind:john m taylor,name:ind:john d taylor,john m taylor,john d taylor,2000.0,8864.38,1,True,3
+name:ind:john meikle,name:ind:john r g meikle,john meikle,john r g meikle,2000.0,5000.0,1,False,2
+name:ind:john p campbell,name:ind:john campbell,john p campbell,john campbell,2000.0,5000.0,0,False,2
+name:ind:john p milne,name:ind:john l milne,john p milne,john l milne,2000.0,3000.0,0,True,2
+name:ind:john taylor,name:ind:john d taylor,john taylor,john d taylor,2000.0,8864.38,0,True,3
+name:ind:jonathan p wild,name:ind:jonathan wild,jonathan p wild,jonathan wild,2000.0,6000.0,0,False,2
+name:ind:katherine j potts,name:ind:katherine potts,katherine j potts,katherine potts,2000.0,22500.0,1,False,2
+name:ind:kayes ibrahim,name:ind:kayes c ibrahim,kayes ibrahim,kayes c ibrahim,2000.0,2000.0,1,False,2
+name:ind:keith holloway,name:ind:keith e holloway,keith holloway,keith e holloway,2000.0,9436.75,1,False,2
+name:ind:kenneth graham,name:ind:kenneth a graham,kenneth graham,kenneth a graham,2000.0,14500.0,0,False,2
+name:ind:lucy c cady,name:ind:lucy cady,lucy c cady,lucy cady,2000.0,100000.0,1,False,2
+name:ind:mark pritchard,name:ind:mark a pritchard,mark pritchard,mark a pritchard,2000.0,17575.5,0,False,2
+name:ind:mark white,name:ind:mark b white,mark white,mark b white,2000.0,2000.0,0,False,2
+name:ind:mary c coltman,name:ind:mary coltman,mary c coltman,mary coltman,2000.0,3000.0,0,False,2
+name:ind:mary fuller,name:ind:mary k fuller,mary fuller,mary k fuller,2000.0,15950.0,1,False,2
+name:ind:matthew payne,name:ind:matthew w payne,matthew payne,matthew w payne,2000.0,10000.0,1,False,2
+name:ind:michael f adam,name:ind:michael adam,michael f adam,michael adam,2000.0,15000.0,1,False,2
+name:ind:michael hollingbery,name:ind:michael j hollingbery,michael hollingbery,michael j hollingbery,2000.0,51000.0,1,False,2
+name:ind:michael j reid,name:ind:michael reid,michael j reid,michael reid,2000.0,9500.0,0,True,3
+name:ind:michael j roberts,name:ind:michael f roberts,michael j roberts,michael f roberts,2000.0,43055.0,1,True,2
+name:ind:michael sternberg,name:ind:michael v sternberg,michael sternberg,michael v sternberg,2000.0,5000.0,0,False,2
+name:ind:mohammed a zabadne,name:ind:mohammed zabadne,mohammed a zabadne,mohammed zabadne,2000.0,13518.0,0,False,2
+name:ind:nicholas baird,name:ind:nicholas j baird,nicholas baird,nicholas j baird,2000.0,7250.0,1,False,2
+name:ind:nicholas j forman hardy,name:ind:nicholas forman hardy,nicholas j forman hardy,nicholas forman hardy,2000.0,4000.0,1,False,2
+name:ind:nicholas r macandrew,name:ind:nicholas macandrew,nicholas r macandrew,nicholas macandrew,2000.0,10000.0,1,False,2
+name:ind:nicholas t allan,name:ind:nicholas allan,nicholas t allan,nicholas allan,2000.0,27500.0,1,False,2
+name:ind:norman mitchell,name:ind:norman p mitchell,norman mitchell,norman p mitchell,2000.0,4000.0,1,False,2
+name:ind:nurun nabi,name:ind:m d nurun nabi,nurun nabi,m d nurun nabi,2000.0,2000.0,1,False,2
+name:ind:patricia m moynihan,name:ind:patricia m k moynihan,patricia m moynihan,patricia m k moynihan,2000.0,10000.0,1,False,2
+name:ind:paul bate,name:ind:paul w bate,paul bate,paul w bate,2000.0,4000.0,0,False,2
+name:ind:paul s shea,name:ind:paul shea,paul s shea,paul shea,2000.0,4000.0,1,False,2
+name:ind:peter beckwith,name:ind:peter m beckwith,peter beckwith,peter m beckwith,2000.0,35278.1,1,False,2
+name:ind:peter c baker,name:ind:peter baker,peter c baker,peter baker,2000.0,35178.28,0,False,2
+name:ind:peter holt,name:ind:peter j holt,peter holt,peter j holt,2000.0,3785.0,0,False,3
+name:ind:peter rutland,name:ind:peter w j rutland,peter rutland,peter w j rutland,2000.0,55000.0,0,False,2
+name:ind:philip gwyn,name:ind:philip h gwyn,philip gwyn,philip h gwyn,2000.0,165000.0,0,False,2
+name:ind:richard gillham,name:ind:richard j gillham,richard gillham,richard j gillham,2000.0,12000.0,1,False,2
+name:ind:robert a wright,name:ind:robert wright,robert a wright,robert wright,2000.0,4250.0,0,True,3
+name:ind:simon h v acland,name:ind:simon acland,simon h v acland,simon acland,2000.0,2000.0,1,False,2
+name:ind:stephen murphy,name:ind:stephen j murphy,stephen murphy,stephen j murphy,2000.0,2206.16,0,False,2
+name:ind:syed y raza,name:ind:syed h raza,syed y raza,syed h raza,2000.0,2000.0,0,True,2
+name:ind:terry sutton,name:ind:terry r sutton,terry sutton,terry r sutton,2000.0,2717.85,0,False,2
+name:ind:william bullingham,name:ind:william v bullingham,william bullingham,william v bullingham,2000.0,2500.0,1,False,2
+name:ind:william watts,name:ind:william c watts,william watts,william c watts,2000.0,25000.0,0,False,2
+name:ind:darren m ridge,name:ind:darren ridge,darren m ridge,darren ridge,1975.0,5500.0,1,False,2
+name:ind:simon p tindall,name:ind:simon tindall,simon p tindall,simon tindall,1975.0,19000.0,1,False,2
+name:ind:sandra sorrell,name:ind:sandra c sorrell,sandra sorrell,sandra c sorrell,1961.0,4961.0,1,False,2
+name:ind:gareth r thomas mp,name:ind:gareth thomas mp,gareth r thomas mp,gareth thomas mp,1920.0,4240.0,1,False,2
+name:ind:alan joel,name:ind:alan a joel,alan joel,alan a joel,1900.0,2400.0,1,False,2
+name:ind:melvyn j stride,name:ind:melvyn stride,melvyn j stride,melvyn stride,1900.0,2700.0,1,False,2
+name:ind:tobias ellwood,name:ind:tobias m ellwood,tobias ellwood,tobias m ellwood,1889.0,2922.74,1,False,2
+name:ind:michael f cox,name:ind:michael cox,michael f cox,michael cox,1880.0,14805.02,1,False,2
+name:ind:mark andreae,name:ind:mark p andreae,mark andreae,mark p andreae,1855.33,2310.0,1,False,2
+name:ind:david thompson,name:ind:david b thompson,david thompson,david b thompson,1800.0,510000.0,0,False,2
+name:ind:philip day,name:ind:philip e day,philip day,philip e day,1800.0,2500.0,1,False,2
+name:ind:l keith edkins,name:ind:keith edkins,l keith edkins,keith edkins,1790.0,10000.0,1,False,2
+name:ind:peter ewart,name:ind:peter w ewart,peter ewart,peter w ewart,1751.0,2751.99,1,False,2
+name:ind:clifford gundle,name:ind:clifford j gundle,clifford gundle,clifford j gundle,1750.0,7500.0,1,False,2
+name:ind:harriet gundle,name:ind:harriet s gundle,harriet gundle,harriet s gundle,1750.0,7500.0,1,False,2
+name:ind:john t roberts,name:ind:john c roberts,john t roberts,john c roberts,1750.0,407495.0,0,True,3
+name:ind:victor d dalbert,name:ind:victor dalbert,victor d dalbert,victor dalbert,1730.22,1758.0,1,False,2
+name:ind:stephen penneck,name:ind:stephen j penneck,stephen penneck,stephen j penneck,1710.0,2500.0,1,False,2
+name:ind:peter jones,name:ind:peter e jones,peter jones,peter e jones,1700.0,8600.0,0,False,2
+name:ind:thomas r houghton,name:ind:thomas houghton,thomas r houghton,thomas houghton,1700.0,3950.0,1,False,2
+name:ind:tom h simon,name:ind:tom simon,tom h simon,tom simon,1684.22,3070.0,1,False,2
+name:ind:david brown,name:ind:david h brown,david brown,david h brown,1676.78,24500.0,0,True,3
+name:ind:christopher w mclaughlin,name:ind:christopher mclaughlin,christopher w mclaughlin,christopher mclaughlin,1670.0,2500.0,1,False,2
+name:ind:prudence m jupe,name:ind:prudence jupe,prudence m jupe,prudence jupe,1650.0,5500.0,1,False,2
+name:ind:ruth l polling,name:ind:ruth polling,ruth l polling,ruth polling,1645.0,7355.63,1,False,2
+name:ind:andrew j nixon,name:ind:andrew nixon,andrew j nixon,andrew nixon,1600.0,3500.0,0,False,2
+name:ind:annette brooke mp,name:ind:annette l brooke mp,annette brooke mp,annette l brooke mp,1600.0,2500.0,1,False,2
+name:ind:peter h g cadbury,name:ind:peter cadbury,peter h g cadbury,peter cadbury,1600.0,1600.0,1,False,2
+name:ind:r gerald vernon jackson,name:ind:gerald vernon jackson,r gerald vernon jackson,gerald vernon jackson,1600.0,5423.3,1,False,2
+name:ind:keith c hyde,name:ind:keith hyde,keith c hyde,keith hyde,1598.52,6068.07,1,False,2
+name:ind:anthony wood,name:ind:anthony s wood,anthony wood,anthony s wood,1577.0,2236.0,1,False,2
+name:ind:donald c e gorrie,name:ind:donald gorrie,donald c e gorrie,donald gorrie,1571.78,2400.0,1,False,2
+name:ind:richard patient,name:ind:richard j patient,richard patient,richard j patient,1550.0,3771.9,1,False,2
+name:ind:robin m bradburn,name:ind:robin bradburn,robin m bradburn,robin bradburn,1520.0,1680.96,1,False,2
+name:ind:francis s phillimore,name:ind:francis phillimore,francis s phillimore,francis phillimore,1511.0,2500.0,0,False,2
+name:ind:alexander r trotter,name:ind:alexander trotter,alexander r trotter,alexander trotter,1500.0,1010000.0,0,False,2
+name:ind:alun o griffiths,name:ind:alun griffiths,alun o griffiths,alun griffiths,1500.0,41510.0,1,False,2
+name:ind:angus f macdonald,name:ind:angus macdonald,angus f macdonald,angus macdonald,1500.0,108152.0,1,False,2
+name:ind:charles lansdowne,name:ind:charles m lansdowne,charles lansdowne,charles m lansdowne,1500.0,3000.0,1,False,2
+name:ind:christopher g williams,name:ind:christopher williams,christopher g williams,christopher williams,1500.0,9197.05,0,False,2
+name:ind:d laws mp,name:ind:d a laws mp,d laws mp,d a laws mp,1500.0,4200.0,1,False,2
+name:ind:david maclean,name:ind:david l maclean,david maclean,david l maclean,1500.0,12500.0,1,False,2
+name:ind:dennis stickley,name:ind:dennis a stickley,dennis stickley,dennis a stickley,1500.0,10583.77,1,False,2
+name:ind:elizabeth culshaw,name:ind:elizabeth a culshaw,elizabeth culshaw,elizabeth a culshaw,1500.0,3000.0,1,False,2
+name:ind:gregory j tysall,name:ind:gregory tysall,gregory j tysall,gregory tysall,1500.0,2500.0,1,False,2
+name:ind:henry l tee,name:ind:henry tee,henry l tee,henry tee,1500.0,11500.0,1,False,2
+name:ind:henry r m porter,name:ind:henry porter,henry r m porter,henry porter,1500.0,18350.0,0,False,2
+name:ind:jeremy p middleton,name:ind:jeremy middleton,jeremy p middleton,jeremy middleton,1500.0,16760.0,1,False,2
+name:ind:john m jenkins,name:ind:john h jenkins,john m jenkins,john h jenkins,1500.0,100000.0,1,True,2
+name:ind:john m scott,name:ind:john scott,john m scott,john scott,1500.0,7500.0,0,False,2
+name:ind:meral h ece,name:ind:meral ece,meral h ece,meral ece,1500.0,4402.0,1,False,2
+name:ind:peter j mason,name:ind:peter f mason,peter j mason,peter f mason,1500.0,1500.0,1,True,2
+name:ind:peter n tory,name:ind:peter tory,peter n tory,peter tory,1500.0,4000.0,1,False,2
+name:ind:susan h wood,name:ind:susan e wood,susan h wood,susan e wood,1500.0,2500.0,1,True,2
+name:ind:christopher sweetland,name:ind:christopher p sweetland,christopher sweetland,christopher p sweetland,1490.0,1490.0,1,False,2
+name:ind:david j jones,name:ind:david jones,david j jones,david jones,1467.4,47472.99,1,True,4
+name:ind:prudence watts,name:ind:prudence m watts,prudence watts,prudence m watts,1450.0,7350.0,1,False,2
+name:ind:malcolm mildren,name:ind:malcolm k mildren,malcolm mildren,malcolm k mildren,1410.0,2699.5,0,False,2
+name:ind:stephen j knight,name:ind:stephen c knight,stephen j knight,stephen c knight,1410.0,65000.0,1,True,3
+name:ind:christopher j kelly,name:ind:christopher kelly,christopher j kelly,christopher kelly,1400.0,10000.0,1,False,2
+name:ind:richard a lewis,name:ind:richard w lewis,richard a lewis,richard w lewis,1400.0,50000.0,1,True,3
+name:ind:robert a brown,name:ind:robert brown,robert a brown,robert brown,1400.0,5320.06,0,False,2
+name:ind:hilary harper,name:ind:hilary a harper,hilary harper,hilary a harper,1350.0,3885.0,1,False,2
+name:ind:m green mp,name:ind:green mp,m green mp,green mp,1350.0,1800.0,1,False,2
+name:ind:mark williams mp,name:ind:mark f williams mp,mark williams mp,mark f williams mp,1350.0,7200.0,1,False,2
+name:ind:roger king,name:ind:roger m king,roger king,roger m king,1350.0,2000.0,1,False,2
+name:ind:iain s sharpe,name:ind:iain sharpe,iain s sharpe,iain sharpe,1344.0,4368.0,1,False,2
+name:ind:j e randerson am,name:ind:j randerson am,j e randerson am,j randerson am,1332.0,1865.0,1,False,2
+name:ind:michael j german am,name:ind:michael german am,michael j german am,michael german am,1332.0,1332.0,1,False,2
+name:ind:dermot j roaf,name:ind:dermot roaf,dermot j roaf,dermot roaf,1320.0,14940.0,1,False,2
+name:ind:mark a higginbottom,name:ind:mark higginbottom,mark a higginbottom,mark higginbottom,1311.0,3924.0,1,False,2
+name:ind:jeanette l sunderland,name:ind:jeanette sunderland,jeanette l sunderland,jeanette sunderland,1310.1,5540.0,1,False,2
+name:ind:colin l sykes,name:ind:colin sykes,colin l sykes,colin sykes,1307.0,1620.0,1,False,2
+name:ind:pat ost,name:ind:t pat ost,pat ost,t pat ost,1305.0,1755.0,1,False,2
+name:ind:beverley cross,name:ind:beverley a cross,beverley cross,beverley a cross,1300.0,4950.0,1,False,2
+name:ind:david m jones,name:ind:david jones,david m jones,david jones,1300.0,47472.99,1,True,4
+name:ind:jane m dawnay,name:ind:jane dawnay,jane m dawnay,jane dawnay,1300.0,5000.0,0,False,2
+name:ind:judith catto,name:ind:judith m catto,judith catto,judith m catto,1300.0,2000.0,1,False,2
+name:ind:richard walker,name:ind:richard m walker,richard walker,richard m walker,1300.0,9854.0,0,False,2
+name:ind:william g boggia,name:ind:william boggia,william g boggia,william boggia,1300.0,2000.0,1,False,2
+name:ind:j ross finnie,name:ind:ross finnie,j ross finnie,ross finnie,1297.53,2612.87,1,False,2
+name:ind:christopher white,name:ind:christopher j white,christopher white,christopher j white,1290.0,39488.0,1,False,2
+name:ind:stefan a kasprzyk,name:ind:stefan kasprzyk,stefan a kasprzyk,stefan kasprzyk,1284.0,2356.0,1,False,2
+name:ind:michael s reid,name:ind:michael reid,michael s reid,michael reid,1275.0,9500.0,1,True,3
+name:ind:elizabeth d knowles,name:ind:elizabeth knowles,elizabeth d knowles,elizabeth knowles,1260.0,2640.0,1,False,2
+name:ind:f michael wilkes,name:ind:michael wilkes,f michael wilkes,michael wilkes,1256.0,2016.0,1,False,2
+name:ind:rooney berman,name:ind:rooney s berman,rooney berman,rooney s berman,1250.1,3842.25,1,False,2
+name:ind:adrian thompson,name:ind:adrian c thompson,adrian thompson,adrian c thompson,1250.0,6000.0,1,False,2
+name:ind:michael m martin,name:ind:michael martin,michael m martin,michael martin,1250.0,2500.0,1,False,2
+name:ind:simon bailes,name:ind:simon d bailes,simon bailes,simon d bailes,1250.0,5000.0,1,False,2
+name:ind:sue k doughty,name:ind:sue doughty,sue k doughty,sue doughty,1250.0,4500.0,1,False,2
+name:ind:anna m mcnair scott,name:ind:anna mcnair scott,anna m mcnair scott,anna mcnair scott,1209.59,2500.0,1,False,2
+name:ind:david j goodwin,name:ind:david goodwin,david j goodwin,david goodwin,1200.0,9880.0,1,False,2
+name:ind:john e harris,name:ind:john harris,john e harris,john harris,1200.0,83550.0,1,False,2
+name:ind:john e rainbow,name:ind:john rainbow,john e rainbow,john rainbow,1200.0,18720.0,1,False,2
+name:ind:john lloyd,name:ind:e john lloyd,john lloyd,e john lloyd,1200.0,13800.0,1,False,2
+name:ind:john n pantall,name:ind:john pantall,john n pantall,john pantall,1200.0,4135.0,1,False,2
+name:ind:john s lee,name:ind:john lee,john s lee,john lee,1200.0,620000.0,0,True,3
+name:ind:matthew green,name:ind:matthew g green,matthew green,matthew g green,1200.0,4000.0,1,False,2
+name:ind:michael d colne,name:ind:michael colne,michael d colne,michael colne,1200.0,1200.0,1,False,2
+name:ind:paul k burstow mp,name:ind:paul burstow mp,paul k burstow mp,paul burstow mp,1200.0,2414.0,1,False,2
+name:ind:peter g dunphy,name:ind:peter dunphy,peter g dunphy,peter dunphy,1200.0,136274.55,1,False,2
+name:ind:ronald d moss,name:ind:ronald a moss,ronald d moss,ronald a moss,1200.0,1447.68,0,True,2
+name:ind:susan derbyshire,name:ind:susan c derbyshire,susan derbyshire,susan c derbyshire,1170.0,2400.0,1,False,2
+name:ind:christopher m huhne,name:ind:christopher huhne,christopher m huhne,christopher huhne,1150.0,30008.0,1,False,2
+name:ind:david johnson,name:ind:david e johnson,david johnson,david e johnson,1120.0,30500.0,0,True,3
+name:ind:g david johnson,name:ind:david e johnson,g david johnson,david e johnson,1120.0,30500.0,0,True,3
+name:ind:john r wells,name:ind:john wells,john r wells,john wells,1120.0,11975.0,1,True,3
+name:ind:christo cleanthi,name:ind:christo e cleanthi,christo cleanthi,christo e cleanthi,1100.0,30120.0,1,False,2
+name:ind:james f connolly,name:ind:james connolly,james f connolly,james connolly,1100.0,176685.43,1,False,2
+name:ind:john a barrett,name:ind:john barrett,john a barrett,john barrett,1100.0,8850.0,1,False,2
+name:ind:martin g phelps,name:ind:martin phelps,martin g phelps,martin phelps,1100.0,1390.0,1,False,2
+name:ind:julian jones,name:ind:julian d jones,julian jones,julian d jones,1095.0,5000.0,0,False,2
+name:ind:jennifer holmes,name:ind:jennifer r holmes,jennifer holmes,jennifer r holmes,1092.0,3276.0,1,False,2
+name:ind:brian o griffiths,name:ind:brian griffiths,brian o griffiths,brian griffiths,1090.0,2000.0,1,False,2
+name:ind:anne k gee,name:ind:anne gee,anne k gee,anne gee,1086.96,1086.96,1,False,2
+name:ind:david w t rees,name:ind:david rees,david w t rees,david rees,1086.96,2173.92,1,False,2
+name:ind:john w james,name:ind:john e james,john w james,john e james,1086.96,228600.0,0,True,3
+name:ind:john loveys jervoise,name:ind:john t loveys jervoise,john loveys jervoise,john t loveys jervoise,1050.0,4250.0,1,False,2
+name:ind:derek r deedman,name:ind:derek deedman,derek r deedman,derek deedman,1025.16,1211.88,1,False,2
+name:ind:jonathan n bryant,name:ind:jonathan bryant,jonathan n bryant,jonathan bryant,1016.98,5000.0,1,False,2
+name:ind:matt j davies,name:ind:matt davies,matt j davies,matt davies,1002.0,3006.0,1,False,2
+name:ind:jayanti m patel,name:ind:jayanti patel,jayanti m patel,jayanti patel,1001.0,2500.0,0,False,2
+name:ind:leslie g e brannan,name:ind:leslie brannan,leslie g e brannan,leslie brannan,1000.01,5000.0,1,False,2
+name:ind:albert birkett,name:ind:albert e birkett,albert birkett,albert e birkett,1000.0,12500.0,1,False,2
+name:ind:andrew n duff,name:ind:andrew duff,andrew n duff,andrew duff,1000.0,30000.0,1,False,2
+name:ind:lyonel tollemache,name:ind:lyonel h tollemache,lyonel tollemache,lyonel h tollemache,1000.0,6469.0,1,False,2
+name:ind:ralph g northumberland,name:ind:ralph northumberland,ralph g northumberland,ralph northumberland,1000.0,6850.0,1,False,2
+name:ind:trevor burfield,name:ind:trevor l burfield,trevor burfield,trevor l burfield,1000.0,46000.0,1,False,2
+name:ind:marek j trelinski,name:ind:marek trelinski,marek j trelinski,marek trelinski,750.0,1500.0,1,False,2
+name:ind:michael heavens,name:ind:michael a c heavens,michael heavens,michael a c heavens,749.0,1762.25,1,False,2
+name:ind:a l brooke mp,name:ind:a brooke mp,a l brooke mp,a brooke mp,620.0,12100.0,1,False,2
+name:ind:bernard reader,name:ind:bernard h reader,bernard reader,bernard h reader,600.0,16950.0,1,False,2
+name:ind:josephine ward,name:ind:josephine c ward,josephine ward,josephine c ward,600.0,10100.0,1,False,2
+name:ind:m pringle msp,name:ind:m s pringle msp,m pringle msp,m s pringle msp,600.0,1600.0,1,False,2
+name:ind:matthew kimpton smith,name:ind:matthew j kimpton smith,matthew kimpton smith,matthew j kimpton smith,300.0,8800.0,1,False,2
+name:ind:walter paterson,name:ind:walter s paterson,walter paterson,walter s paterson,0.0,2000.0,0,False,2
