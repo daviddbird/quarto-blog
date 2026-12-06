@@ -7,3 +7,8 @@ __pycache__/
 .DS_Store
 /.quarto/
 # _site/ is deliberately NOT ignored: see README (render locally, Netlify serves it)
+data/labels/party_funding/donor_merges_individuals.csv
+data/labels/party_funding/donor_review_top.csv
+data/labels/party_funding/donor_merge_suggestions.csv
+notebooks/party-funding-explore.ipynb
+notebooks/party-funding-explore.ipynb
