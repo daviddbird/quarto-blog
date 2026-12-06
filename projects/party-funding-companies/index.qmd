@@ -1,0 +1,367 @@
+---
+title: "Company donors to UK political parties, checked against Companies House"
+description: "How many company donors can be tied to a real company, how many registration numbers on the register are wrong, and what the companies that give look like."
+date: "2026-12-06"
+categories: [Python, DuckDB, Companies House, entity resolution, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import plotly.express as px
+from IPython.display import HTML, Markdown, display
+
+px.defaults.template = "plotly_white"
+
+ROOT = next(
+    p for p in [Path.cwd(), *Path.cwd().parents]
+    if (p / "data" / "interim" / "party_funding").exists()
+)
+D = ROOT / "data" / "interim" / "party_funding"
+CH = ROOT / "data" / "interim" / "companies_house" / "companies.parquet"
+R = D / "donations_resolved.parquet"
+
+
+def show(df, **kwargs):
+    display(HTML(df.to_html(index=False, border=0, classes="table table-sm", **kwargs)))
+
+
+def fmt_date(ts):
+    return pd.Timestamp(ts).strftime("%d %B %Y").lstrip("0")
+
+
+con = duckdb.connect()
+CD = D / "company_donors.parquet"
+cd = con.sql(f"SELECT * FROM '{CD}'").df()
+cd["total_gbp"] = cd["total_gbp"].astype(float)
+cd["sic1_code"] = cd["sic1_code"].fillna("")
+
+ch_snapshot = fmt_date(con.sql(f"SELECT max(snapshot_date) FROM '{CH}'").fetchone()[0])
+ch_live = int(con.sql(f"SELECT count(*) FROM '{CH}'").fetchone()[0])
+gb = con.sql(f"""
+    SELECT sum(value_gbp) AS gbp, min(donation_date) AS first_date,
+           max(donation_date) AS last_date, max(snapshot_date) AS snapshot
+    FROM '{R}'
+    WHERE is_accepted_donation AND regulated_entity_type = 'Political Party'
+      AND register_name = 'Great Britain'
+""").df().iloc[0]
+ec_snapshot = fmt_date(gb.snapshot)
+gb_total = float(gb.gbp)
+first_year = pd.Timestamp(gb.first_date).year
+last_date = pd.Timestamp(gb.last_date)
+
+n_keys = len(cd)
+total = cd.total_gbp.sum()
+trusted = cd[cd.trusted_number.notna()]
+trusted_share = trusted.total_gbp.sum() / total
+n_companies = cd.company_key.nunique()
+
+# match groups in plain English
+GROUPS = {
+    "reg_found_name_agrees": (1, "Registration number found, name agrees"),
+    "reg_found_name_weak": (1, "Registration number found, name agrees"),
+    "reg_found_name_differs": (2, "Registration number found, but the name differs"),
+    "reg_not_found_name_match_unique": (3, "Number not in the live register; one company has the name and a near-identical number (likely typo)"),
+    "reg_not_found_name_match_far": (4, "Number not in the live register; no safe match"),
+    "reg_not_found_name_match_ambiguous": (4, "Number not in the live register; no safe match"),
+    "reg_not_found_no_match": (4, "Number not in the live register; no safe match"),
+    "no_reg_name_match_unique": (5, "No number on the register; one company has the name"),
+    "no_reg_name_match_ambiguous": (6, "No number on the register; no safe match"),
+    "no_reg_no_match": (6, "No number on the register; no safe match"),
+}
+cd["grp_n"] = cd.match_status.map(lambda s: GROUPS[s][0])
+cd["grp"] = cd.match_status.map(lambda s: GROUPS[s][1])
+grp = (
+    cd.groupby(["grp_n", "grp"], as_index=False)
+    .agg(donors=("donor_key", "size"), gbp=("total_gbp", "sum"))
+    .sort_values("grp_n")
+)
+grp["share"] = grp.gbp / total
+g_agree = grp.loc[grp.grp_n == 1, "share"].sum()
+g_gone = grp.loc[grp.grp_n == 4, "share"].sum()
+g_typo = grp.loc[grp.grp_n == 3, "share"].sum()
+g_differs = grp.loc[grp.grp_n == 2, "share"].sum()
+
+# company profile (trusted matches only)
+tr = trusted.copy()
+tr_total = tr.total_gbp.sum()
+
+CAT = {
+    "FULL": "Full accounts",
+    "GROUP": "Group accounts",
+    "MEDIUM": "Medium",
+    "SMALL": "Small",
+    "MICRO ENTITY": "Micro-entity",
+    "TOTAL EXEMPTION FULL": "Small (total exemption)",
+    "AUDIT EXEMPTION SUBSIDIARY": "Audit-exempt subsidiary",
+    "UNAUDITED ABRIDGED": "Unaudited abridged",
+    "AUDITED ABRIDGED": "Audited abridged",
+    "DORMANT": "Dormant",
+    "NO ACCOUNTS FILED": "No accounts filed",
+    "ACCOUNTS TYPE NOT AVAILABLE": "Not available",
+}
+tr["accounts"] = tr.accounts_category.map(lambda c: CAT.get(c, str(c).title()) if pd.notna(c) else "Not available")
+acc = (
+    tr.groupby("accounts", as_index=False)
+    .agg(donors=("donor_key", "size"), gbp=("total_gbp", "sum"))
+    .sort_values("gbp", ascending=False)
+)
+acc["£m"] = acc.gbp / 1e6
+acc["share"] = acc.gbp / tr_total
+
+age = tr[tr.days_inc_to_first_gift.notna()].copy()
+n_after = int((age.days_inc_to_first_gift < 0).sum())
+age = age[age.days_inc_to_first_gift >= 0]
+
+
+def age_bucket(d):
+    if d <= 365:
+        return "1 Under 1 year"
+    if d <= 1095:
+        return "2 1 to 3 years"
+    if d <= 3650:
+        return "3 3 to 10 years"
+    return "4 Over 10 years"
+
+
+age["bucket"] = age.days_inc_to_first_gift.map(age_bucket)
+agt = (
+    age.groupby("bucket", as_index=False)
+    .agg(donors=("donor_key", "size"), gbp=("total_gbp", "sum"))
+    .sort_values("bucket")
+)
+agt["Age at first gift"] = agt.bucket.str[2:]
+agt["share"] = agt.gbp / agt.gbp.sum()
+young = agt.loc[agt.bucket.str.startswith("1")].iloc[0]
+old_share = agt.loc[agt.bucket.str.startswith("4"), "share"].sum()
+
+DIV = {
+    "01": "Agriculture", "10": "Food manufacturing", "28": "Machinery manufacturing",
+    "35": "Electricity and gas supply", "41": "Construction of buildings",
+    "43": "Specialised construction", "46": "Wholesale trade", "47": "Retail trade",
+    "49": "Land transport", "55": "Accommodation", "56": "Food and beverage services",
+    "58": "Publishing", "59": "Film, video and music", "60": "Broadcasting",
+    "61": "Telecommunications", "62": "Software and IT consultancy", "63": "Information services",
+    "64": "Financial services (excluding insurance)", "65": "Insurance and pensions",
+    "66": "Auxiliary financial services (e.g. fund management)", "68": "Real estate",
+    "69": "Legal and accounting", "70": "Head offices and management consultancy",
+    "71": "Architecture and engineering", "72": "Research and development",
+    "73": "Advertising and market research", "74": "Other professional and technical",
+    "77": "Rental and leasing", "78": "Employment activities",
+    "82": "Business support (including exhibition organisers)", "85": "Education",
+    "86": "Health", "90": "Arts and creative", "92": "Gambling", "93": "Sport and recreation",
+    "94": "Membership organisations",
+}
+
+
+def sector(code):
+    if code == "94920":
+        return "Political organisations (SIC 94920)"
+    if not code:
+        return "No SIC code supplied"
+    return DIV.get(code[:2], f"Other (division {code[:2]})")
+
+
+tr["sector"] = tr.sic1_code.map(sector)
+sec = (
+    tr.groupby("sector", as_index=False)
+    .agg(donors=("donor_key", "size"), gbp=("total_gbp", "sum"))
+    .sort_values("gbp", ascending=False)
+)
+sec["£m"] = sec.gbp / 1e6
+sec["share"] = sec.gbp / tr_total
+pol = sec.loc[sec.sector.str.startswith("Political")]
+pol_gbp = float(pol.gbp.sum())
+pol_n = int(pol.donors.sum())
+
+
+# concentration of company money
+def top_shares(s):
+    s = s.sort_values(ascending=False)
+    t = s.sum()
+    return len(s), s.iloc[0] / t, s.iloc[:5].sum() / t, s.iloc[:10].sum() / t
+
+
+rows = [
+    ("Donor keys (before validation)",) + top_shares(cd.groupby("donor_key").total_gbp.sum()),
+    ("Companies (after validation)",) + top_shares(cd.groupby("company_key").total_gbp.sum()),
+    ("Companies, excluding political organisations",)
+    + top_shares(cd[cd.sic1_code != "94920"].groupby("company_key").total_gbp.sum()),
+]
+conc = pd.DataFrame(rows, columns=["Unit", "Donors", "Top 1", "Top 5", "Top 10"])
+for c in ["Top 1", "Top 5", "Top 10"]:
+    conc[c] = (conc[c] * 100).round(1).map("{:.1f}%".format)
+conc["Donors"] = conc["Donors"].map("{:,}".format)
+
+# Prime Plotly here (hidden) so its one-off loader output does not land in the first chart.
+px.scatter(x=[0], y=[0]).show()
+```
+
+## Summary
+
+```{python}
+display(Markdown(f"""
+- **Scope:** {n_keys:,} company and limited liability partnership donor records, worth £{total / 1e6:,.0f}m, which is {total / gb_total:.0%} of all accepted donations to parties on the Great Britain register ({first_year} to {last_date:%B %Y}).
+- **Validation:** I checked each registration number against the {ch_live / 1e6:.1f} million live companies in the Companies House snapshot of {ch_snapshot}. For {g_agree:.0%} of the money, the number exists and the company's name agrees with the donor's name.
+- **Not found:** for {g_gone:.0%} of the money the number is not among live companies and no company has a safe matching name. These include companies that no longer exist and some mistyped numbers; the snapshot cannot separate the two.
+- **Typos recovered:** a further {g_typo:.1%} of the money has a number that is not in the register but one or two characters from the only company with that name, so I treat it as the same company.
+- **Duplicates:** after validation, {n_keys:,} donor records collapse to {n_companies:,} companies. The ten largest company donors give {conc.iloc[1]["Top 10"]} of company money (against {conc.iloc[0]["Top 10"]} before), so the concentration picture does not hinge on this clean-up.
+- **Profile:** {old_share:.0%} of matched company money comes from companies that were more than ten years old at their first gift; {young["share"]:.1%} from companies less than a year old.
+"""))
+```
+
+This is a data-quality and description exercise. It does not test whether any donation was permissible, and it says nothing about intent or influence.
+
+## What is being checked
+
+Companies and limited liability partnerships are permissible donors only if they are registered in the UK and carry on business here, and the register records a company registration number for them. That number is entered by the party, so typos and truncations creep in. Companies House publishes the company registry, so I can check each number against it, compare the names, and add what the registry knows: when the company was incorporated, what it does and how big its accounts are.
+
+The analysis starts from the donor records built in the [concentration project](../party-funding/), and keeps accepted donations to political parties from donors whose status is company or limited liability partnership.
+
+## How well do the registration numbers hold up?
+
+```{python}
+tbl = grp.assign(
+    **{
+        "Donor records": grp.donors.map("{:,}".format),
+        "£m": (grp.gbp / 1e6).round(1).map("{:,.1f}".format),
+        "Share of value": (grp.share * 100).round(1).map("{:.1f}%".format),
+    }
+).rename(columns={"grp": "Outcome"})[["Outcome", "Donor records", "£m", "Share of value"]]
+show(tbl)
+```
+
+```{python}
+#| label: fig-match
+#| fig-cap: "Share of company donations by validation outcome (accepted donations to parties, Great Britain register)."
+f = grp.assign(label=grp.grp.str.wrap(48).str.replace("\n", "<br>"), pct=grp.share * 100)
+fig = px.bar(f.iloc[::-1], x="pct", y="label", orientation="h", text=f.iloc[::-1].pct.map("{:.1f}%".format))
+fig.update_traces(marker_color="#3b6ea5", textposition="outside", cliponaxis=False)
+fig.update_layout(xaxis_title="Share of company donations (%)", yaxis_title=None, height=460, margin=dict(l=10, r=40, t=10, b=40))
+fig.show()
+```
+
+```{python}
+display(Markdown(f"""
+Two things stand out. First, most of the money ties cleanly to a live company, so the register's company numbers are mostly reliable. Second, the largest group of problems is not typos but numbers that are no longer on the register at all ({g_gone:.0%} of the money). The snapshot holds live companies only, so a donor that has since been dissolved looks the same as a mistyped number. I therefore describe this group as "not in the live register" and do not claim these numbers are wrong.
+
+The {g_differs:.1%} of money where the number exists but the name is different is where the register's number really is wrong, or the donor was renamed in a way the previous-name list does not capture. These records are kept but not treated as validated.
+"""))
+```
+
+## What do the companies that give look like?
+
+The rest of this page describes the donors that tie to a company (a number that exists and a matching name, or a safe name-based correction): {len(tr):,} records and £{tr_total / 1e6:,.0f}m. Everything below is as recorded in the Companies House snapshot of {ch_snapshot}, not as at the time of the donation.
+
+### Size of accounts
+
+```{python}
+#| label: fig-accounts
+#| fig-cap: "Company donations by the type of accounts the company files, £m (matched companies; as at the snapshot date)."
+a = acc.assign(text=acc["£m"].map("£{:,.1f}m".format))
+fig = px.bar(a.iloc[::-1], x="£m", y="accounts", orientation="h", text=a.iloc[::-1].text, hover_data={"donors": True})
+fig.update_traces(marker_color="#3b6ea5", textposition="outside", cliponaxis=False)
+fig.update_layout(xaxis_title="Donations, £m", yaxis_title=None, height=440, margin=dict(l=10, r=60, t=10, b=40))
+fig.show()
+```
+
+The accounts type is a rough guide to a company's size, and a record of what the company files, not of what it can afford. Many donors are groups or subsidiaries giving on behalf of a larger business.
+
+### Age of the company at its first gift
+
+```{python}
+#| label: fig-age
+#| fig-cap: "Company donations by the company's age at its first recorded gift (matched companies)."
+t = agt.assign(text=(agt.share * 100).map("{:.0f}%".format))
+fig = px.bar(t, x="Age at first gift", y="gbp", text=t.text, hover_data={"donors": True, "gbp": ":,.0f"})
+fig.update_traces(marker_color="#3b6ea5", textposition="outside", cliponaxis=False)
+fig.update_layout(xaxis_title=None, yaxis_title="Donations, £", height=380, margin=dict(l=10, r=10, t=10, b=40))
+fig.show()
+```
+
+```{python}
+display(Markdown(f"""
+{old_share:.0%} of matched company money comes from companies that were already more than ten years old when they first gave. {int(young["donors"])} companies (£{young["gbp"] / 1e6:.1f}m) were less than a year old at their first gift. Newly formed companies are common for ordinary reasons, such as a project or property vehicle, and the age is context rather than evidence of anything. {n_after} matched records were left out of this chart because the registry shows the company incorporated after the first gift; these are successor entities, for example a firm converting to a limited liability partnership.
+"""))
+```
+
+### What the companies do
+
+```{python}
+#| label: fig-sector
+#| fig-cap: "Company donations by sector (first SIC code on the company's record; twelve largest groups by value)."
+s = sec.head(12)
+fig = px.bar(s.iloc[::-1], x="£m", y="sector", orientation="h", text=s.iloc[::-1]["£m"].map("£{:,.1f}m".format), hover_data={"donors": True})
+fig.update_traces(marker_color="#3b6ea5", textposition="outside", cliponaxis=False)
+fig.update_layout(xaxis_title="Donations, £m", yaxis_title=None, height=520, margin=dict(l=10, r=60, t=10, b=40))
+fig.show()
+```
+
+```{python}
+display(Markdown(f"""
+Holding companies, head offices and property companies lead, partly because groups often give through a holding or property company rather than an operating business. A SIC code describes what a company says it does, and it is often a default. {pol_n} matched donors (£{pol_gbp / 1e6:,.1f}m) are registered under the code for political organisations; many of these look like constituency associations and similar bodies that are themselves companies, so they are funds moving within the party system rather than outside business money. They are shown separately here and left out of one of the concentration rows below.
+"""))
+```
+
+## Does validating the donors change the concentration picture?
+
+```{python}
+show(conc)
+```
+
+```{python}
+display(Markdown(f"""
+Collapsing duplicate donor records into companies moves the ten-donor share of company money from {conc.iloc[0]["Top 10"]} to {conc.iloc[1]["Top 10"]}. Excluding political organisations gives {conc.iloc[2]["Top 10"]}. The concentration findings in the [first project](../party-funding/) are therefore not an artefact of company-number noise.
+"""))
+```
+
+## Method
+
+```{python}
+display(Markdown(f"""
+1. **Population.** Accepted donations to political parties on the Great Britain register from donors with status company or limited liability partnership, grouped by the donor key built in the first project ({n_keys:,} keys).
+2. **Companies House data.** The Free Company Data Product, snapshot of {ch_snapshot}: {ch_live:,} live companies. Dissolved companies are not in this file.
+3. **Exact join.** Each donor's registration number is joined to the company number. Numbers with a lost leading zero were restored in the first project.
+4. **Name check.** Names are compared after the same normalisation on both sides (case, punctuation, "and"/"&", legal suffixes such as Ltd, PLC and LLP, and a leading "The"), against the company's current name and up to ten previous names. A similarity score from 0 to 100 combines word-order-insensitive matching, matching with spaces removed (so "J.S." and "JS" agree) and a subset test (so a short name matches a longer one that contains it). Scores of 90 or more count as agreement, 70 to 89 as partial agreement, and below 70 as a different name.
+5. **Name-only matching.** Where the number is missing or not in the register, I look for companies with the same normalised name. A match is accepted when exactly one company has the name, it was incorporated no later than the donor's last gift (a later company that reused a dissolved company's name cannot be the donor), and, when the donor gave a number, the two numbers differ by at most two edits (also compared with prefix letters and leading zeros removed, which catches a digit that has slipped along).
+6. **Company key.** Trusted matches take the company number as their key, so records for one company under different spellings or numbers combine. Everything else keeps its donor key.
+7. **Enrichment.** Incorporation date, company status, accounts category and SIC codes come from the snapshot.
+"""))
+```
+
+## Limitations
+
+- **Live companies only.** A donor that has since been dissolved cannot be validated from this file. Around 12% of the money sits in that group, and I cannot say how much of it is typos and how much is dissolved companies.
+- **Today's profile, not the donor's profile at the time.** Accounts type, SIC code and company status are as at the snapshot. Company age at first gift is exact because incorporation dates do not change.
+- **Names are a weak signal.** Name similarity can miss genuine renames and can agree for different companies with similar names. The number-plus-name test is stronger than either alone, and I would not rely on a name-only match for a single donor.
+- **Individuals are not covered.** This page looks at companies and limited liability partnerships only. Donations from individuals, trade unions and associations are out of scope.
+- **Description, not compliance.** The checks do not test whether a donor met the legal tests for a permissible donor, and a company being young, small or in an unusual sector says nothing about that.
+- **Nominal values.** Pound amounts are not adjusted for inflation.
+
+## Data sources and licence
+
+Electoral Commission, [political donations register](https://search.electoralcommission.org.uk/), extract of the date shown on the [concentration project page](../party-funding/). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+Companies House, [Free Company Data Product](https://download.companieshouse.gov.uk/en_output.html), snapshot of the date shown above. Contains information from Companies House. I have not found an explicit licence statement for this product, so the data is used here for analysis only, with the source and snapshot date given; no data from it is republished.
+
+This analysis is my own work. It is not endorsed by the Electoral Commission or Companies House, and any errors are mine. The page presents aggregated results and does not name individual donors.
+
+## Reproducing this analysis
+
+Run the [concentration pipeline](../party-funding/) first, then load the Companies House file and run the validation. From the repository root:
+
+```bash
+# Download the Free Company Data Product (one CSV) into data/raw/companies_house/<snapshot date>/
+# then convert it to Parquet and write a manifest
+python src/companies_house/load.py
+
+# Validate company donors against it and write company_donors.parquet
+python src/party_funding/companies.py
+```

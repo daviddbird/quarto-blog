@@ -314,7 +314,7 @@ display(Markdown(f"""
 - **Donor counts are upper bounds.** The largest donors were reviewed by hand, but the long tail still contains name variants and typos that were not merged.
 - **Individuals are identified by name only.** The register does not publish individuals' postcodes, so two different people with the same name could be merged, and one person under different spellings could be split.
 - **Two large candidate merges were not made.** The evidence was insufficient (see Method). If either is in fact one donor, concentration for the parties involved is slightly understated.
-- **Company numbers are noisy.** The register contains mistyped or truncated registration numbers, which can split one company into several. Validating them against Companies House is planned.
+- **Company numbers are noisy.** The register contains mistyped or truncated registration numbers, which can split one company into several. I check them against Companies House in a [follow-up project](../party-funding-companies/).
 - **Concentration is not influence.** The analysis cannot show why donors give or what they receive, and it excludes membership income, public funding and anything below the thresholds.
 - **Nominal values.** Pound amounts are not adjusted for inflation.
 
