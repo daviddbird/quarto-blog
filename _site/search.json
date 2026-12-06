@@ -1,10 +1,87 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "David Bird",
+    "objectID": "projects/party-funding/index.html",
+    "href": "projects/party-funding/index.html",
+    "title": "Donor concentration in UK political party funding",
     "section": "",
-    "text": "I turn messy, real-world data into decisions people can act on.\nThe projects here use public data only, show the method as well as the result, and link to the code.\nSee projects"
+    "text": "Data: 77,672 accepted donations worth £1.29bn (nominal) to 97 parties on the Great Britain register, 2001 to June 2026, from the Electoral Commission’s donations register (extract of 29 November 2026).\nRange: across the 9 parties with at least £3m in donations and 20 donors, the ten largest donors account for between 15% (Conservative and Unionist Party) and 92% (Co-operative Party) of a party’s donations.\nDifferent sources of money: the mix of donor types differs sharply between parties (individuals, companies, trade unions, associations), which shapes how concentrated each party’s funding is.\nRobustness: excluding aggregated rows, or donors that are associations or other parties, changes top-ten shares by at most 4.1 percentage points for the parties charted.\n\n\n\nThe same method, filters and thresholds are applied to every party. The analysis describes reported donations only; it says nothing about influence, and it does not show parties’ total income."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#summary",
+    "href": "projects/party-funding/index.html#summary",
+    "title": "Donor concentration in UK political party funding",
+    "section": "",
+    "text": "Data: 77,672 accepted donations worth £1.29bn (nominal) to 97 parties on the Great Britain register, 2001 to June 2026, from the Electoral Commission’s donations register (extract of 29 November 2026).\nRange: across the 9 parties with at least £3m in donations and 20 donors, the ten largest donors account for between 15% (Conservative and Unionist Party) and 92% (Co-operative Party) of a party’s donations.\nDifferent sources of money: the mix of donor types differs sharply between parties (individuals, companies, trade unions, associations), which shapes how concentrated each party’s funding is.\nRobustness: excluding aggregated rows, or donors that are associations or other parties, changes top-ten shares by at most 4.1 percentage points for the parties charted.\n\n\n\nThe same method, filters and thresholds are applied to every party. The analysis describes reported donations only; it says nothing about influence, and it does not show parties’ total income."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#what-the-data-covers",
+    "href": "projects/party-funding/index.html#what-the-data-covers",
+    "title": "Donor concentration in UK political party funding",
+    "section": "What the data covers",
+    "text": "What the data covers\nThe Electoral Commission publishes a register of donations to parties and other regulated entities. The register includes public funding and gifts that were later returned, so I first narrow it to the donations that count as private money accepted by a party.\n\n\n\n\n\n\nStep\nRows\n£m\n\n\n\n\nAll rows in the register extract\n94,887\n1,745.3\n\n\nAccepted donations (excluding public funds, impermissible or unidentified donors, unreported totals, returned, forfeited or deferred gifts)\n90,224\n1,477.7\n\n\n... to political parties\n78,257\n1,298.3\n\n\n... on the Great Britain register (analysis population)\n77,672\n1,292.4\n\n\n\n\n\n\n\n\nNorthern Irish parties report on a separate register with different history and rules. Accepted donations to parties on that register total £5.9m (0.5% of the combined total), so they are left out of the headline figures and could be analysed separately (the pipeline supports it)."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#how-concentrated-is-each-partys-funding",
+    "href": "projects/party-funding/index.html#how-concentrated-is-each-partys-funding",
+    "title": "Donor concentration in UK political party funding",
+    "section": "How concentrated is each party’s funding?",
+    "text": "How concentrated is each party’s funding?\nFor each party I add up each donor’s gifts and rank donors by total. The chart shows how the party’s donations divide between its largest donor, the next four, the next five, and everyone else.\n\n\n\n\n                            \n                                            \n\n\nFigure 1: Share of each party’s accepted donations by donor rank, 2001 to 2026. Parties with at least £3m in donations and 20 donors; Great Britain register.\n\n\n\n\nSmaller parties are left out because shares from a handful of donors are not informative: a party with one donor is 100% concentrated by construction."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#where-the-money-comes-from",
+    "href": "projects/party-funding/index.html#where-the-money-comes-from",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Where the money comes from",
+    "text": "Where the money comes from\n\n\n\n\n                            \n                                            \n\n\nFigure 2: Share of each party’s accepted donations by type of donor. Same parties as above.\n\n\n\n\nThree features of the donations affect how to read the figures above:\n\n\n\n\n\n\nParty\nGiven to the central party (%)\nNon-cash gifts (%)\nAggregated rows (%)\n\n\n\n\nConservative and Unionist Party\n89\n6\n2\n\n\nLabour Party\n88\n6\n2\n\n\nLiberal Democrats\n58\n5\n10\n\n\nReform UK\n100\n0\n1\n\n\nCo-operative Party\n93\n2\n1\n\n\nUK Independence Party (UKIP)\n78\n36\n6\n\n\nScottish National Party (SNP)\n97\n1\n1\n\n\nGreen Party\n70\n1\n13\n\n\nPlaid Cymru - The Party of Wales\n86\n7\n5\n\n\n\n\n\n\nDonations to a party’s local units (constituency associations and similar) are rolled up to the party, so “central” shows how much of the money is not local. “Aggregated rows” are register entries that, as I understand the Commission’s data, combine several smaller gifts; they are kept in the headline figures and tested in the sensitivity analysis below.\n\n\nThe Co-operative Party is included for completeness. 95% of its donations come from donors in the other category (societies, trusts and similar bodies), and its ten largest donors account for 92% of the total."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#has-concentration-changed-over-time",
+    "href": "projects/party-funding/index.html#has-concentration-changed-over-time",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Has concentration changed over time?",
+    "text": "Has concentration changed over time?\n\n\n\n\n                            \n                                            \n\n\nFigure 3: Share of a year’s accepted donations given by the party’s ten largest donors in that year. Four largest parties by total donations; years with fewer than 20 donors are left as gaps. Dotted line: reporting thresholds raised in November 2023.\n\n\n\n\n\n\nShares are unaffected by inflation, which is why they are used here rather than pound amounts (all pound figures in this analysis are nominal). Single years are noisy because one large gift can move a party’s share, and 2026 is a part-year (the latest donations to parties in this extract are dated 30 June 2026). Where a party had fewer than 20 donors in a year, the line is left blank rather than joined across the gap. Reporting thresholds also changed during the period (for central parties from £5,000 to £7,500 after the Political Parties and Elections Act 2009 and to £11,180 in 2023; for local units from £1,000 to £1,500 and then £2,230), so the number of mid-sized donors on the register is not strictly comparable across years."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#does-the-answer-depend-on-what-counts-as-a-donor",
+    "href": "projects/party-funding/index.html#does-the-answer-depend-on-what-counts-as-a-donor",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Does the answer depend on what counts as a donor?",
+    "text": "Does the answer depend on what counts as a donor?\nTwo judgement calls could change the picture, so I test both.\n\nAggregated rows. Exclude register rows flagged as aggregations.\nAssociations and parties as donors. Many unincorporated associations and registered parties that give to a party are themselves party-affiliated (council groups, fundraising societies, clubs, other parties), so their gifts may not be outside money. Exclude donors with those statuses. Some are supporter groups that arguably are outside donors, so I show both views rather than choosing one.\n\n\n\n\n\n\n\nParty\nTop-10 share (%): all\nTop-10 share (%): excluding aggregated rows\nTop-10 share (%): excluding associations and parties\nDonors: all\nDonors: excluding associations and parties\n\n\n\n\nConservative and Unionist Party\n15.5\n15.7\n14.4\n7993\n7579\n\n\nLabour Party\n63.0\n63.5\n65.5\n2975\n2471\n\n\nLiberal Democrats\n25.2\n27.4\n27.5\n4389\n3982\n\n\nReform UK\n81.1\n82.0\n81.1\n149\n149\n\n\nCo-operative Party\n91.9\n92.5\n91.9\n49\n48\n\n\nUK Independence Party (UKIP)\n57.1\n59.1\n57.3\n428\n425\n\n\nScottish National Party (SNP)\n64.9\n65.9\n65.0\n209\n208\n\n\nGreen Party\n30.2\n34.4\n30.6\n351\n343\n\n\nPlaid Cymru - The Party of Wales\n64.4\n66.9\n65.2\n103\n95"
+  },
+  {
+    "objectID": "projects/party-funding/index.html#method",
+    "href": "projects/party-funding/index.html#method",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Method",
+    "text": "Method\n\n\n\nSource. The Electoral Commission’s donations register, downloaded in full on 29 November 2026 and stored unchanged (see Data source and licence below).\nScope. The funnel table above: accepted donations to political parties on the Great Britain register. Public funds, impermissible or unidentified donors, “total value not reported individually” lines and returned, forfeited or deferred gifts are excluded.\nRoll-up. Donations to every accounting unit of a party (central party and local units) are added up under the party’s regulated-entity ID, so renamed parties stay together.\nDonor identity. The register’s own donor ID is not a stable identifier: the same donor can appear under hundreds of IDs. Donors are identified instead by company registration number where there is one (after restoring lost leading zeros), otherwise by a normalised name (case, punctuation, honorifics, legal suffixes and bracketed acronyms removed). I then reviewed the largest donors by hand and applied 72 merges: middle-initial variants that met a rule (no conflicting initials, at least one recipient party in common, and a smaller variant of at least £100,000), plus a handful of manual merges for a spelling variant and for successor unions (for example, Amicus and Transport and General Workers Union sections merged into Unite). Two of the largest candidate merges, where the smaller variant had given about £2.0m and £1.7m across all recipients, were deliberately left unmerged: for one, the two variants have no recipient party in common; for the other, the name group contains incompatible middle initials, which suggests more than one person.\nMeasures. Each donor’s gifts to a party are summed and ranked. The top-1, top-5 and top-10 shares are the proportion of the party’s donations from its largest one, five and ten donors.\nChecks. The aggregation and association tests above, and reviews of the pipeline’s counts at each step."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#limitations",
+    "href": "projects/party-funding/index.html#limitations",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Limitations",
+    "text": "Limitations\n\nReported donations only. Gifts below the reporting thresholds do not appear. The thresholds rose after the Political Parties and Elections Act 2009 and again in 2023, so donor counts and the share of mid-sized donors are not strictly comparable across years.\nDonor counts are upper bounds. The largest donors were reviewed by hand, but the long tail still contains name variants and typos that were not merged.\nIndividuals are identified by name only. The register does not publish individuals’ postcodes, so two different people with the same name could be merged, and one person under different spellings could be split.\nTwo large candidate merges were not made. The evidence was insufficient (see Method). If either is in fact one donor, concentration for the parties involved is slightly understated.\nCompany numbers are noisy. The register contains mistyped or truncated registration numbers, which can split one company into several. Validating them against Companies House is planned.\nConcentration is not influence. The analysis cannot show why donors give or what they receive, and it excludes membership income, public funding and anything below the thresholds.\nNominal values. Pound amounts are not adjusted for inflation."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#data-source-and-licence",
+    "href": "projects/party-funding/index.html#data-source-and-licence",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Data source and licence",
+    "text": "Data source and licence\nSource: Electoral Commission, political donations register.\nContains public sector information licensed under the Open Government Licence v3.0.\nThis analysis is my own work. It is not endorsed by the Electoral Commission, and any errors are mine.\n\n\nThe page presents aggregated results and does not name individual donors."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#reproducing-this-analysis",
+    "href": "projects/party-funding/index.html#reproducing-this-analysis",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Reproducing this analysis",
+    "text": "Reproducing this analysis\nThe pipeline lives in src/party_funding/ and each step writes its output to disk. Run them in this order from the repository root:\n# 1. Download the register and store the raw snapshot\npython src/party_funding/load.py\n\n# 2. Type the columns and flag the donation streams\npython src/party_funding/clean.py\n\n# 3. Resolve donors and apply the reviewed merges\n#    (organisation merges are in data/labels/party_funding/donor_merges.csv;\n#    merges for individual donors are kept locally and not published)\npython src/party_funding/donors.py\n\n# 4. Build the concentration, mix and sensitivity tables\npython src/party_funding/concentration.py"
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Donor concentration in UK political party funding\n\n\n\nPython\n\n\nDuckDB\n\n\nentity resolution\n\n\npublic data\n\n\n\nHow much of each party’s reported donation income comes from its largest donors, and how sensitive is that to what we count as a donor?\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -14,10 +91,10 @@
     "text": "I’m a data analyst based in Edinburgh. I enjoy the part of analysis that comes before the charts: working out what the question really is, getting messy data into a trustworthy shape, and explaining the result so people can act on it. I work mostly in SQL and Python, with R, Power BI and Microsoft Fabric where the job calls for them.\nI started in GIS at Esri UK, where I spent seven years supporting projects, before retraining in data analysis at CodeClan in 2019. I then worked as a data scientist at Topolytics working on a digital waste tracking POC, and as a business intelligence analyst at the University of Edinburgh’s School of Engineering working on their Work Allocation Management (WAM) system and helping to improve reporting within the School. Since October 2025 I’ve been a data analyst at Hyble, working on data pipelines and reporting in Microsoft Fabric and Power BI, integrating HubSpot and UserPilot data. I also use Claude to work faster and more carefully, and I’ve built tools for my team’s commercial staff.\nThis site is where I work through problems in public. Every project uses open data, shows the method as well as the result, and links to the code.\nContact me on LinkedIn"
   },
   {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "David Bird",
     "section": "",
-    "text": "My first project is coming soon: an analysis of who owns England’s waste-handling capacity, linking Environment Agency waste data to Companies House."
+    "text": "I turn messy, real-world data into decisions people can act on.\nThe projects here use public data only, show the method as well as the result, and link to the code.\nSee projects"
   }
 ]
