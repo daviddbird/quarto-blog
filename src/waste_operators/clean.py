@@ -13,6 +13,9 @@ import unicodedata
 # Legal-form words, removed only when they END the name
 LEGAL_FORMS = {"limited", "ltd", "plc", "llp", "lp", "cic", "cio", "unlimited"}
 
+# Common misspellings of "limited" at the end of a name (read as "limited")
+_FORM_TYPOS = {"limted", "limitd", "limitied", "limeted", "limitted"}
+
 # Spelled-out or spaced-out forms, rewritten before tokenising
 _PHRASES = [
     (r"\bpublic limited company\b", " plc "),
@@ -46,13 +49,17 @@ def split_legal_form(name) -> tuple[str, str]:
     ('james cropper', 'plc')
     >>> split_legal_form("MYERS SKIP HIRE L T D")
     ('myers skip hire', 'ltd')
+    >>> split_legal_form("NELSON PLANT HIRE LIMTED")
+    ('nelson plant hire', 'limited')
     >>> split_legal_form(None)
     ('', '')
     """
     if name is None or (isinstance(name, float) and name != name):  # None or NaN
         return "", ""
-    text = unicodedata.normalize("NFKD", str(name))
-    text = "".join(ch for ch in text if not unicodedata.combining(ch))  # strip accents
+    text = str(name)
+    if not text.isascii():  # accents only need stripping for non-ASCII names (a big speed-up on 5.7M names)
+        text = unicodedata.normalize("NFKD", text)
+        text = "".join(ch for ch in text if not unicodedata.combining(ch))  # strip accents
     text = text.lower()
     text = _TRADING_AS.split(text, maxsplit=1)[0]
     text = text.replace("&", " and ")
@@ -68,8 +75,10 @@ def split_legal_form(name) -> tuple[str, str]:
     if tokens and tokens[-1] == "the":        # "... LIMITED (THE)"
         tokens = tokens[:-1]
     form = ""
-    if tokens and tokens[-1] in LEGAL_FORMS:
+    if tokens and (tokens[-1] in LEGAL_FORMS or tokens[-1] in _FORM_TYPOS):
         form = tokens.pop()
+        if form in _FORM_TYPOS:
+            form = "limited"
     return " ".join(tokens), form
 
 
@@ -89,9 +98,10 @@ def standardise_name(name) -> str:
 # House from those we don't. These are heuristics: check the 'unclear' group by eye.
 # ---------------------------------------------------------------------------
 _PUBLIC = re.compile(
-    r"\b(council|borough|county|district|metropolitan|unitary|authority|nhs|"
+    r"\b(defra|council|borough|county|district|metropolitan|unitary|authority|nhs|"
     r"hospital|hospitals|university|police|environment agency|highways|"
-    r"network rail|ministry of defence)\b|\bm b c\b|\bmbc\b"
+    r"network rail|ministry of defence|primary care trust|foundation trust|health authority)\b|"
+    r"\bm b c\b|\bmbc\b"
 )
 _BUSINESS_WORD = re.compile(
     r"\b(group|holdings|services|recycling|waste|skip|skips|hire|plant|environmental|"
@@ -111,6 +121,10 @@ def classify_operator(name) -> str:
     >>> classify_operator("ESSEX COUNTY COUNCIL")
     'public_body'
     >>> classify_operator("TAMESIDE M B C")
+    'public_body'
+    >>> classify_operator("BLACKWATER VALLEY & HART PRIMARY CARE TRUST")
+    'public_body'
+    >>> classify_operator("DEFRA")
     'public_body'
     >>> classify_operator("Roland Head")
     'individual_or_unregistered'
