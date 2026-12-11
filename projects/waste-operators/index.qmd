@@ -1,34 +1,252 @@
 ---
 title: "Who really handles England's waste?"
-description: "Linking waste site operators to Companies House to show who owns the capacity."
-date: "2026-12-01"
-categories: [SQL, Python, entity matching, public data]
-draft: true
+description: "Linking waste site operators to Companies House legal entities and parent groups, and what that does to the picture of who handles England's waste."
+date: "2026-12-11"
+categories: [Python, DuckDB, Companies House, entity matching, public data]
 jupyter: python3
+execute:
+  echo: false
+  warning: false
 ---
 
 ```{python}
-#| label: setup
 #| include: false
+import json
+import re
 import sys
-sys.path.append("src")
+from pathlib import Path
 
+import duckdb
 import pandas as pd
+import plotly.express as px
+from IPython.display import HTML, Markdown, display
+
+px.defaults.template = "plotly_white"
+
+ROOT = next(
+    p for p in [Path.cwd(), *Path.cwd().parents]
+    if (p / "data" / "interim" / "waste_operators").exists()
+)
+sys.path.insert(0, str(ROOT / "src"))
+from waste_operators.clean import classify_operator  # noqa: E402
+
+W = ROOT / "data" / "interim" / "waste_operators"
+CHD = ROOT / "data" / "interim" / "companies_house"
+RECEIVED = ROOT / "data" / "interim" / "waste_received_2025.parquet"
+BLUE = "#3b6ea5"
+
+
+def show(df, **kwargs):
+    display(HTML(df.to_html(index=False, border=0, classes="table table-sm", **kwargs)))
+
+
+def fmt_date(s):
+    return pd.Timestamp(s).strftime("%d %B %Y").lstrip("0")
+
+
+def pct(x, d=1):
+    return f"{x * 100:.{d}f}%"
+
+
+def tidy(name):
+    n = str(name)
+    if n.isupper() or n.islower():
+        n = n.title()
+    for a, b in [(r"\bUk\b", "UK"), (r"\bEs\b", "ES"), (r"\bPlc\b", "plc"), (r"\bLlp\b", "LLP"), (r"\bAnd\b", "and"), (r"\bOf\b", "of")]:
+        n = re.sub(a, b, n)
+    return n
+
+
+con = duckdb.connect()
+g = con.sql(f"SELECT * FROM '{W / 'operator_groups.parquet'}'").df()
+g["tonnes_received"] = g["tonnes_received"].astype(float)
+ev = json.loads((W / "evaluation_summary.json").read_text(encoding="utf-8"))
+ch_snapshot = fmt_date(json.loads((CHD / "manifest.json").read_text())["snapshot"])
+psc_man = json.loads((CHD / "psc_manifest.json").read_text())
+psc_snapshot = fmt_date(psc_man["snapshot_date"])
+
+total = g.tonnes_received.sum()
+n_ops = len(g)
+matched = g.company_number.notna()
+matched_share = g.loc[matched, "tonnes_received"].sum() / total
+
+# ---------- stages in plain English ----------
+ORDER = [
+    "Exact: same name and legal form",
+    "Same name once spaces are ignored",
+    "Name only (operator has no legal form)",
+    "Close spelling (fuzzy)",
+    "Not matched: several equally good companies",
+    "Not matched: same name, different legal form",
+    "Not matched: no candidate company",
+    "Not attempted: councils and public bodies",
+    "Not attempted: individuals and unregistered traders",
+]
+
+
+def stage_group(s):
+    if s.endswith("_ambiguous"):
+        return ORDER[4]
+    if s.startswith("exact_"):
+        return ORDER[0]
+    if s.startswith("squashed_"):
+        return ORDER[1]
+    if s.startswith("stem_"):
+        return ORDER[2]
+    if s.startswith("fuzzy_"):
+        return ORDER[3]
+    return {
+        "review_form_differs": ORDER[5],
+        "unmatched": ORDER[6],
+        "public_body": ORDER[7],
+        "individual_not_matched": ORDER[8],
+    }.get(s, s)
+
+
+g["stage_group"] = g.stage.map(stage_group)
+st = (
+    g.groupby("stage_group")
+    .agg(operators=("operator", "size"), tonnes=("tonnes_received", "sum"))
+    .reindex([o for o in ORDER if o in set(g.stage_group)])
+    .reset_index()
+)
+st["share"] = st.tonnes / total
+
+kinds = (
+    g.groupby("kind").agg(operators=("operator", "size"), tonnes=("tonnes_received", "sum")).reset_index()
+)
+kinds["share"] = kinds.tonnes / total
+KIND = {
+    "company": "Name has a company legal form (Limited, plc, LLP)",
+    "public_body": "Public bodies (mostly councils and NHS trusts)",
+    "individual_or_unregistered": "Individuals or unregistered businesses",
+    "unclear": "Unclear (for example skip hire firms with no suffix)",
+}
+kinds["Group"] = kinds.kind.map(KIND)
+kinds = kinds.set_index("kind").reindex(list(KIND)).reset_index()
+kinds["Group"] = kinds.kind.map(KIND)
+not_company_share = kinds.loc[kinds.kind != "company", "share"].sum()
+
+# ---------- evaluation ----------
+rows = [{"group": stage_group(k), **v} for k, v in ev["by_stage"].items()]
+evg = pd.DataFrame(rows).groupby("group", as_index=False).sum(numeric_only=True)
+evg = evg.set_index("group").reindex([o for o in ORDER if o in set(evg.group)]).reset_index()
+
+
+def prec(r):
+    return f"{r.correct} of {r.predicted}" if r.predicted else "n/a"
+
+
+evg[["labelled", "predicted", "correct", "wrong", "missed"]] = evg[["labelled", "predicted", "correct", "wrong", "missed"]].astype(int)
+evg["Given a company"] = evg.predicted
+evg["Correct"] = evg.apply(prec, axis=1)
+ov = ev["overall"]
+top = ev["top"]
+
+# ---------- ownership ----------
+STOP = {
+    "no_corporate_owner": "No corporate owner on the register (independent, or the top of the UK chain)",
+    "foreign_owner": "Parent is a foreign company",
+    "corporate_minority_only": "Corporate owners hold less than majority control",
+    "uk_owner_not_live": "Parent is a UK company that is not in the live register",
+    "public_body_owner": "Owned by a council or government body",
+    "ambiguous_owners": "Two or more equally strong corporate owners",
+    "cycle": "Ownership loop",
+    "max_depth": "Chain longer than 15 levels",
+}
+
+
+def stop_label(r):
+    if str(r).startswith("no_company"):
+        return "Not matched to a company (stands alone)"
+    return STOP.get(r, r)
+
+
+g["stop_label"] = g.stop_reason.map(stop_label)
+stop = (
+    g.groupby("stop_label")
+    .agg(operators=("operator", "size"), tonnes=("tonnes_received", "sum"))
+    .sort_values("tonnes", ascending=False)
+    .reset_index()
+)
+stop["share"] = stop.tonnes / total
+under_parent = g.loc[matched & (g.levels >= 1), "tonnes_received"].sum() / total
+foreign_share = g.loc[g.stop_reason == "foreign_owner", "tonnes_received"].sum() / total
+nocorp_share = g.loc[g.stop_reason == "no_corporate_owner", "tonnes_received"].sum() / total
+
+lead = g.sort_values("tonnes_received", ascending=False).drop_duplicates("top_key").set_index("top_key")
+grp = (
+    g.groupby("top_key")
+    .agg(tonnes=("tonnes_received", "sum"), operators=("operator", "size"),
+         companies=("company_number", lambda s: s.dropna().nunique()))
+    .join(lead[["top_name", "stop_label", "kind"]])
+    .sort_values("tonnes", ascending=False)
+    .reset_index()
+)
+grp["share"] = grp.tonnes / total
+
+
+def label(r):
+    if r.kind in ("individual_or_unregistered", "unclear") and r.top_key.startswith("operator:"):
+        return "(individual or unregistered operator)"
+    return tidy(r.top_name)
+
+
+grp["Group"] = grp.apply(label, axis=1)
+
+
+def top_shares(s):
+    s = s.sort_values(ascending=False)
+    return len(s), s.iloc[0] / total, s.iloc[:5].sum() / total, s.iloc[:10].sum() / total
+
+
+levels = [
+    ("Operator name", g.groupby("operator").tonnes_received.sum()),
+    ("Legal entity", g.assign(k=g.company_number.fillna("op:" + g.operator)).groupby("k").tonnes_received.sum()),
+    ("Parent group", g.groupby("top_key").tonnes_received.sum()),
+]
+conc = pd.DataFrame([(n,) + top_shares(s) for n, s in levels], columns=["Level", "Units", "Top 1", "Top 5", "Top 10"])
+c_name, c_group = conc.iloc[0], conc.iloc[2]
+
+# the example: largest group, and its largest single operator name
+g1 = grp.iloc[0]
+g1_ops = g[g.top_key == g1.top_key].sort_values("tonnes_received", ascending=False)
+g1_op = g1_ops.iloc[0]
+g1_rank = int((g.tonnes_received > g1_op.tonnes_received).sum()) + 1
+ex = g1_ops[g1_ops.levels >= 2].head(1)
+ex = ex.iloc[0] if len(ex) else g1_op
+ex_chain = " > ".join(tidy(p) for p in str(ex.path).split(" > "))
+if str(ex.stop_reason) in ("foreign_owner", "public_body_owner", "uk_owner_not_live") and ex.stop_owner:
+    ex_chain += " > " + tidy(ex.stop_owner)
+
+# ---------- chapter 19 ----------
+c19 = con.sql(f"""
+    SELECT operator, SUM(tonnes_received) AS tonnes, COUNT(DISTINCT epr_number) AS permits
+    FROM '{RECEIVED}' WHERE ewc_chapter LIKE '19%' GROUP BY operator ORDER BY 2 DESC
+""").df()
+c19["tonnes"] = c19.tonnes.astype(float)
+c19_total = c19.tonnes.sum()
+c19["share"] = c19.tonnes / c19_total
+c19["Operator"] = c19.operator.map(lambda n: tidy(n) if classify_operator(n) in ("company", "public_body") else "(individual or unregistered operator)")
+
+px.scatter(x=[0], y=[0]).show()
 ```
 
 ## Summary
 
-TODO: 3 to 4 sentences, written last. Lead with the finding, e.g. "In 2025 the ten largest
-operator groups received X% of the waste handled at permitted sites in England (excluding
-wastewater and treatment outputs). Linking operator names to legal entities and parent
-groups changes the ranking: [example]."
+```{python}
+display(Markdown(f"""
+- **Scope:** {n_ops:,} operators of permitted waste sites in England in 2025, receiving {total / 1e6:,.1f} million tonnes, excluding chapter 19 (waste and water treatment wastes), which is reported separately.
+- **Linking:** {pct(matched_share)} of that tonnage sits with operators I could link to a live Companies House company. In a hand-labelled sample of {ev["labelled"]} operators, the estimated share of links that were right was {pct(ov["precision_tonnes"], 0)} by tonnes (a small sample, so treat it as rough).
+- **Parent groups:** following majority corporate owners in the Companies House register of persons with significant control, {pct(under_parent, 0)} of tonnage is handled by companies that sit under at least one corporate parent.
+- **What changes:** counted by operator name, the ten largest operators receive {c_name["Top 10"]:.1%} of tonnage. Counted by parent group, the ten largest groups receive {c_group["Top 10"]:.1%}. The largest group, {g1.Group}, receives {pct(g1.share)} across {int(g1.operators)} operator names.
+- **A floor, not a ceiling:** the register often stops short of the real owner, so group concentration is a lower bound. {pct(nocorp_share, 0)} of tonnage sits in chains that end at a company with no corporate owner on the register.
+"""))
+```
 
 ## The question
 
-Every permitted waste site in England reports the waste it receives, and the Environment
-Agency publishes the results. Each site is listed under an operator name, but large
-companies run dozens of sites through separate legal entities. Veolia, for example,
-appears under many different company names in the data.
+Every permitted waste site in England reports the waste it receives, and the Environment Agency publishes the results. Each site is listed under an operator name, but large companies run dozens of sites through separate legal entities. Veolia, for example, appears under many different company names in the data.
 
 Once operators are linked to legal entities and parent groups:
 
@@ -37,72 +255,50 @@ Once operators are linked to legal entities and parent groups:
 
 ## Data
 
+```{python}
+display(Markdown(f"""
 | Source | What it provides | Notes |
 |---|---|---|
 | EA Waste Data Interrogator 2025, "Wastes received" (Version 2) | 365,819 rows covering 6,307 permits and 3,782 operator names; 260.1M tonnes received | One row per site, waste type and origin |
 | EA Waste Data Interrogator 2025, "Wastes removed" (Version 2) | 134,811 rows covering 6,030 permits; 114.3M tonnes removed | Not used for the headline figures; planned for a later look at flows |
-| Companies House free company data | Registered names, company numbers, status, addresses | TODO: snapshot date; live companies only |
+| Companies House free company data | Registered names, company numbers, status, addresses | Snapshot of {ch_snapshot}; live companies only |
+| Companies House persons with significant control (PSC) snapshot | Who owns or controls each company, including corporate owners | Snapshot of {psc_snapshot}; {psc_man["rows"]:,} current corporate owner records over {psc_man["owned_companies"]:,} companies |
+"""))
+```
 
 ## Sources and licences
 
 - Waste data: [2025 Waste Data Interrogator](https://www.data.gov.uk/dataset/b90c23d6-3bf7-4e6d-9d7b-304dc2640c27/2025-waste-data-interrogator), Environment Agency, Version 2. © Environment Agency copyright. Used under the [Environment Agency Conditional Licence](https://www.gov.uk/government/publications/environment-agency-conditional-licence/environment-agency-conditional-licence).
-- Company data: Companies House free company data product, snapshot of [date]. [Add the licence or attribution wording from the download page once checked.]
+- Company data: [Free Company Data Product](https://download.companieshouse.gov.uk/en_output.html) and [persons with significant control snapshot](https://download.companieshouse.gov.uk/en_pscdata.html), Companies House. Contains information from Companies House. I have not found an explicit licence statement for either product, so the data is used here for analysis only, with the source and snapshot dates given; no records from them are republished.
 
-This is my own analysis. The Environment Agency and Companies House have not reviewed or endorsed it, and the classifications and matches are mine and may contain errors.
+This is my own analysis. The Environment Agency and Companies House have not reviewed or endorsed it, and the classifications, matches and group structures are mine and may contain errors. The page shows aggregated results and names only companies and public bodies; individuals and sole traders are not named.
 
 I checked the loaded data against the Environment Agency's own report in the workbook. For the removed-waste file, the total (114,259,980 tonnes) and the totals by waste chapter, fate and destination match exactly. The same holds for the received file.
 
-The permit number (EPR number) identifies a site reliably. The operator field is free text,
-and it is the thing this project links to legal entities.
+The permit number (EPR number) identifies a site reliably. The operator field is free text, and it is the thing this project links to legal entities.
 
 ### What "tonnes received" does and doesn't mean
 
-Waste often passes through several sites: a transfer station receives it, and a treatment
-plant receives it from the transfer station. Each site reports it as received, so the
-figures measure throughput at sites, not how much waste England produces. Because of this
-I never add "received" and "removed" together, and I describe the measure as tonnes
-received throughout.
+Waste often passes through several sites: a transfer station receives it, and a treatment plant receives it from the transfer station. Each site reports it as received, so the figures measure throughput at sites, not how much waste England produces. Because of this I never add "received" and "removed" together, and I describe the measure as tonnes received throughout.
 
 ## Scope
 
-I use all permitted sites in England for 2025, but exclude EWC chapter 19 ("waste and
-water treatment wastes") from the headline analysis. It is 100.9M of the 260.1M tonnes,
-and two sub-chapters explain most of it:
+I use all permitted sites in England for 2025, but exclude EWC chapter 19 ("waste and water treatment wastes") from the headline analysis. It is 100.9M of the 260.1M tonnes, and two sub-chapters explain most of it:
 
-- **Wastewater treatment plants: 52.6M tonnes from only 133 operators.** This is mainly
-  water company sewage sludge. Thames Water alone accounts for 32M tonnes in this chapter.
-- **Mechanical treatment of waste: 28.3M tonnes from 934 operators.** This is the output
-  of sorting and treatment sites, which is received again at the next site it goes to.
-
-Leaving it out leaves about 159M tonnes of mostly primary waste (construction and
-demolition, municipal, and commercial streams) received by 3,683 operators. Chapter 19 is
-reported separately at the end.
+- **Wastewater treatment plants: 52.6M tonnes from only 133 operators.** This is mainly water company sewage sludge. Thames Water alone accounts for 32M tonnes in this chapter.
+- **Mechanical treatment of waste: 28.3M tonnes from 934 operators.** This is the output of sorting and treatment sites, which is received again at the next site it goes to.
 
 ```{python}
-#| label: scope
-#| eval: false
-import duckdb
-
-f = "'data/interim/waste_received_2025.parquet'"
-operators = duckdb.sql(f"""
-    SELECT operator, COUNT(DISTINCT epr_number) AS permits,
-           ROUND(SUM(tonnes_received)) AS tonnes_received
-    FROM {f}
-    WHERE ewc_chapter NOT LIKE '19%'
-    GROUP BY operator
-""").df()
+display(Markdown(f"""
+Leaving it out leaves {total / 1e6:,.1f}M tonnes of mostly primary waste (construction and demolition, municipal, and commercial streams) received by {n_ops:,} operators. Chapter 19 is reported separately at the end.
+"""))
 ```
 
 ## Cleaning and standardising names
 
-Within the EA data the operator names are already consistent: no permit appears under more
-than one spelling, and standardising removes only two duplicates among 3,782 names. So the
-work is in linking to Companies House, not in tidying the EA names.
+Within the EA data the operator names are already consistent: no permit appears under more than one spelling, and standardising removes only two duplicates among 3,782 names. So the work is in linking to Companies House, not in tidying the EA names.
 
-I standardise names (lower case, punctuation removed, `&` read as "and", leading "The"
-dropped) and split off the legal form (Limited, Ltd, PLC, LLP and so on). The legal form is
-kept as a separate field because two companies can share a stem and still be different
-legal entities. The same function is applied to Companies House names.
+I standardise names (lower case, punctuation removed, `&` read as "and", leading "The" dropped, a few common misspellings of "Limited" corrected) and split off the legal form (Limited, Ltd, PLC, LLP and so on). The legal form is kept as a separate field because two companies can share a stem and still be different legal entities. The same function is applied to Companies House names.
 
 | EA operator name | Stem | Legal form |
 |---|---|---|
@@ -110,69 +306,222 @@ legal entities. The same function is applied to Companies House names.
 | Alchemy Metals Limited t/a Waste Mission | alchemy metals | limited |
 | LONGWATER (GRAVEL) COMPANY LIMITED (THE) | longwater gravel company | limited |
 
-```{python}
-#| label: clean
-#| eval: false
-from waste_operators.clean import split_legal_form, classify_operator
-
-operators[["stem", "legal_form"]] = operators["operator"].apply(
-    lambda n: pd.Series(split_legal_form(n))
-)
-operators["kind"] = operators["operator"].apply(classify_operator)
-```
-
 ### Operators that are not companies
 
-About 740 of the 3,683 operators have no legal form. Sorting them roughly by name:
+```{python}
+k = kinds.assign(
+    Operators=kinds.operators.map("{:,}".format),
+    **{"Tonnes received (M)": (kinds.tonnes / 1e6).round(1), "Share": kinds.share.map(pct)},
+)[["Group", "Operators", "Tonnes received (M)", "Share"]]
+show(k)
+```
 
-| Group | Operators | Tonnes received |
-|---|---|---|
-| Public bodies (mostly councils and NHS trusts) | about 129 | about 5.0M |
-| Individuals or unregistered businesses | about 583 | about 4.2M |
-| Unclear (for example skip hire firms with no suffix) | 31 | about 0.6M |
-
-These are rule-based groupings, not hand-checked. TODO: hand-check the unclear group and
-a sample of the others. Together they hold about 6% of the in-scope tonnage, so about 94%
-sits with operators whose names look like registered companies. TODO: confirm the exact figure.
+```{python}
+display(Markdown(f"""
+These are rule-based groupings, not hand-checked. Operators without a company legal form hold {pct(not_company_share)} of the in-scope tonnage, so about {pct(1 - not_company_share, 0)} sits with operators whose names look like registered companies. Councils and individuals are never matched to companies: a council is not a company, and matching a person's name to a company is unsafe.
+"""))
+```
 
 ## Matching operators to legal entities
 
-TODO: write after the Companies House data is loaded.
+Each operator ends in exactly one outcome. The stages run in order, from the most certain to the least:
 
-1. Exact match on standardised stem and legal form.
-2. Fuzzy match on the rest (rapidfuzz or Splink), with typos such as "LIMTED" in mind.
-3. Roll up to parent groups.
+1. **Exact.** Same standardised name and same legal form, so "Ltd" and "Limited" agree but "Limited" and "plc" do not. Where several live companies qualify, tie-breakers pick one: the company's current name over a previous name, then Active status, then a company registered in Great Britain (not Northern Ireland or overseas), then a waste-sector industry code. If it is still a tie, the operator is left unmatched, not guessed.
+2. **Name only.** For operators with no legal form (sole traders and partnerships), only the stem is compared. This is lower confidence.
+3. **Spaces ignored.** Same legal form and the same name once spaces are ignored and "co" is read as "company" (N R S and NRS, for example).
+4. **Fuzzy.** Only for names with a legal form, using a similarity score of 90 or more, and only if the first two letters agree. It adds very little tonnage, and it is the stage most likely to be wrong.
+
+```{python}
+s = st.assign(
+    Outcome=st.stage_group,
+    Operators=st.operators.map("{:,}".format),
+    **{"Tonnes received (M)": (st.tonnes / 1e6).round(1), "Share of tonnage": st.share.map(pct)},
+)[["Outcome", "Operators", "Tonnes received (M)", "Share of tonnage"]]
+show(s)
+```
+
+```{python}
+exact_share = st.loc[st.stage_group == ORDER[0], "share"].sum()
+fuzzy_share = st.loc[st.stage_group == ORDER[3], "share"].sum()
+display(Markdown(f"""
+Exact matching does almost all of the work: {pct(exact_share)} of tonnage links this way, against {pct(fuzzy_share)} through fuzzy matching. A company with the same stem but a different legal form (a Ltd and a plc, say) is never merged, because they are different legal entities.
+"""))
+```
 
 ### How well does it work?
 
-TODO: hand-label 100 to 200 pairs, then report precision and recall.
+```{python}
+display(Markdown(f"""
+I hand-labelled a sample of {ev["sampled"]} operators ({ev["labelled"]} labelled so far), checking each against Companies House and the operator's own details. The sample is stratified by outcome, and the {top["sampled"]} largest operators are always included and judged separately. Overall figures re-weight each outcome by how many operators (or tonnes) it holds in the full data.
+"""))
+```
 
-| Stage | Precision | Recall | Notes |
-|---|---|---|---|
-| Exact | TODO | TODO | |
-| Fuzzy | TODO | TODO | |
+```{python}
+e = evg.assign(
+    Outcome=evg.group,
+    Labelled=evg.labelled,
+    **{"Missed (a live company existed)": evg.missed},
+)[["Outcome", "Labelled", "Given a company", "Correct", "Missed (a live company existed)"]]
+show(e)
+```
+
+```{python}
+display(Markdown(f"""
+- **Precision** (of operators given a company, how many are right): {ov["precision_operators"]:.2f} by operator and {ov["precision_tonnes"]:.2f} by tonnes.
+- **Recall** (of operators that do have a live company, how many were linked to the right one): {ov["recall_operators"]:.2f} by operator and {ov["recall_tonnes"]:.2f} by tonnes.
+- **The largest operators:** of the {top["labelled"]} largest operators I could label ({top["tonnes"] / 1e6:,.1f}M tonnes), {top["correct"]} were linked correctly, {top["wrong"]} wrongly and {top["missed"]} missed.
+
+With a sample this size, the stage-level figures are rough: a stage with a dozen labels cannot show an error rate below about one in ten. The overall figures are dominated by the exact stages, which hold nearly all the tonnage. The operators left unmatched are a mix of companies that have since been dissolved (they are not in the live file) and live companies trading under a different name; I added no loosening rules for them because the tonnage is small and each looser rule risks false matches.
+"""))
+```
+
+## From companies to parent groups
+
+Linking an operator to its own company is only the first step: large groups run their sites through many companies. To roll them up, I follow the Companies House register of persons with significant control (PSC), which records who owns or controls each company.
+
+For each matched company, I look at its current corporate owners and follow the strongest one upward until the chain stops:
+
+- **Majority control** means holding 50 to 100 percent of shares or voting rights, a 50 to 100 percent right to surplus assets (for LLPs), or the right to appoint and remove the board. Owners with 25 to 50 percent are not followed.
+- **If two owners tie** for strongest control, I stop and mark it ambiguous instead of choosing.
+- **A UK owner is followed only if it is a live company** whose registration number is on the Companies House file and whose legal authority or name agrees with the PSC record, so a foreign registry number that happens to equal a UK company number is not followed. Where the PSC record has no registration number, I accept an exact name and legal form match to a single live company.
+- **A foreign or non-live owner ends the chain**, and the group is named after it.
+- **Operators with no company** (councils, individuals, unmatched operators) stand alone.
+
+```{python}
+x = stop.assign(
+    **{"Where the chain ends": stop.stop_label, "Operators": stop.operators.map("{:,}".format),
+       "Tonnes received (M)": (stop.tonnes / 1e6).round(1), "Share of tonnage": stop.share.map(pct)},
+)[["Where the chain ends", "Operators", "Tonnes received (M)", "Share of tonnage"]]
+show(x)
+```
+
+```{python}
+display(Markdown(f"""
+Here is one of the longer chains in the data, from the largest group's operator names up to the parent it ends at:
+
+`{ex_chain}`
+"""))
+```
+
+### Checking the chains
+
+I looked at the chains for the 15 largest operators and checked several by hand.
+
+- **Mick George Limited**, one of the ten largest operators, links through Hanson Quarry Products Europe Limited to Heidelberg Materials. That fits the real change of ownership: the [Competition and Markets Authority accepted undertakings in April 2024](https://www.gov.uk/cma-cases/hanson-slash-mick-george-merger-inquiry) and the purchase [completed in May 2024](https://www.theconstructionindex.co.uk/news/view/heidelberg-completes-mick-george-acquisition).
+- **Suez Advanced Solutions Holding UK, Biffa Holdco and Holcim Participations (UK)** are where three of the largest chains stop. I checked each on Companies House: all three carry a current statement that the company knows of no registrable person or relevant legal entity. For Suez and Holcim, a previous corporate owner is recorded as ceased. The chains stop because the register does, not because of an error in the matching.
+
+This is why I call the result the top of the UK ownership chain, not the "ultimate owner".
 
 ## Results
 
-TODO: concentration of tonnage by group, the share held by the top 10, and the example
-that shows what changes when legal entities are rolled up to groups.
+```{python}
+c = conc.assign(
+    Units=conc.Units.map("{:,}".format),
+    **{c_: conc[c_].map(lambda v: f"{v:.1%}") for c_ in ["Top 1", "Top 5", "Top 10"]},
+)
+show(c)
+```
+
+```{python}
+#| label: fig-conc
+#| fig-cap: "Share of tonnes received held by the largest units, counted three ways (in-scope tonnage, excluding chapter 19)."
+long = conc.melt(id_vars=["Level", "Units"], value_vars=["Top 1", "Top 5", "Top 10"], var_name="Largest", value_name="share")
+long["pct"] = long.share * 100
+fig = px.bar(
+    long, x="Largest", y="pct", color="Level", barmode="group",
+    text=long.pct.map("{:.1f}%".format),
+    color_discrete_sequence=["#b8c4d6", "#7f9bc2", "#2f5d8c"],
+    category_orders={"Largest": ["Top 1", "Top 5", "Top 10"], "Level": ["Operator name", "Legal entity", "Parent group"]},
+)
+fig.update_traces(textposition="outside", cliponaxis=False)
+fig.update_layout(xaxis_title=None, yaxis_title="Share of tonnes received (%)", legend_title=None, height=380, margin=dict(l=10, r=10, t=10, b=40))
+fig.show()
+```
+
+```{python}
+display(Markdown(f"""
+Counting by operator name, no operator receives more than {c_name["Top 1"]:.1%} of tonnage. Rolling operators up to parent groups raises the top-five share from {c_name["Top 5"]:.1%} to {c_group["Top 5"]:.1%}, and the top-ten share from {c_name["Top 10"]:.1%} to {c_group["Top 10"]:.1%}, even though the number of units only falls from {int(c_name.Units):,} to {int(c_group.Units):,}. The change comes from the biggest groups, which each spread their sites over many legal entities.
+
+The largest group, {g1.Group}, receives {pct(g1.share)} of tonnage ({g1.tonnes / 1e6:,.1f}M tonnes) through {int(g1.companies)} companies. Its largest single operator name, {tidy(g1_op.operator)}, receives {g1_op.tonnes_received / 1e6:,.1f}M tonnes and ranks number {g1_rank} by name.
+"""))
+```
+
+### The largest groups
+
+```{python}
+t15 = grp.head(15).copy()
+t15["pct"] = t15.share * 100
+fig = px.bar(t15.iloc[::-1], x="pct", y="Group", orientation="h", text=t15.iloc[::-1].pct.map("{:.1f}%".format), hover_data={"operators": True, "companies": True})
+fig.update_traces(marker_color=BLUE, textposition="outside", cliponaxis=False)
+fig.update_layout(xaxis_title="Share of tonnes received (%)", yaxis_title=None, height=520, margin=dict(l=10, r=40, t=10, b=40))
+fig.show()
+```
+
+```{python}
+t20 = grp.head(20)
+tt = t20.assign(
+    **{"Group (top of the UK chain, or foreign parent)": t20.Group,
+       "Operator names": t20.operators,
+       "Tonnes received (M)": (t20.tonnes / 1e6).round(2),
+       "Share": t20.share.map(pct),
+       "Chain ends because": t20.stop_label.map(lambda v: v.split(" (")[0])},
+)[["Group (top of the UK chain, or foreign parent)", "Operator names", "Tonnes received (M)", "Share", "Chain ends because"]]
+show(tt)
+```
+
+```{python}
+display(Markdown(f"""
+Groups whose chain ends at a foreign parent hold {pct(foreign_share, 0)} of the tonnage, so a large part of England's waste capacity sits under overseas owners. Another {pct(nocorp_share, 0)} sits in chains that end at a company with no corporate owner on the register. That mixes independent, privately owned companies with the top of larger groups whose owner is not recorded as a company, such as a fund or an individual.
+"""))
+```
 
 ### Chapter 19, reported separately
 
-TODO: a short section on water companies and treatment outputs.
+```{python}
+display(Markdown(f"""
+Chapter 19 covers {c19_total / 1e6:,.1f}M tonnes received by {len(c19):,} operators. It is dominated by water and sewage company sludge and by the outputs of sorting plants that are counted again at the next site. The largest operator by name, {c19.Operator.iloc[0]}, receives {c19.share.iloc[0]:.0%} of the chapter, and the ten largest operator names receive {c19.share.head(10).sum():.0%}. These are counted by operator name and are not rolled up to groups.
+"""))
+```
+
+```{python}
+c10 = c19.head(10)
+show(c10.assign(**{"Tonnes received (M)": (c10.tonnes / 1e6).round(1), "Share of chapter": c10.share.map(pct), "Permits": c10.permits})[["Operator", "Permits", "Tonnes received (M)", "Share of chapter"]])
+```
 
 ## Limitations
 
 - **Throughput, not generation.** Tonnes received counts waste each time a site receives it.
-- **Rule-based classification.** The split between companies, public bodies and individuals
-  is heuristic.
-- **Live companies only.** The Companies House free file lists live companies, so operators
-  that have since been dissolved or renamed may not match.
+- **A floor for group concentration.** The PSC register only records owners above 25 percent, a company can state that it has no registrable owner, and a chain ends there. I checked three of the largest by hand. The true parent groups are at least as concentrated as shown.
+- **Ownership today, tonnage in 2025.** Companies and ownership are as at the snapshot dates in the data table above; the tonnage is 2025. A company bought after 2025 shows under its new owner for the whole year.
+- **Majority control only.** Chains follow owners with 50 percent or more (or board control). Joint ventures and minority stakes are not followed, and where two owners are equally strong I stop instead of choosing.
+- **Foreign groups are named by name.** A foreign parent has no Companies House number, so its subsidiaries are grouped by its standardised name. Two spellings of the same parent that standardise differently would appear as two groups.
+- **Live companies only.** The Companies House free file lists live companies, so operators that have since been dissolved or renamed may not match, and some parents no longer in the live register end a chain as "not in the live register".
+- **Hand labels are a small sample.** The precision and recall figures rest on the labelled operators shown above and are rough at stage level.
+- **Rule-based classification.** The split between companies, public bodies and individuals is heuristic.
 - **One year.** This covers 2025 only.
 - **Permitted sites only.** The data covers permitted waste facilities in England and excludes exempt facilities.
-- TODO: match uncertainty (how the results change under stricter or looser matching).
+- **No licence statement.** I found no explicit licence for the Companies House free company or PSC data, so I republish no records and show only aggregates and company names.
 
-## Next steps and code
+## Reproducing this analysis
 
-- Repository: TODO link
-- Possible extensions: TODO (the removed-waste flows between regions, earlier years, Scotland)
+The repository is at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog). The EA data is loaded and scoped in `notebooks/waste-explore.ipynb`. From the repository root, after downloading the Companies House company and PSC files into `data/raw/companies_house/<snapshot date>/`:
+
+```bash
+# Companies House: convert the company file to Parquet, then extract current corporate owners
+python src/companies_house/load.py
+python src/companies_house/psc.py
+
+# Match EA operators to companies, then check against a hand-labelled sample
+python src/waste_operators/match.py
+python src/waste_operators/evaluate.py --make-sample   # then label the CSV by hand
+python src/waste_operators/evaluate.py
+
+# Roll up to parent groups
+python src/waste_operators/rollup.py
+```
+
+## Next steps
+
+- Check dissolved parents and unmatched operators against the Companies House API, which would show whether a missing owner is dissolved or renamed.
+- Use the removed-waste file to follow where waste goes after each site.
+- Earlier years, and Scotland.

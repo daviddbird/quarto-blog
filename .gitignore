@@ -12,3 +12,6 @@ data/labels/party_funding/donor_review_top.csv
 data/labels/party_funding/donor_merge_suggestions.csv
 notebooks/party-funding-explore.ipynb
 notebooks/party-funding-explore.ipynb
+
+# waste operator hand-labels contain operator names (including individuals): keep local
+data/labels/waste_operators/
