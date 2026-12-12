@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.22">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-12">
+<meta name="description" content="Fifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China’s import ban to Türkiye, and what the EU’s 2026 ban might mean.">
+
+<title>David Bird – Where does the UK’s plastic waste go?</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">David Bird</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/daviddbird"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#the-question" id="toc-the-question" class="nav-link" data-scroll-target="#the-question">The question</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
+  <ul class="collapse">
+  <li><a href="#sources-and-licences" id="toc-sources-and-licences" class="nav-link" data-scroll-target="#sources-and-licences">Sources and licences</a></li>
+  <li><a href="#definitions-and-data-notes" id="toc-definitions-and-data-notes" class="nav-link" data-scroll-target="#definitions-and-data-notes">Definitions and data notes</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#where-it-went-year-by-year" id="toc-where-it-went-year-by-year" class="nav-link" data-scroll-target="#where-it-went-year-by-year">Where it went, year by year</a></li>
+  <li><a href="#shares-of-the-total" id="toc-shares-of-the-total" class="nav-link" data-scroll-target="#shares-of-the-total">Shares of the total</a></li>
+  <li><a href="#the-five-largest-destinations-each-year" id="toc-the-five-largest-destinations-each-year" class="nav-link" data-scroll-target="#the-five-largest-destinations-each-year">The five largest destinations each year</a></li>
+  <li><a href="#türkiye-month-by-month" id="toc-türkiye-month-by-month" class="nav-link" data-scroll-target="#türkiye-month-by-month">Türkiye, month by month</a></li>
+  <li><a href="#where-it-is-going-now" id="toc-where-it-is-going-now" class="nav-link" data-scroll-target="#where-it-is-going-now">Where it is going now</a></li>
+  </ul></li>
+  <li><a href="#checking-the-figures-in-the-news" id="toc-checking-the-figures-in-the-news" class="nav-link" data-scroll-target="#checking-the-figures-in-the-news">Checking the figures in the news</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#reproducing-this-analysis" id="toc-reproducing-this-analysis" class="nav-link" data-scroll-target="#reproducing-this-analysis">Reproducing this analysis</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next steps</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Where does the UK’s plastic waste go?</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+  <div class="quarto-categories">
+    <div class="quarto-category">Python</div>
+    <div class="quarto-category">DuckDB</div>
+    <div class="quarto-category">trade data</div>
+    <div class="quarto-category">plastic waste</div>
+    <div class="quarto-category">public data</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Fifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China’s import ban to Türkiye, and what the EU’s 2026 ban might mean.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 12, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>In 2012 the UK exported 813,000 t of plastic waste, and <strong>82%</strong> of it went to China and Hong Kong. After China closed its doors in 2018, that share fell to almost nothing within three years.</li>
+<li>The waste moved first to Malaysia and other Southeast Asian countries, then to <strong>Türkiye</strong>, which took 39% of UK plastic waste exports in 2020 and has been the largest single destination every year since 2023.</li>
+<li>When the Basel Convention’s plastic waste amendments took effect in January 2021, the share going to non-OECD countries outside the EU fell from 20% in 2020 to 4% in 2021, and the EU’s share rose to 68%.</li>
+<li>That shift is wearing off. In 2026 (Jan–Oct) the share going to non-OECD countries outside the EU was back to <strong>20%</strong>, mostly to Malaysia, Indonesia and Vietnam, while the EU’s share had slipped to 51%.</li>
+<li>A widely circulated claim that UK exports to Türkiye reached an all-time high in September 2026 is not supported by HMRC’s data: the 22,206 t exported that month was the 6th-largest month since 2012, below the peak of 30,363 t in February 2021.</li>
+</ul>
+</section>
+<section id="the-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-question">The question</h2>
+<p>Each time one route for plastic waste closes, the waste tends to find another. China’s 2018 ban on imported plastic waste, the Basel Convention’s 2021 controls on mixed plastic waste, and the EU’s ban on plastic waste exports to non-OECD countries, which took effect on 21 November 2026, each changed which countries could legally receive it. The UK is outside the EU, so the EU’s ban does not apply to it.</p>
+<p>This page uses HMRC’s trade statistics to follow where UK plastic waste has gone since 2012, how each restriction redirected it, and where it is going now.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>The data is HMRC’s Overseas Trade Statistics for commodity code 3915, <em>waste, parings and scrap, of plastics</em>, and its sub-codes for polyethylene, polystyrene, PVC and other plastics. It covers UK exports to every country, monthly from January 2012 to October 2026, by weight in tonnes. It was retrieved from the <a href="https://www.uktradeinfo.com/api-documentation/">uktradeinfo API</a> in December 2026.</p>
+<section id="sources-and-licences" class="level3">
+<h3 class="anchored" data-anchor-id="sources-and-licences">Sources and licences</h3>
+<ul>
+<li><strong>HMRC Overseas Trade Statistics</strong> via uktradeinfo.com, Crown copyright, published under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Contains public sector information licensed under the Open Government Licence v3.0.</li>
+<li><strong>Basel Action Network</strong>, <em>Plastic Waste Trade Watch</em> newsletter (December 2026): used only as the source of the claims checked below.</li>
+</ul>
+</section>
+<section id="definitions-and-data-notes" class="level3">
+<h3 class="anchored" data-anchor-id="definitions-and-data-notes">Definitions and data notes</h3>
+<ul>
+<li><p><strong>Weight.</strong> Tonnes are HMRC’s declared net mass. Values in pounds are in the data but not used here.</p></li>
+<li><p><strong>EU.</strong> The current 27 member states, applied to every year.</p></li>
+<li><p><strong>OECD.</strong> OECD membership as it stands in December 2026 (38 countries), applied to every year. This is the line used by the Basel Convention’s plastic waste rules and by the EU’s export ban.</p></li>
+<li><p><strong>Membership changes.</strong> Four destinations joined the OECD during the period: Latvia (2016), Lithuania (2018), Colombia (2020) and Costa Rica (2021). UK exports to them before they joined came to about 9,100 t, under 0.1% of the series, so using today’s membership for every year makes no visible difference.</p></li>
+<li><p><strong>EU members outside the OECD.</strong> Romania, Bulgaria and Croatia are EU members but not (yet) OECD members. They took 8,140 t of UK plastic waste in 2026 (Jan–Oct). The EU’s ban does not cover them, so the main measure on this page is <strong>non-OECD countries outside the EU</strong>. Counting them in, the non-OECD share in 2026 (Jan–Oct) would be 21% rather than 20%.</p></li>
+<li><p><strong>Türkiye.</strong> HMRC labels it “Turkey”; it is relabelled here.</p></li>
+<li><p><strong>2026 is a partial year</strong> (January to October). Shares are comparable with earlier years; totals are not.</p></li>
+</ul>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="where-it-went-year-by-year" class="level3">
+<h3 class="anchored" data-anchor-id="where-it-went-year-by-year">Where it went, year by year</h3>
+<div class="cell" data-execution_count="5">
+<div id="fig-annual" class="cell quarto-figure quarto-figure-center quarto-float anchored" data-execution_count="5">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-annual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="fig-annual-1" class="cell-output cell-output-display quarto-figure quarto-figure-center quarto-float anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-annual-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+        <script>
+        window.PlotlyConfig = {MathJaxConfig: 'local'};
+        if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+        </script>
+        <script type="module">import "https://cdn.plot.ly/plotly-4.1.1.min"</script>
+        
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-annual-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) UK exports of plastic waste (CN 3915) by destination, tonnes.
+</figcaption>
+</figure>
+</div>
+<div id="fig-annual-2" class="cell-output cell-output-display quarto-figure quarto-figure-center quarto-float anchored">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-annual-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="ae628afa-8565-46c7-b5c4-4d82bdf7e0f6" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ae628afa-8565-46c7-b5c4-4d82bdf7e0f6")) {                    Plotly.newPlot(                        "ae628afa-8565-46c7-b5c4-4d82bdf7e0f6",                        [{"hovertemplate":"=%{x}\u003cbr\u003etonnes=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"China & Hong Kong","marker":{"color":"#c0504d","pattern":{"shape":""}},"name":"China & Hong Kong","orientation":"v","showlegend":true,"textposition":"auto","x":["2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026 (Jan\u2013Oct)"],"xaxis":"x","y":{"dtype":"f8","bdata":"63w\u002fdQ5CJEEGgZXDH94YQQqBlUObJx5Bfj813pAtHkEkXI9CYfEaQaNwPQq0gQ1BjsL1KHwx6kDb+X5qxn3xQMyhRbbzCMpA\u002fKnx0k2RjED5fmq8dNV5QAAAAAAAQE5AuR6F61GUbUCzne+nxqWEQOF6FK5HWXBA"},"yaxis":"y","type":"bar"},{"hovertemplate":"=%{x}\u003cbr\u003etonnes=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Other Asia & Oceania","marker":{"color":"#e8a33d","pattern":{"shape":""}},"name":"Other Asia & Oceania","orientation":"v","showlegend":true,"textposition":"auto","x":["2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026 (Jan\u2013Oct)"],"xaxis":"x","y":{"dtype":"f8","bdata":"7iYxCJTw8UCEPzVeXGP+QNr5fmrI0ANBmm4Sgy5PBEF\u002flUOL8gkIQYjrUbgUewxBF65HYdI2EkGWQ4tssSD4QCMxCKwmMPZAPN9PjdcX0UAKAiuHutrgQPZT46V7Ue9Az\u002fdT4x3x8UDHSzeJlST9QKWbxCDmg\u002flA"},"yaxis":"y","type":"bar"},{"hovertemplate":"=%{x}\u003cbr\u003etonnes=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"T\u00fcrkiye","marker":{"color":"#3b6ea5","pattern":{"shape":""}},"name":"T\u00fcrkiye","orientation":"v","showlegend":true,"textposition":"auto","x":["2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026 (Jan\u2013Oct)"],"xaxis":"x","y":{"dtype":"f8","bdata":"L90kBoGBk0Atsp3vN5THQMqhRbazGqBAppvEILBEl0DFILByGLXGQDQzMzO7\u002fONAJgaBlXGX80CvcmiR28kCQR2F61FRlwlBjsL1KCYB\u002fkCPwvUo7o71QIPrUbhYMwFBg8DKodllAkH5U+OlVRIBQdwkBoHJ1QJB"},"yaxis":"y","type":"bar"},{"hovertemplate":"=%{x}\u003cbr\u003etonnes=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"EU27","marker":{"color":"#9bb7d4","pattern":{"shape":""}},"name":"EU27","orientation":"v","showlegend":true,"textposition":"auto","x":["2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026 (Jan\u2013Oct)"],"xaxis":"x","y":{"dtype":"f8","bdata":"gJVDi3CB8UAbWmQ7W172QNP3U+MJmfZAjxbZzvmf+0A6CtejoawAQRuwcmjzXwBBnu+nxrpCBEGl8dJNY3EJQQiDwMqBVwlBHwRWDvWME0HvUbgew6EVQZ2bxCCwsRVBD4XrUbCdFkHfJAYBfLwYQanGS7dgbxJB"},"yaxis":"y","type":"bar"},{"hovertemplate":"=%{x}\u003cbr\u003etonnes=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Rest of world","marker":{"color":"#b3b3b3","pattern":{"shape":""}},"name":"Rest of world","orientation":"v","showlegend":true,"textposition":"auto","x":["2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025","2026 (Jan\u2013Oct)"],"xaxis":"x","y":{"dtype":"f8","bdata":"gWq8dFPloUB4vp8a7xylQLHIdr5fpq9Atp3vp+YqsUCfxCCwMtapQBOuR+G6nsRAyaFFtmMnzUCYbhKDgB+6QJdDi2z3n85ArBxaZBscukDpJjEITDG0QDvfT43X8bxAJzEIrBz\u002foECxcmiRLdvEQNr5fmp8LtlA"},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":""}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"tonnes"}},"legend":{"title":{"text":""},"tracegroupgap":0,"orientation":"h","y":-0.15},"barmode":"relative","margin":{"t":20}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('ae628afa-8565-46c7-b5c4-4d82bdf7e0f6');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-annual-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b)
+</figcaption>
+</figure>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-annual-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Until 2017 most UK plastic waste went to China and Hong Kong. China’s import ban, announced in 2017 and in force from January 2018, ended that within two years. In 2018 the tonnage went mainly to Malaysia, Indonesia and Taiwan, and from 2019 to Türkiye. Total exports have also fallen, from 813,000 t in 2012 to 676,000 t in 2025.</p>
+</section>
+<section id="shares-of-the-total" class="level3">
+<h3 class="anchored" data-anchor-id="shares-of-the-total">Shares of the total</h3>
+<div id="cell-fig-share" class="cell" data-execution_count="7">
+<div id="fig-share" class="cell-output cell-output-display quarto-figure quarto-figure-center quarto-float anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-share-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="8290070d-dc8d-49d4-8b07-09e350f86aed" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("8290070d-dc8d-49d4-8b07-09e350f86aed")) {                    Plotly.newPlot(                        "8290070d-dc8d-49d4-8b07-09e350f86aed",                        [{"hovertemplate":"=%{x}\u003cbr\u003eshare of UK exports=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"T\u00fcrkiye","line":{"color":"#3b6ea5","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"T\u00fcrkiye","orientation":"v","showlegend":true,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpB+oH"},"xaxis":"x","y":{"dtype":"f8","bdata":"9Q6VDhYsWT+E6e2TDV6TPz0hJtFZXWY\u002ffvy38lNJXz\u002fjLqNz4SSOP1YQPmwCua8\u002fqNXg+R\u002fAwD8KPKJBNkLSP\u002fBxCj+h+tg\u002fHT7FNJTL0D82HMr47mjHP4bIyCyewc8\u002fkBB6\u002fR4n0D8pywG3qHzKP7dA19Fr09A\u002f"},"yaxis":"y","type":"scatter"},{"hovertemplate":"=%{x}\u003cbr\u003eshare of UK exports=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Non-OECD, outside the EU","line":{"color":"#e8a33d","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"Non-OECD, outside the EU","orientation":"v","showlegend":true,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpB+oH"},"xaxis":"x","y":{"dtype":"f8","bdata":"wafLzWbC7D\u002fWE+KyDnXqP4qZC064q+s\u002fkKzcSzDw6j+VZKHeDMPpPxFkZNeDOOc\u002fKjQcNiiU4j8BKN82yCfUP4akM4XzK8k\u002f8uzyXPR7pT\u002fA7+3Qrim0P493EA5eu74\u002f6D9B+g\u002fBvz8uaJymGtHGP40yOLNhYck\u002f"},"yaxis":"y","type":"scatter"},{"hovertemplate":"=%{x}\u003cbr\u003eshare of UK exports=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"EU27","line":{"color":"#9bb7d4","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"EU27","orientation":"v","showlegend":true,"x":{"dtype":"i2","bdata":"3AfdB94H3wfgB+EH4gfjB+QH5QfmB+cH6AfpB+oH"},"xaxis":"x","y":{"dtype":"f8","bdata":"0whKLkWXtj8DnN+JiV\u002fCP6RMiWnmYb8\u002flHXu\u002fHeSwj8cNvIEmyLGP06uQAA\u002f\u002fck\u002fwJw1V5JS0T+qycwps7nYP3L4NWpYvNg\u002fWRH+TR\u002fj5T\u002fXmBP9YX3nP7mz3L61BuQ\u002fBIjsrjDb4z\u002fpI8V\u002ffDDjP737p7fvd+A\u002f"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":""}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"share of UK exports"},"tickformat":".0%","rangemode":"tozero"},"legend":{"title":{"text":""},"tracegroupgap":0,"orientation":"h","y":-0.15},"shapes":[{"line":{"color":"grey","dash":"dot"},"type":"line","x0":2017.5,"x1":2017.5,"xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"grey","dash":"dot"},"type":"line","x0":2020.5,"x1":2020.5,"xref":"x","y0":0,"y1":1,"yref":"y domain"}],"annotations":[{"font":{"size":11},"showarrow":false,"text":"China ban","x":2017.5,"y":1.02,"yref":"paper"},{"font":{"size":11},"showarrow":false,"text":"Basel amendments","x":2020.5,"y":1.02,"yref":"paper"}],"margin":{"t":30}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('8290070d-dc8d-49d4-8b07-09e350f86aed');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-share-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Share of UK plastic waste exports by weight. Dotted lines: China’s import ban (2018) and the Basel plastic waste amendments (2021).
+</figcaption>
+</figure>
+</div>
+</div>
+<p>The share going to non-OECD countries outside the EU fell from 90% in 2012 to a low of 4% in 2021, and was back to 20% in 2026 (Jan–Oct).</p>
+</section>
+<section id="the-five-largest-destinations-each-year" class="level3">
+<h3 class="anchored" data-anchor-id="the-five-largest-destinations-each-year">The five largest destinations each year</h3>
+<div id="2f91e055" class="cell" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+<table class="dataframe table table-sm table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Rank</th>
+<th data-quarto-table-cell-role="th">2016</th>
+<th data-quarto-table-cell-role="th">2017</th>
+<th data-quarto-table-cell-role="th">2018</th>
+<th data-quarto-table-cell-role="th">2019</th>
+<th data-quarto-table-cell-role="th">2020</th>
+<th data-quarto-table-cell-role="th">2021</th>
+<th data-quarto-table-cell-role="th">2022</th>
+<th data-quarto-table-cell-role="th">2023</th>
+<th data-quarto-table-cell-role="th">2024</th>
+<th data-quarto-table-cell-role="th">2025</th>
+<th data-quarto-table-cell-role="th">2026 (Jan–Oct)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>China</td>
+<td>China</td>
+<td>Malaysia</td>
+<td>Türkiye</td>
+<td>Türkiye</td>
+<td>Türkiye</td>
+<td>Netherlands</td>
+<td>Türkiye</td>
+<td>Türkiye</td>
+<td>Türkiye</td>
+<td>Türkiye</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Hong Kong</td>
+<td>Malaysia</td>
+<td>Türkiye</td>
+<td>Hong Kong</td>
+<td>Malaysia</td>
+<td>Netherlands</td>
+<td>Türkiye</td>
+<td>Netherlands</td>
+<td>Netherlands</td>
+<td>Netherlands</td>
+<td>Netherlands</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Malaysia</td>
+<td>Hong Kong</td>
+<td>Indonesia</td>
+<td>Netherlands</td>
+<td>Poland</td>
+<td>Poland</td>
+<td>Germany</td>
+<td>Germany</td>
+<td>Germany</td>
+<td>Malaysia</td>
+<td>Malaysia</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Netherlands</td>
+<td>Vietnam</td>
+<td>Taiwan</td>
+<td>Malaysia</td>
+<td>Netherlands</td>
+<td>Spain</td>
+<td>Belgium</td>
+<td>Belgium</td>
+<td>Belgium</td>
+<td>Germany</td>
+<td>Belgium</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Indonesia</td>
+<td>Türkiye</td>
+<td>Netherlands</td>
+<td>Poland</td>
+<td>Spain</td>
+<td>Germany</td>
+<td>Poland</td>
+<td>Vietnam</td>
+<td>Malaysia</td>
+<td>Belgium</td>
+<td>Spain</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="türkiye-month-by-month" class="level3">
+<h3 class="anchored" data-anchor-id="türkiye-month-by-month">Türkiye, month by month</h3>
+<div id="cell-fig-turkiye" class="cell" data-execution_count="10">
+<div id="fig-turkiye" class="cell-output cell-output-display quarto-figure quarto-figure-center quarto-float anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-turkiye-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="77449539-565e-4a5f-ad29-d34d6169251f" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("77449539-565e-4a5f-ad29-d34d6169251f")) {                    Plotly.newPlot(                        "77449539-565e-4a5f-ad29-d34d6169251f",                        [{"line":{"color":"#9bb7d4"},"name":"Monthly","x":["2012-01-01T00:00:00.000000","2012-02-01T00:00:00.000000","2012-03-01T00:00:00.000000","2012-06-01T00:00:00.000000","2012-07-01T00:00:00.000000","2012-09-01T00:00:00.000000","2012-10-01T00:00:00.000000","2012-11-01T00:00:00.000000","2012-12-01T00:00:00.000000","2013-01-01T00:00:00.000000","2013-02-01T00:00:00.000000","2013-03-01T00:00:00.000000","2013-04-01T00:00:00.000000","2013-05-01T00:00:00.000000","2013-06-01T00:00:00.000000","2013-07-01T00:00:00.000000","2013-08-01T00:00:00.000000","2013-09-01T00:00:00.000000","2013-10-01T00:00:00.000000","2013-11-01T00:00:00.000000","2013-12-01T00:00:00.000000","2014-01-01T00:00:00.000000","2014-02-01T00:00:00.000000","2014-03-01T00:00:00.000000","2014-04-01T00:00:00.000000","2014-05-01T00:00:00.000000","2014-07-01T00:00:00.000000","2014-08-01T00:00:00.000000","2014-09-01T00:00:00.000000","2014-10-01T00:00:00.000000","2014-11-01T00:00:00.000000","2014-12-01T00:00:00.000000","2015-01-01T00:00:00.000000","2015-02-01T00:00:00.000000","2015-03-01T00:00:00.000000","2015-04-01T00:00:00.000000","2015-05-01T00:00:00.000000","2015-06-01T00:00:00.000000","2015-08-01T00:00:00.000000","2015-09-01T00:00:00.000000","2015-10-01T00:00:00.000000","2015-11-01T00:00:00.000000","2015-12-01T00:00:00.000000","2016-01-01T00:00:00.000000","2016-02-01T00:00:00.000000","2016-03-01T00:00:00.000000","2016-04-01T00:00:00.000000","2016-05-01T00:00:00.000000","2016-06-01T00:00:00.000000","2016-07-01T00:00:00.000000","2016-08-01T00:00:00.000000","2016-09-01T00:00:00.000000","2016-10-01T00:00:00.000000","2016-11-01T00:00:00.000000","2016-12-01T00:00:00.000000","2017-01-01T00:00:00.000000","2017-02-01T00:00:00.000000","2017-03-01T00:00:00.000000","2017-04-01T00:00:00.000000","2017-05-01T00:00:00.000000","2017-06-01T00:00:00.000000","2017-07-01T00:00:00.000000","2017-08-01T00:00:00.000000","2017-09-01T00:00:00.000000","2017-10-01T00:00:00.000000","2017-11-01T00:00:00.000000","2017-12-01T00:00:00.000000","2018-01-01T00:00:00.000000","2018-02-01T00:00:00.000000","2018-03-01T00:00:00.000000","2018-04-01T00:00:00.000000","2018-05-01T00:00:00.000000","2018-06-01T00:00:00.000000","2018-07-01T00:00:00.000000","2018-08-01T00:00:00.000000","2018-09-01T00:00:00.000000","2018-10-01T00:00:00.000000","2018-11-01T00:00:00.000000","2018-12-01T00:00:00.000000","2019-01-01T00:00:00.000000","2019-02-01T00:00:00.000000","2019-03-01T00:00:00.000000","2019-04-01T00:00:00.000000","2019-05-01T00:00:00.000000","2019-06-01T00:00:00.000000","2019-07-01T00:00:00.000000","2019-08-01T00:00:00.000000","2019-09-01T00:00:00.000000","2019-10-01T00:00:00.000000","2019-11-01T00:00:00.000000","2019-12-01T00:00:00.000000","2020-01-01T00:00:00.000000","2020-02-01T00:00:00.000000","2020-03-01T00:00:00.000000","2020-04-01T00:00:00.000000","2020-05-01T00:00:00.000000","2020-06-01T00:00:00.000000","2020-07-01T00:00:00.000000","2020-08-01T00:00:00.000000","2020-09-01T00:00:00.000000","2020-10-01T00:00:00.000000","2020-11-01T00:00:00.000000","2020-12-01T00:00:00.000000","2021-01-01T00:00:00.000000","2021-02-01T00:00:00.000000","2021-03-01T00:00:00.000000","2021-04-01T00:00:00.000000","2021-05-01T00:00:00.000000","2021-06-01T00:00:00.000000","2021-07-01T00:00:00.000000","2021-08-01T00:00:00.000000","2021-09-01T00:00:00.000000","2021-10-01T00:00:00.000000","2021-11-01T00:00:00.000000","2021-12-01T00:00:00.000000","2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000","2026-01-01T00:00:00.000000","2026-02-01T00:00:00.000000","2026-03-01T00:00:00.000000","2026-04-01T00:00:00.000000","2026-05-01T00:00:00.000000","2026-06-01T00:00:00.000000","2026-07-01T00:00:00.000000","2026-08-01T00:00:00.000000","2026-09-01T00:00:00.000000","2026-10-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"YxBYObT4bkAzMzMzM\u002fNMQEw3iUFgD4lAAAAAAAAAS0DD9Shcj0I9QAAAAAAAgDhAw\u002fUoXI9CPUAAAAAAAADgP39qvHSTGApAXI\u002fC9SjUgEBSuB6F68F7QIXrUbge8XpAMzMzMzNraUApXI\u002fC9dBjQD0K16NwfX9AAAAAAAAANkDsUbgexVOgQPp+arwUQbhAeekmMQjRiECYbhKDwMJ1QKRwPQrXm3RA5dAi2\u002fndkkAEVg4tsj1iQAAAAAAAADpARIts5\u002fsJMkBI4XoUrkcxQHsUrkfhWmVAuB6F61E4QEAK16NwPUpGQHsUrkfhwmFAcT0K16MwaEBSuB6F65FPQIXrUbgeVWJAMzMzMzM7YkACK4cW2f5mQJ3vp8ZLy2dAAAAAAADgUEAAAAAAAIBGQKwcWmQ7roNATDeJQWDlsD8AAAAAAABCQAAAAAAAADJAAAAAAAAAOkA9CtejcD0\u002fQJqZmZmZuXtA7FG4HoUgkECF61G4HhaJQClcj8L1jIZAFK5H4XrejkDVeOkmMV+FQMl2vp8aJ49ApHA9CleMkUBmZmZmZuCZQJDC9ShcvZZAYOXQIttumkCiRbbzfSmfQOXQItv5V6FAl24Sg0CTq0D2KFyPgkumQM3MzMzMRqhAVOOlm4TfqECe76fGSw2uQNZ46SbxMK5A3SQGgZWOqUB2vp8arwmvQBKDwMqBZrBA8tJNYjAbs0CDwMqhpfa8QMqhRbaTOMBAK4cW2d7IwUBdj8L1aIKqQFuPwvVovbFAIbByaHEfsUCF61G4HgmyQKjGSzepY7VA8KfGSxcvs0DiehSuB2K6QLKd76cmWsNAKVyPwqVWxkA\u002fNV66KV7BQIPAyqH1lshAiEFg5XCCzUCPwvUoXF7IQMQgsHJIdchASQwCK5f5wUDIdr6f+pjEQIpBYOUAKMVAkxgEVo7ty0A+CtejcK7NQBKDwMoxhNBA0SLb+Y7zzUB2vp8aLyfIQJmZmZlpTMtAdZMYBE6R1UA5tMh2jprPQDEIrBy6R9RALrKd76fa1UBcj8L1aOTQQESLbOejBtZAw\u002fUoXMcP0UCIQWDlcEjLQK5H4Xp06cNAAQAAAADs00Bpke18X0PMQBcEVg7dpt1Afj81Xlqt3ECtHFpkK7HWQPHSTWIQD8VANV66SQyWgUBh5dAi2xl9QI2XbhKDqYhA91PjpRsWkkC8dJMYxFKhQEW28\u002f1UHrBAjGzn+ynxtECe76fGi9ulQL6fGi8drrRA+X5qvJQ+u0AehetRWPTEQK5H4Xr0u79Ac2iR7XyyuECq8dJNIhSyQFc5tMj2+7VAarx0k1iLtUAxCKwc2oPCQI2XbhLz5sNAkxgEVh6myEAoXI\u002fCtWK0QAMrhxbZ9r5AXrpJDFI5x0BCYOXQMl7JQFg5tMg2VcRAlUOLbJe7w0CR7Xw\u002fRd7QQPP91HjJe8tAL90kBhEfzEAlBoGVA6vNQOBPjZc+rMVA5tAi28kxxEAfhetROBXDQAwCK4dG4cxAjGzn+1kf1UD8qfHSzYHQQFyPwvWIvslAUrgeheu8ykBzaJHtnMjJQLTIdr4\u002f98JAokW2892TvUDJdr6f6q3BQG3n+6mR6cNAHFpkOw+IxUBlO99PjaK3QOxRuB7lXrpAzczMzFw1yUDx0k1i4JzCQG4Sg8BqU8VAzMzMzIxZw0B9PzVeSn7CQDZeuklM0sJAYOXQIisky0CwcmiRLVjNQIKVQ4vM2dBAjGzn+3ES0kAtsp3vZ2+iQHE9CtcjK8JAJjEIrDxD1EBcj8L1yN7GQJvEILACRdFAuB6F6xET0ECiRbbz\u002fcjNQMQgsHJY0NFAXrpJDIqv1UDQ91PjtdvTQA=="},"type":"scatter"},{"line":{"color":"#3b6ea5","width":3},"name":"12-month average","x":["2012-01-01T00:00:00.000000","2012-02-01T00:00:00.000000","2012-03-01T00:00:00.000000","2012-06-01T00:00:00.000000","2012-07-01T00:00:00.000000","2012-09-01T00:00:00.000000","2012-10-01T00:00:00.000000","2012-11-01T00:00:00.000000","2012-12-01T00:00:00.000000","2013-01-01T00:00:00.000000","2013-02-01T00:00:00.000000","2013-03-01T00:00:00.000000","2013-04-01T00:00:00.000000","2013-05-01T00:00:00.000000","2013-06-01T00:00:00.000000","2013-07-01T00:00:00.000000","2013-08-01T00:00:00.000000","2013-09-01T00:00:00.000000","2013-10-01T00:00:00.000000","2013-11-01T00:00:00.000000","2013-12-01T00:00:00.000000","2014-01-01T00:00:00.000000","2014-02-01T00:00:00.000000","2014-03-01T00:00:00.000000","2014-04-01T00:00:00.000000","2014-05-01T00:00:00.000000","2014-07-01T00:00:00.000000","2014-08-01T00:00:00.000000","2014-09-01T00:00:00.000000","2014-10-01T00:00:00.000000","2014-11-01T00:00:00.000000","2014-12-01T00:00:00.000000","2015-01-01T00:00:00.000000","2015-02-01T00:00:00.000000","2015-03-01T00:00:00.000000","2015-04-01T00:00:00.000000","2015-05-01T00:00:00.000000","2015-06-01T00:00:00.000000","2015-08-01T00:00:00.000000","2015-09-01T00:00:00.000000","2015-10-01T00:00:00.000000","2015-11-01T00:00:00.000000","2015-12-01T00:00:00.000000","2016-01-01T00:00:00.000000","2016-02-01T00:00:00.000000","2016-03-01T00:00:00.000000","2016-04-01T00:00:00.000000","2016-05-01T00:00:00.000000","2016-06-01T00:00:00.000000","2016-07-01T00:00:00.000000","2016-08-01T00:00:00.000000","2016-09-01T00:00:00.000000","2016-10-01T00:00:00.000000","2016-11-01T00:00:00.000000","2016-12-01T00:00:00.000000","2017-01-01T00:00:00.000000","2017-02-01T00:00:00.000000","2017-03-01T00:00:00.000000","2017-04-01T00:00:00.000000","2017-05-01T00:00:00.000000","2017-06-01T00:00:00.000000","2017-07-01T00:00:00.000000","2017-08-01T00:00:00.000000","2017-09-01T00:00:00.000000","2017-10-01T00:00:00.000000","2017-11-01T00:00:00.000000","2017-12-01T00:00:00.000000","2018-01-01T00:00:00.000000","2018-02-01T00:00:00.000000","2018-03-01T00:00:00.000000","2018-04-01T00:00:00.000000","2018-05-01T00:00:00.000000","2018-06-01T00:00:00.000000","2018-07-01T00:00:00.000000","2018-08-01T00:00:00.000000","2018-09-01T00:00:00.000000","2018-10-01T00:00:00.000000","2018-11-01T00:00:00.000000","2018-12-01T00:00:00.000000","2019-01-01T00:00:00.000000","2019-02-01T00:00:00.000000","2019-03-01T00:00:00.000000","2019-04-01T00:00:00.000000","2019-05-01T00:00:00.000000","2019-06-01T00:00:00.000000","2019-07-01T00:00:00.000000","2019-08-01T00:00:00.000000","2019-09-01T00:00:00.000000","2019-10-01T00:00:00.000000","2019-11-01T00:00:00.000000","2019-12-01T00:00:00.000000","2020-01-01T00:00:00.000000","2020-02-01T00:00:00.000000","2020-03-01T00:00:00.000000","2020-04-01T00:00:00.000000","2020-05-01T00:00:00.000000","2020-06-01T00:00:00.000000","2020-07-01T00:00:00.000000","2020-08-01T00:00:00.000000","2020-09-01T00:00:00.000000","2020-10-01T00:00:00.000000","2020-11-01T00:00:00.000000","2020-12-01T00:00:00.000000","2021-01-01T00:00:00.000000","2021-02-01T00:00:00.000000","2021-03-01T00:00:00.000000","2021-04-01T00:00:00.000000","2021-05-01T00:00:00.000000","2021-06-01T00:00:00.000000","2021-07-01T00:00:00.000000","2021-08-01T00:00:00.000000","2021-09-01T00:00:00.000000","2021-10-01T00:00:00.000000","2021-11-01T00:00:00.000000","2021-12-01T00:00:00.000000","2022-01-01T00:00:00.000000","2022-02-01T00:00:00.000000","2022-03-01T00:00:00.000000","2022-04-01T00:00:00.000000","2022-05-01T00:00:00.000000","2022-06-01T00:00:00.000000","2022-07-01T00:00:00.000000","2022-08-01T00:00:00.000000","2022-09-01T00:00:00.000000","2022-10-01T00:00:00.000000","2022-11-01T00:00:00.000000","2022-12-01T00:00:00.000000","2023-01-01T00:00:00.000000","2023-02-01T00:00:00.000000","2023-03-01T00:00:00.000000","2023-04-01T00:00:00.000000","2023-05-01T00:00:00.000000","2023-06-01T00:00:00.000000","2023-07-01T00:00:00.000000","2023-08-01T00:00:00.000000","2023-09-01T00:00:00.000000","2023-10-01T00:00:00.000000","2023-11-01T00:00:00.000000","2023-12-01T00:00:00.000000","2024-01-01T00:00:00.000000","2024-02-01T00:00:00.000000","2024-03-01T00:00:00.000000","2024-04-01T00:00:00.000000","2024-05-01T00:00:00.000000","2024-06-01T00:00:00.000000","2024-07-01T00:00:00.000000","2024-08-01T00:00:00.000000","2024-09-01T00:00:00.000000","2024-10-01T00:00:00.000000","2024-11-01T00:00:00.000000","2024-12-01T00:00:00.000000","2025-01-01T00:00:00.000000","2025-02-01T00:00:00.000000","2025-03-01T00:00:00.000000","2025-04-01T00:00:00.000000","2025-05-01T00:00:00.000000","2025-06-01T00:00:00.000000","2025-07-01T00:00:00.000000","2025-08-01T00:00:00.000000","2025-09-01T00:00:00.000000","2025-10-01T00:00:00.000000","2025-11-01T00:00:00.000000","2025-12-01T00:00:00.000000","2026-01-01T00:00:00.000000","2026-02-01T00:00:00.000000","2026-03-01T00:00:00.000000","2026-04-01T00:00:00.000000","2026-05-01T00:00:00.000000","2026-06-01T00:00:00.000000","2026-07-01T00:00:00.000000","2026-08-01T00:00:00.000000","2026-09-01T00:00:00.000000","2026-10-01T00:00:00.000000"],"y":{"dtype":"f8","bdata":"AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh\u002fAAAAAAAA+H8AAAAAAAD4fziJQWDlumtAH8wT9W9Ea0AQWDm0yFBsQFfHBA\u002fmNWlAAXKvuZDgaEAAuddcyCt3QHyGXQHysItA+FPjpduujUDobVmro5aOQOdC0pRKcI9AjZduEiOXkEBGb8tavTOQQGcfPsNuWY9ACKwcWuTdjkBdAXKvuX+OQF0Bcq+5oY1Ah10Bcq+ojUBXxwQPJlWIQOXQItv5EHFAF9nO91Pga0ApFWcfPuhoQFirY4IHAGdACR7ME\u002fXhV0CJQWDl0KxYQM0+fIZdGVxAPVH\u002fRighXUDgwTxR\u002f7RdQHSTGARWomNAP3yGXQFMY0DDZ9gVIDVjQA\u002fmifo36mFA8GCeqH8rYEC9nxov3axfQIPAyqFF7mJAh10Bcq8pbEDkXnMh6U1xQEREREREEnRA84slv1jdeEDAyqFFNjF8QMXZh8+wGn5Ao\u002f6NUAb6gUCzD59hFzKGQCCwcmhR8IlABYGVQ8tGjkCj\u002fo1QxrGRQJVDi2znAZRAhaQpFWdCl0CJQWDlEO6ZQH9qvHRTCZ1Ad76fGk\u002fln0BZq2OCxwGiQEcoo7e136NA\u002fRuhjL5FpUDtfD813semQAAAAAAQkahA8O7u7k6mqkAfzBP1ry2uQKcNdNrwEbFAk18s+Z3iskDXo3A9kg+zQEGnDXQSh7NAy6FFtgvrs0DEILByQCu0QJ9hV4CEsbRAFK5H4So6tUANuwLk7iG2QGlKxdm\u002f\u002fbdAMQisHEIfukCxK0DuZZq6QM+wK0B2\u002f7tAifo3QrnzvUB\u002farx0V3TAQJb8YsnjwMFAmwtJU7aJwkAGgZVDv4DDQIqzD5\u002ftX8RAl24SgxjnxUCofyOU4UbHQAfzRP27ashA6ZjgwSQNyUCwuZA05Z3JQBuhjN6u18lA5F5zIV36ykCzne+ntpTLQKvx0k067MxAALnXXDQRz0DVeOkmQxXQQAvXo3B7CdFA1b8RypBL0UB3d3d3+zHRQDN6W9YGptBAv1jyi4sP0UCJQWDlYjvRQNCwK0DGkNJAJb9Y8nEo00AHOm2gb7vTQHd3d3dr69JAiM+wK+wk0UBvEoPAgozPQFg5tMieAcxAQxm9LeNZyUDl0CLbPXDHQIUyeltic8ZAtYFOG8QAxEDq3whlZBrCQHP24TOsC7xA3WsuJMXBtEDTTWIQcK+wQPGLJb\u002fYo69Asp3vp+axsUCkcD0KxwyzQNejcD0CoLRAIPeaCykLtkD1KFyPWmi4QLOd76emYbpAFK5H4ZK+vEDHSzeJUYi9QAwCK4e2Y75AM8GDeWL9v0DcslbH2FzAQPyp8dIdvMBAmeDBPKVZwUAfPsOuhGjDQOXQIttVyMRAJAaBlXM6xkBPG+i0YSjHQAAAAAAoTsdAXI\u002fC9SDvxkDziyW\u002fyKzHQP\u002fUeOmayshAjZduEmNgykDday4kgQPLQLOd76fydstAGJKmVGQMzEA0MzMzu2LLQBkEVg4FrcpAPN9PjZeQyUD0\u002fdR41ZDIQJWKsw9Ha8hArwC518yHyEBlrY4JzuzHQPnFkl\u002f8ncZASZpScYoyxUCIz7ArUP\u002fDQHTaQKcNocNA1AY6bXADw0C\u002fWPKL6WfCQIr6N0LVZMJAwcqhRVpsw0C\u002fnxovNWXEQLU6Jnhgi8VAoBov3RzDxkCHFtnOUynGQOdC0pSik8ZAXI\u002fC9WTax0AQn2FXODXIQPUoXI8aT8lAWPKLJSdgykCFXQFyC1HLQHgwT9STt8xAwBHK6NERzkB\u002fseQXF+\u002fOQA=="},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"legend":{"orientation":"h","y":-0.15},"margin":{"t":20},"yaxis":{"title":{"text":"tonnes"}}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('77449539-565e-4a5f-ad29-d34d6169251f');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-turkiye-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: UK plastic waste exports to Türkiye, tonnes per month, with the 12-month average.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Türkiye took almost no UK plastic waste before 2017. Monthly exports peaked at 30,000 t in February 2021, fell sharply later in 2021, and have climbed back since. In 2026 (Jan–Oct) Türkiye took 154,000 t, 26% of all UK plastic waste exports.</p>
+</section>
+<section id="where-it-is-going-now" class="level3">
+<h3 class="anchored" data-anchor-id="where-it-is-going-now">Where it is going now</h3>
+<div class="cell" data-execution_count="12">
+<div id="tbl-ytd" class="cell quarto-float anchored" data-execution_count="12">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ytd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Largest destinations so far this year.
+</figcaption>
+<div aria-describedby="tbl-ytd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display">
+<div>
+<table class="dataframe table table-sm do-not-create-environment cell table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Country</th>
+<th data-quarto-table-cell-role="th">Tonnes</th>
+<th data-quarto-table-cell-role="th">Share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Türkiye</td>
+<td>154,297</td>
+<td>26%</td>
+</tr>
+<tr class="even">
+<td>Netherlands</td>
+<td>100,690</td>
+<td>17%</td>
+</tr>
+<tr class="odd">
+<td>Malaysia</td>
+<td>54,730</td>
+<td>9%</td>
+</tr>
+<tr class="even">
+<td>Belgium</td>
+<td>32,834</td>
+<td>6%</td>
+</tr>
+<tr class="odd">
+<td>Spain</td>
+<td>28,831</td>
+<td>5%</td>
+</tr>
+<tr class="even">
+<td>Sweden</td>
+<td>25,992</td>
+<td>4%</td>
+</tr>
+<tr class="odd">
+<td>Germany</td>
+<td>25,414</td>
+<td>4%</td>
+</tr>
+<tr class="even">
+<td>France</td>
+<td>20,990</td>
+<td>4%</td>
+</tr>
+<tr class="odd">
+<td>Indonesia</td>
+<td>20,863</td>
+<td>4%</td>
+</tr>
+<tr class="even">
+<td>Vietnam</td>
+<td>17,695</td>
+<td>3%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section>
+</section>
+<section id="checking-the-figures-in-the-news" class="level2">
+<h2 class="anchored" data-anchor-id="checking-the-figures-in-the-news">Checking the figures in the news</h2>
+<p>The Basel Action Network’s <em>Plastic Waste Trade Watch</em> newsletter for December 2026 reported two figures for UK exports in September 2026. HMRC’s data, retrieved for this page, gives:</p>
+<div id="7fd2f200" class="cell" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div>
+<table class="dataframe table table-sm table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Claim</th>
+<th data-quarto-table-cell-role="th">BAN figure</th>
+<th data-quarto-table-cell-role="th">HMRC data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>UK exports to Türkiye, September 2026</td>
+<td>22,206 t, an all-time high</td>
+<td>22,206 t, the 6th-largest month since 2012 (peak 30,363 t, February 2021)</td>
+</tr>
+<tr class="even">
+<td>UK exports to non-OECD countries, September 2026</td>
+<td>52,616 t</td>
+<td>14,467 t to non-OECD countries (13,805 t outside the EU), out of 67,395 t in total</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>The tonnage to Türkiye matches HMRC’s data exactly, but it is not a record. I could not reproduce the non-OECD figure under any grouping I tried: even all non-EU exports that month came to only 36,082 t. BAN may be using a different definition or a different version of the data, so I have not relied on it.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>Declared destination, not final destination.</strong> The data records the country the goods were declared as going to. Some waste sent to EU ports such as the Netherlands may be re-exported, and that onward movement is not visible here.</li>
+<li><strong>One commodity code.</strong> Plastic waste can also leave the UK under other codes, for example as refuse-derived fuel or mixed with other materials, or be declared as a product rather than waste. Those flows are not included.</li>
+<li><strong>Legal and illegal trade look the same.</strong> The data shows declared trade only. It cannot show whether a shipment was legal, or what happened to the waste on arrival.</li>
+<li><strong>Revisions.</strong> HMRC revises recent months, so figures for 2026 may change.</li>
+<li><strong>Membership is fixed.</strong> EU and OECD membership is applied as of December 2026 (see the data notes).</li>
+</ul>
+</section>
+<section id="reproducing-this-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="reproducing-this-analysis">Reproducing this analysis</h2>
+<p>The repository is at <a href="https://github.com/daviddbird/quarto-blog">github.com/daviddbird/quarto-blog</a>. From the repository root:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Download every HMRC export and import record for CN 3915 from 2012, plus the lookups</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.plastic_exports.fetch</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the tidy monthly exports table with EU and OECD flags</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.plastic_exports.clean</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Exploration is in <code>notebooks/plastic-exports-explore.ipynb</code>.</p>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<ul>
+<li><strong>The EU side of the story.</strong> Compare with EU exports from Eurostat’s Comext data, to see whether EU waste is moving to Türkiye and other OECD countries as the ban takes hold. The first months of data after the ban should appear in early 2027.</li>
+<li><strong>Mirror data.</strong> Check UK exports against what destination countries report as imports from the UK in UN Comtrade.</li>
+<li><strong>Who exports.</strong> The Environment Agency’s packaging export records (PERNs) and HMRC’s trader lookup could show which companies are behind the flows.</li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  const viewSource = window.document.getElementById('quarto-view-source') ||
+                     window.document.getElementById('quarto-code-tools-source');
+  if (viewSource) {
+    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+    viewSource.addEventListener("click", function(e) {
+      if (sourceUrl) {
+        // rstudio viewer pane
+        if (/\bcapabilities=\b/.test(window.location)) {
+          window.open(sourceUrl);
+        } else {
+          window.location.href = sourceUrl;
+        }
+      } else {
+        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+        modal.show();
+      }
+      return false;
+    });
+  }
+  function toggleCodeHandler(show) {
+    return function(e) {
+      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+      for (let i=0; i<detailsSrc.length; i++) {
+        const details = detailsSrc[i].parentElement;
+        if (show) {
+          details.open = true;
+        } else {
+          details.removeAttribute("open");
+        }
+      }
+      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+      const fromCls = show ? "hidden" : "unhidden";
+      const toCls = show ? "unhidden" : "hidden";
+      for (let i=0; i<cellCodeDivs.length; i++) {
+        const codeDiv = cellCodeDivs[i];
+        if (codeDiv.classList.contains(fromCls)) {
+          codeDiv.classList.remove(fromCls);
+          codeDiv.classList.add(toCls);
+        } 
+      }
+      return false;
+    }
+  }
+  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+  if (hideAllCode) {
+    hideAllCode.addEventListener("click", toggleCodeHandler(false));
+  }
+  const showAllCode = window.document.getElementById("quarto-show-all-code");
+  if (showAllCode) {
+    showAllCode.addEventListener("click", toggleCodeHandler(true));
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Where does the UK's plastic waste go?"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "Fifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China's import ban to Türkiye, and what the EU's 2026 ban might mean."</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2026-12-12"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> [Python, DuckDB, trade data, plastic waste, public data]</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="an">jupyter:</span><span class="co"> python3</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> duckdb</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.graph_objects <span class="im">as</span> go</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> HTML, Markdown, display</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>px.defaults.template <span class="op">=</span> <span class="st">"plotly_white"</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>ROOT <span class="op">=</span> <span class="bu">next</span>(</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    p <span class="cf">for</span> p <span class="kw">in</span> [Path.cwd(), <span class="op">*</span>Path.cwd().parents]</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (p <span class="op">/</span> <span class="st">"data"</span> <span class="op">/</span> <span class="st">"interim"</span> <span class="op">/</span> <span class="st">"plastic_exports"</span>).exists()</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>D <span class="op">=</span> ROOT <span class="op">/</span> <span class="st">"data"</span> <span class="op">/</span> <span class="st">"interim"</span> <span class="op">/</span> <span class="st">"plastic_exports"</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>GROUP_ORDER <span class="op">=</span> [<span class="st">"China &amp; Hong Kong"</span>, <span class="st">"Other Asia &amp; Oceania"</span>, <span class="st">"Türkiye"</span>, <span class="st">"EU27"</span>, <span class="st">"Rest of world"</span>]</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>GROUP_COLOURS <span class="op">=</span> {</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"China &amp; Hong Kong"</span>: <span class="st">"#c0504d"</span>,</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Other Asia &amp; Oceania"</span>: <span class="st">"#e8a33d"</span>,</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Türkiye"</span>: <span class="st">"#3b6ea5"</span>,</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"EU27"</span>: <span class="st">"#9bb7d4"</span>,</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rest of world"</span>: <span class="st">"#b3b3b3"</span>,</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show(df, <span class="op">**</span>kwargs):</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    display(HTML(df.to_html(index<span class="op">=</span><span class="va">False</span>, border<span class="op">=</span><span class="dv">0</span>, classes<span class="op">=</span><span class="st">"table table-sm"</span>, <span class="op">**</span>kwargs)))</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kt(x):</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Tonnes as thousands of tonnes, e.g. 154,297 -&gt; '154,000 t'."""</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span><span class="bu">round</span>(x, <span class="op">-</span><span class="dv">3</span>)<span class="sc">:,.0f}</span><span class="ss"> t"</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pct(x):</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>x<span class="sc">:.0%}</span><span class="ss">"</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ordinal(n):</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">int</span>(n)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    suffix <span class="op">=</span> <span class="st">"th"</span> <span class="cf">if</span> <span class="dv">10</span> <span class="op">&lt;=</span> n <span class="op">%</span> <span class="dv">100</span> <span class="op">&lt;=</span> <span class="dv">20</span> <span class="cf">else</span> {<span class="dv">1</span>: <span class="st">"st"</span>, <span class="dv">2</span>: <span class="st">"nd"</span>, <span class="dv">3</span>: <span class="st">"rd"</span>}.get(n <span class="op">%</span> <span class="dv">10</span>, <span class="st">"th"</span>)</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>n<span class="sc">}{</span>suffix<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>con <span class="op">=</span> duckdb.<span class="ex">connect</span>()</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>con.sql(<span class="ss">f"""</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a><span class="ss">    CREATE OR REPLACE VIEW x AS</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a><span class="ss">    SELECT *,</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="ss">           year(month) AS year,</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a><span class="ss">           NOT is_oecd AND NOT is_eu AS non_oecd_ex_eu,</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a><span class="ss">           CASE</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a><span class="ss">               WHEN iso2 IN ('CN', 'HK') THEN 'China &amp; Hong Kong'</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="ss">               WHEN iso2 = 'TR' THEN 'Türkiye'</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a><span class="ss">               WHEN is_eu THEN 'EU27'</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="ss">               WHEN hmrc_region = 'Asia and Oceania' THEN 'Other Asia &amp; Oceania'</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="ss">               ELSE 'Rest of world'</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a><span class="ss">           END AS dest_group</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="ss">    FROM '</span><span class="sc">{</span>D<span class="sc">}</span><span class="ss">/exports_monthly.parquet'</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>)</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a>LAST <span class="op">=</span> con.execute(<span class="st">"SELECT max(month_id) FROM x"</span>).fetchone()[<span class="dv">0</span>]</span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>LAST_YEAR, LAST_MONTH <span class="op">=</span> LAST <span class="op">//</span> <span class="dv">100</span>, LAST <span class="op">%</span> <span class="dv">100</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>LAST_LABEL <span class="op">=</span> pd.Timestamp(year<span class="op">=</span>LAST_YEAR, month<span class="op">=</span>LAST_MONTH, day<span class="op">=</span><span class="dv">1</span>).strftime(<span class="st">"%B %Y"</span>)</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>PARTIAL <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>LAST_YEAR<span class="sc">}</span><span class="ss"> (Jan–</span><span class="sc">{</span>pd<span class="sc">.</span>Timestamp(year<span class="op">=</span>LAST_YEAR, month<span class="op">=</span>LAST_MONTH, day<span class="op">=</span><span class="dv">1</span>)<span class="sc">:</span><span class="op">%</span>b<span class="sc">}</span><span class="ss">)"</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>annual <span class="op">=</span> con.sql(<span class="st">"""</span></span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT year, dest_group, sum(tonnes) AS tonnes FROM x GROUP BY ALL ORDER BY year</span></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>).df()</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>annual[<span class="st">"year_label"</span>] <span class="op">=</span> annual.year.astype(<span class="bu">str</span>).where(annual.year <span class="op">!=</span> LAST_YEAR, PARTIAL)</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>share <span class="op">=</span> con.sql(<span class="st">"""</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT year,</span></span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a><span class="st">           sum(tonnes) AS tonnes,</span></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="st">           sum(tonnes) FILTER (WHERE iso2 = 'TR') / sum(tonnes) AS turkiye,</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="st">           sum(tonnes) FILTER (WHERE non_oecd_ex_eu) / sum(tonnes) AS non_oecd_ex_eu,</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="st">           sum(tonnes) FILTER (WHERE NOT is_oecd) / sum(tonnes) AS non_oecd,</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="st">           sum(tonnes) FILTER (WHERE is_eu) / sum(tonnes) AS eu,</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="st">           sum(tonnes) FILTER (WHERE iso2 IN ('CN', 'HK')) / sum(tonnes) AS china_hk</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a><span class="st">    FROM x GROUP BY ALL ORDER BY year</span></span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>).df().set_index(<span class="st">"year"</span>)</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>tr <span class="op">=</span> con.sql(<span class="st">"""</span></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT month, sum(tonnes) AS tonnes FROM x WHERE iso2 = 'TR' GROUP BY ALL ORDER BY month</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>).df()</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>tr[<span class="st">"rank"</span>] <span class="op">=</span> tr.tonnes.rank(ascending<span class="op">=</span><span class="va">False</span>, method<span class="op">=</span><span class="st">"min"</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>tr_sep26 <span class="op">=</span> tr[tr.month <span class="op">==</span> pd.Timestamp(<span class="st">"2026-09-01"</span>)].iloc[<span class="dv">0</span>]</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>tr_peak <span class="op">=</span> tr.loc[tr.tonnes.idxmax()]</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>ytd <span class="op">=</span> con.sql(<span class="ss">f"""</span></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="ss">    SELECT country, sum(tonnes) AS tonnes</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="ss">    FROM x WHERE year = </span><span class="sc">{</span>LAST_YEAR<span class="sc">}</span></span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="ss">    GROUP BY ALL ORDER BY tonnes DESC</span></span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>).df()</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>sep26 <span class="op">=</span> con.sql(<span class="st">"""</span></span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT sum(tonnes) AS all_exports,</span></span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a><span class="st">           sum(tonnes) FILTER (WHERE NOT is_oecd) AS non_oecd,</span></span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a><span class="st">           sum(tonnes) FILTER (WHERE non_oecd_ex_eu) AS non_oecd_ex_eu,</span></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="st">           sum(tonnes) FILTER (WHERE NOT is_eu) AS non_eu</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a><span class="st">    FROM x WHERE month_id = 202609</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>).df().iloc[<span class="dv">0</span>]</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>pre_join <span class="op">=</span> con.execute(<span class="st">"""</span></span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT sum(tonnes) FROM x</span></span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a><span class="st">    WHERE (iso2 = 'LV' AND month &lt; DATE '2016-07-01')</span></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="st">       OR (iso2 = 'LT' AND month &lt; DATE '2018-07-01')</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a><span class="st">       OR (iso2 = 'CO' AND month &lt; DATE '2020-05-01')</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a><span class="st">       OR (iso2 = 'CR' AND month &lt; DATE '2021-06-01')</span></span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>).fetchone()[<span class="dv">0</span>] <span class="kw">or</span> <span class="dv">0</span></span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>total_all <span class="op">=</span> con.execute(<span class="st">"SELECT sum(tonnes) FROM x"</span>).fetchone()[<span class="dv">0</span>]</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>eu_non_oecd <span class="op">=</span> con.sql(<span class="st">"""</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT year, sum(tonnes) AS tonnes FROM x</span></span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a><span class="st">    WHERE iso2 IN ('RO', 'BG', 'HR') GROUP BY ALL ORDER BY year</span></span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>).df().set_index(<span class="st">"year"</span>).tonnes</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> share  <span class="co"># shorthand for inline figures</span></span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>peak_year <span class="op">=</span> <span class="bu">int</span>(share.tonnes.idxmax())</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""</span></span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a><span class="ss">- In 2012 the UK exported </span><span class="sc">{</span>kt(share.loc[<span class="dv">2012</span>, <span class="st">'tonnes'</span>])<span class="sc">}</span><span class="ss"> of plastic waste, and **</span><span class="sc">{</span>pct(s.loc[<span class="dv">2012</span>, <span class="st">'china_hk'</span>])<span class="sc">}</span><span class="ss">** of it went to China and Hong Kong. After China closed its doors in 2018, that share fell to almost nothing within three years.</span></span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- The waste moved first to Malaysia and other Southeast Asian countries, then to **Türkiye**, which took </span><span class="sc">{</span>pct(s.loc[<span class="dv">2020</span>, <span class="st">'turkiye'</span>])<span class="sc">}</span><span class="ss"> of UK plastic waste exports in 2020 and has been the largest single destination every year since 2023.</span></span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a><span class="ss">- When the Basel Convention's plastic waste amendments took effect in January 2021, the share going to non-OECD countries outside the EU fell from </span><span class="sc">{</span>pct(s.loc[<span class="dv">2020</span>, <span class="st">'non_oecd_ex_eu'</span>])<span class="sc">}</span><span class="ss"> in 2020 to </span><span class="sc">{</span>pct(s.loc[<span class="dv">2021</span>, <span class="st">'non_oecd_ex_eu'</span>])<span class="sc">}</span><span class="ss"> in 2021, and the EU's share rose to </span><span class="sc">{</span>pct(s.loc[<span class="dv">2021</span>, <span class="st">'eu'</span>])<span class="sc">}</span><span class="ss">.</span></span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a><span class="ss">- That shift is wearing off. In </span><span class="sc">{</span>PARTIAL<span class="sc">}</span><span class="ss"> the share going to non-OECD countries outside the EU was back to **</span><span class="sc">{</span>pct(s.loc[LAST_YEAR, <span class="st">'non_oecd_ex_eu'</span>])<span class="sc">}</span><span class="ss">**, mostly to Malaysia, Indonesia and Vietnam, while the EU's share had slipped to </span><span class="sc">{</span>pct(s.loc[LAST_YEAR, <span class="st">'eu'</span>])<span class="sc">}</span><span class="ss">.</span></span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="ss">- A widely circulated claim that UK exports to Türkiye reached an all-time high in September 2026 is not supported by HMRC's data: the </span><span class="sc">{</span>tr_sep26<span class="sc">.</span>tonnes<span class="sc">:,.0f}</span><span class="ss"> t exported that month was the </span><span class="sc">{</span>ordinal(tr_sep26[<span class="st">'rank'</span>])<span class="sc">}</span><span class="ss">-largest month since 2012, below the peak of </span><span class="sc">{</span>tr_peak<span class="sc">.</span>tonnes<span class="sc">:,.0f}</span><span class="ss"> t in </span><span class="sc">{</span>tr_peak<span class="sc">.</span>month<span class="sc">:</span><span class="op">%</span>B <span class="op">%</span>Y<span class="sc">}</span><span class="ss">.</span></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>)</span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a><span class="fu">## The question</span></span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a>Each time one route for plastic waste closes, the waste tends to find another. China's 2018 ban on imported plastic waste, the Basel Convention's 2021 controls on mixed plastic waste, and the EU's ban on plastic waste exports to non-OECD countries, which took effect on 21 November 2026, each changed which countries could legally receive it. The UK is outside the EU, so the EU's ban does not apply to it.</span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a>This page uses HMRC's trade statistics to follow where UK plastic waste has gone since 2012, how each restriction redirected it, and where it is going now.</span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data</span></span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""The data is HMRC's Overseas Trade Statistics for commodity code 3915, *waste, parings and scrap, of plastics*, and its sub-codes for polyethylene, polystyrene, PVC and other plastics. It covers UK exports to every country, monthly from January 2012 to </span><span class="sc">{</span>LAST_LABEL<span class="sc">}</span><span class="ss">, by weight in tonnes. It was retrieved from the [uktradeinfo API](https://www.uktradeinfo.com/api-documentation/) in December 2026."""</span>)</span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a><span class="fu">### Sources and licences</span></span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**HMRC Overseas Trade Statistics** via uktradeinfo.com, Crown copyright, published under the <span class="co">[</span><span class="ot">Open Government Licence v3.0</span><span class="co">](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)</span>. Contains public sector information licensed under the Open Government Licence v3.0.</span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Basel Action Network**, *Plastic Waste Trade Watch* newsletter (December 2026): used only as the source of the claims checked below.</span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a><span class="fu">### Definitions and data notes</span></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Weight.** Tonnes are HMRC's declared net mass. Values in pounds are in the data but not used here.</span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**EU.** The current 27 member states, applied to every year.</span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**OECD.** OECD membership as it stands in December 2026 (38 countries), applied to every year. This is the line used by the Basel Convention's plastic waste rules and by the EU's export ban.</span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""</span></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Membership changes.** Four destinations joined the OECD during the period: Latvia (2016), Lithuania (2018), Colombia (2020) and Costa Rica (2021). UK exports to them before they joined came to about </span><span class="sc">{</span><span class="bu">round</span>(pre_join, <span class="op">-</span><span class="dv">2</span>)<span class="sc">:,.0f}</span><span class="ss"> t, </span><span class="sc">{</span><span class="st">'under 0.1%'</span> <span class="cf">if</span> pre_join <span class="op">/</span> total_all <span class="op">&lt;</span> <span class="fl">0.001</span> <span class="cf">else</span> <span class="ss">f'</span><span class="sc">{</span>pre_join <span class="op">/</span> total_all<span class="sc">:.1%}</span><span class="ss">'</span><span class="sc">}</span><span class="ss"> of the series, so using today's membership for every year makes no visible difference.</span></span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a><span class="ss">- **EU members outside the OECD.** Romania, Bulgaria and Croatia are EU members but not (yet) OECD members. They took </span><span class="sc">{</span>eu_non_oecd<span class="sc">.</span>get(LAST_YEAR, <span class="dv">0</span>)<span class="sc">:,.0f}</span><span class="ss"> t of UK plastic waste in </span><span class="sc">{</span>PARTIAL<span class="sc">}</span><span class="ss">. The EU's ban does not cover them, so the main measure on this page is **non-OECD countries outside the EU**. Counting them in, the non-OECD share in </span><span class="sc">{</span>PARTIAL<span class="sc">}</span><span class="ss"> would be </span><span class="sc">{</span>pct(s.loc[LAST_YEAR, <span class="st">'non_oecd'</span>])<span class="sc">}</span><span class="ss"> rather than </span><span class="sc">{</span>pct(s.loc[LAST_YEAR, <span class="st">'non_oecd_ex_eu'</span>])<span class="sc">}</span><span class="ss">.</span></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Türkiye.** HMRC labels it "Turkey"; it is relabelled here.</span></span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a><span class="ss">- **</span><span class="sc">{</span>LAST_YEAR<span class="sc">}</span><span class="ss"> is a partial year** (January to </span><span class="sc">{</span>pd<span class="sc">.</span>Timestamp(year<span class="op">=</span>LAST_YEAR, month<span class="op">=</span>LAST_MONTH, day<span class="op">=</span><span class="dv">1</span>)<span class="sc">:</span><span class="op">%</span>B<span class="sc">}</span><span class="ss">). Shares are comparable with earlier years; totals are not.</span></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>)</span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a><span class="fu">### Where it went, year by year</span></span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-annual</span></span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "UK exports of plastic waste (CN 3915) by destination, tonnes."</span></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.bar(</span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a>    annual, x<span class="op">=</span><span class="st">"year_label"</span>, y<span class="op">=</span><span class="st">"tonnes"</span>, color<span class="op">=</span><span class="st">"dest_group"</span>,</span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a>    category_orders<span class="op">=</span>{<span class="st">"dest_group"</span>: GROUP_ORDER},</span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a>    color_discrete_map<span class="op">=</span>GROUP_COLOURS,</span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>{<span class="st">"year_label"</span>: <span class="st">""</span>, <span class="st">"tonnes"</span>: <span class="st">"tonnes"</span>, <span class="st">"dest_group"</span>: <span class="st">""</span>},</span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>fig.update_layout(legend<span class="op">=</span><span class="bu">dict</span>(orientation<span class="op">=</span><span class="st">"h"</span>, y<span class="op">=-</span><span class="fl">0.15</span>), margin<span class="op">=</span><span class="bu">dict</span>(t<span class="op">=</span><span class="dv">20</span>))</span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a>fig.show()</span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""Until 2017 most UK plastic waste went to China and Hong Kong. China's import ban, announced in 2017 and in force from January 2018, ended that within two years. In 2018 the tonnage went mainly to Malaysia, Indonesia and Taiwan, and from 2019 to Türkiye. Total exports have also fallen, from </span><span class="sc">{</span>kt(share.loc[<span class="dv">2012</span>, <span class="st">'tonnes'</span>])<span class="sc">}</span><span class="ss"> in 2012 to </span><span class="sc">{</span>kt(share.loc[<span class="dv">2025</span>, <span class="st">'tonnes'</span>])<span class="sc">}</span><span class="ss"> in 2025."""</span>)</span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a><span class="fu">### Shares of the total</span></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-share</span></span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Share of UK plastic waste exports by weight. Dotted lines: China's import ban (2018) and the Basel plastic waste amendments (2021)."</span></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a>sh <span class="op">=</span> share.reset_index()[[<span class="st">"year"</span>, <span class="st">"turkiye"</span>, <span class="st">"non_oecd_ex_eu"</span>, <span class="st">"eu"</span>]].rename(columns<span class="op">=</span>{</span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a>    <span class="st">"turkiye"</span>: <span class="st">"Türkiye"</span>, <span class="st">"non_oecd_ex_eu"</span>: <span class="st">"Non-OECD, outside the EU"</span>, <span class="st">"eu"</span>: <span class="st">"EU27"</span>,</span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.line(</span>
+<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a>    sh, x<span class="op">=</span><span class="st">"year"</span>, y<span class="op">=</span>[<span class="st">"Türkiye"</span>, <span class="st">"Non-OECD, outside the EU"</span>, <span class="st">"EU27"</span>], markers<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a>    color_discrete_map<span class="op">=</span>{<span class="st">"Türkiye"</span>: <span class="st">"#3b6ea5"</span>, <span class="st">"Non-OECD, outside the EU"</span>: <span class="st">"#e8a33d"</span>, <span class="st">"EU27"</span>: <span class="st">"#9bb7d4"</span>},</span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a>    labels<span class="op">=</span>{<span class="st">"value"</span>: <span class="st">"share of UK exports"</span>, <span class="st">"year"</span>: <span class="st">""</span>, <span class="st">"variable"</span>: <span class="st">""</span>},</span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> yr, txt <span class="kw">in</span> [(<span class="dv">2018</span>, <span class="st">"China ban"</span>), (<span class="dv">2021</span>, <span class="st">"Basel amendments"</span>)]:</span>
+<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a>    fig.add_vline(x<span class="op">=</span>yr <span class="op">-</span> <span class="fl">0.5</span>, line_dash<span class="op">=</span><span class="st">"dot"</span>, line_color<span class="op">=</span><span class="st">"grey"</span>)</span>
+<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a>    fig.add_annotation(x<span class="op">=</span>yr <span class="op">-</span> <span class="fl">0.5</span>, y<span class="op">=</span><span class="fl">1.02</span>, yref<span class="op">=</span><span class="st">"paper"</span>, text<span class="op">=</span>txt, showarrow<span class="op">=</span><span class="va">False</span>, font_size<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a>fig.update_yaxes(tickformat<span class="op">=</span><span class="st">".0%"</span>, rangemode<span class="op">=</span><span class="st">"tozero"</span>)</span>
+<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a>fig.update_layout(legend<span class="op">=</span><span class="bu">dict</span>(orientation<span class="op">=</span><span class="st">"h"</span>, y<span class="op">=-</span><span class="fl">0.15</span>), margin<span class="op">=</span><span class="bu">dict</span>(t<span class="op">=</span><span class="dv">30</span>))</span>
+<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a>fig.show()</span>
+<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-241"><a href="#cb2-241" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-242"><a href="#cb2-242" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a>low_year <span class="op">=</span> <span class="bu">int</span>(s.non_oecd_ex_eu.idxmin())</span>
+<span id="cb2-244"><a href="#cb2-244" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""The share going to non-OECD countries outside the EU fell from </span><span class="sc">{</span>pct(s.loc[<span class="dv">2012</span>, <span class="st">'non_oecd_ex_eu'</span>])<span class="sc">}</span><span class="ss"> in 2012 to a low of </span><span class="sc">{</span>pct(s.loc[low_year, <span class="st">'non_oecd_ex_eu'</span>])<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>low_year<span class="sc">}</span><span class="ss">, and was back to </span><span class="sc">{</span>pct(s.loc[LAST_YEAR, <span class="st">'non_oecd_ex_eu'</span>])<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>PARTIAL<span class="sc">}</span><span class="ss">."""</span>)</span>
+<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-246"><a href="#cb2-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a><span class="fu">### The five largest destinations each year</span></span>
+<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-251"><a href="#cb2-251" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> con.sql(<span class="st">"""</span></span>
+<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT year, country,</span></span>
+<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a><span class="st">           row_number() OVER (PARTITION BY year ORDER BY sum(tonnes) DESC) AS rnk</span></span>
+<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a><span class="st">    FROM x GROUP BY year, country</span></span>
+<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a><span class="st">"""</span>).df()</span>
+<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a>wide <span class="op">=</span> top[top.rnk <span class="op">&lt;=</span> <span class="dv">5</span>].pivot(index<span class="op">=</span><span class="st">"rnk"</span>, columns<span class="op">=</span><span class="st">"year"</span>, values<span class="op">=</span><span class="st">"country"</span>)</span>
+<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a>wide <span class="op">=</span> wide[[y <span class="cf">for</span> y <span class="kw">in</span> wide.columns <span class="cf">if</span> y <span class="op">&gt;=</span> <span class="dv">2016</span>]]</span>
+<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a>wide.columns <span class="op">=</span> [PARTIAL <span class="cf">if</span> c <span class="op">==</span> LAST_YEAR <span class="cf">else</span> <span class="bu">str</span>(c) <span class="cf">for</span> c <span class="kw">in</span> wide.columns]</span>
+<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a>wide.index.name <span class="op">=</span> <span class="st">"Rank"</span></span>
+<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a>show(wide.reset_index())</span>
+<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-263"><a href="#cb2-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-264"><a href="#cb2-264" aria-hidden="true" tabindex="-1"></a><span class="fu">### Türkiye, month by month</span></span>
+<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-turkiye</span></span>
+<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "UK plastic waste exports to Türkiye, tonnes per month, with the 12-month average."</span></span>
+<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a>tr[<span class="st">"12-month average"</span>] <span class="op">=</span> tr.tonnes.rolling(<span class="dv">12</span>).mean()</span>
+<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> go.Figure()</span>
+<span id="cb2-273"><a href="#cb2-273" aria-hidden="true" tabindex="-1"></a>fig.add_scatter(x<span class="op">=</span>tr.month, y<span class="op">=</span>tr.tonnes, name<span class="op">=</span><span class="st">"Monthly"</span>, line<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span><span class="st">"#9bb7d4"</span>))</span>
+<span id="cb2-274"><a href="#cb2-274" aria-hidden="true" tabindex="-1"></a>fig.add_scatter(x<span class="op">=</span>tr.month, y<span class="op">=</span>tr[<span class="st">"12-month average"</span>], name<span class="op">=</span><span class="st">"12-month average"</span>,</span>
+<span id="cb2-275"><a href="#cb2-275" aria-hidden="true" tabindex="-1"></a>                line<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span><span class="st">"#3b6ea5"</span>, width<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a>fig.update_layout(template<span class="op">=</span><span class="st">"plotly_white"</span>, yaxis_title<span class="op">=</span><span class="st">"tonnes"</span>,</span>
+<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a>                  legend<span class="op">=</span><span class="bu">dict</span>(orientation<span class="op">=</span><span class="st">"h"</span>, y<span class="op">=-</span><span class="fl">0.15</span>), margin<span class="op">=</span><span class="bu">dict</span>(t<span class="op">=</span><span class="dv">20</span>))</span>
+<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a>fig.show()</span>
+<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-283"><a href="#cb2-283" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-284"><a href="#cb2-284" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-285"><a href="#cb2-285" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""Türkiye took almost no UK plastic waste before 2017. Monthly exports peaked at </span><span class="sc">{</span>kt(tr_peak.tonnes)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>tr_peak<span class="sc">.</span>month<span class="sc">:</span><span class="op">%</span>B <span class="op">%</span>Y<span class="sc">}</span><span class="ss">, fell sharply later in 2021, and have climbed back since. In </span><span class="sc">{</span>PARTIAL<span class="sc">}</span><span class="ss"> Türkiye took </span><span class="sc">{</span>kt(ytd.iloc[<span class="dv">0</span>].tonnes)<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>pct(s.loc[LAST_YEAR, <span class="st">'turkiye'</span>])<span class="sc">}</span><span class="ss"> of all UK plastic waste exports."""</span>)</span>
+<span id="cb2-286"><a href="#cb2-286" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-287"><a href="#cb2-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-288"><a href="#cb2-288" aria-hidden="true" tabindex="-1"></a><span class="fu">### Where it is going now</span></span>
+<span id="cb2-289"><a href="#cb2-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-293"><a href="#cb2-293" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-ytd</span></span>
+<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Largest destinations so far this year."</span></span>
+<span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> ytd.head(<span class="dv">10</span>).copy()</span>
+<span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a>t[<span class="st">"share"</span>] <span class="op">=</span> (t.tonnes <span class="op">/</span> ytd.tonnes.<span class="bu">sum</span>()).<span class="bu">map</span>(pct)</span>
+<span id="cb2-297"><a href="#cb2-297" aria-hidden="true" tabindex="-1"></a>t[<span class="st">"tonnes"</span>] <span class="op">=</span> t.tonnes.<span class="bu">map</span>(<span class="kw">lambda</span> v: <span class="ss">f"</span><span class="sc">{</span>v<span class="sc">:,.0f}</span><span class="ss">"</span>)</span>
+<span id="cb2-298"><a href="#cb2-298" aria-hidden="true" tabindex="-1"></a>show(t.rename(columns<span class="op">=</span>{<span class="st">"country"</span>: <span class="st">"Country"</span>, <span class="st">"tonnes"</span>: <span class="st">"Tonnes"</span>, <span class="st">"share"</span>: <span class="st">"Share"</span>}))</span>
+<span id="cb2-299"><a href="#cb2-299" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-300"><a href="#cb2-300" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-301"><a href="#cb2-301" aria-hidden="true" tabindex="-1"></a><span class="fu">## Checking the figures in the news</span></span>
+<span id="cb2-302"><a href="#cb2-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-303"><a href="#cb2-303" aria-hidden="true" tabindex="-1"></a>The Basel Action Network's *Plastic Waste Trade Watch* newsletter for December 2026 reported two figures for UK exports in September 2026. HMRC's data, retrieved for this page, gives:</span>
+<span id="cb2-304"><a href="#cb2-304" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-307"><a href="#cb2-307" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-308"><a href="#cb2-308" aria-hidden="true" tabindex="-1"></a>check <span class="op">=</span> pd.DataFrame([</span>
+<span id="cb2-309"><a href="#cb2-309" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"Claim"</span>: <span class="st">"UK exports to Türkiye, September 2026"</span>,</span>
+<span id="cb2-310"><a href="#cb2-310" aria-hidden="true" tabindex="-1"></a>     <span class="st">"BAN figure"</span>: <span class="st">"22,206 t, an all-time high"</span>,</span>
+<span id="cb2-311"><a href="#cb2-311" aria-hidden="true" tabindex="-1"></a>     <span class="st">"HMRC data"</span>: <span class="ss">f"</span><span class="sc">{</span>tr_sep26<span class="sc">.</span>tonnes<span class="sc">:,.0f}</span><span class="ss"> t, the </span><span class="sc">{</span>ordinal(tr_sep26[<span class="st">'rank'</span>])<span class="sc">}</span><span class="ss">-largest month since 2012 (peak </span><span class="sc">{</span>tr_peak<span class="sc">.</span>tonnes<span class="sc">:,.0f}</span><span class="ss"> t, </span><span class="sc">{</span>tr_peak<span class="sc">.</span>month<span class="sc">:</span><span class="op">%</span>B <span class="op">%</span>Y<span class="sc">}</span><span class="ss">)"</span>},</span>
+<span id="cb2-312"><a href="#cb2-312" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"Claim"</span>: <span class="st">"UK exports to non-OECD countries, September 2026"</span>,</span>
+<span id="cb2-313"><a href="#cb2-313" aria-hidden="true" tabindex="-1"></a>     <span class="st">"BAN figure"</span>: <span class="st">"52,616 t"</span>,</span>
+<span id="cb2-314"><a href="#cb2-314" aria-hidden="true" tabindex="-1"></a>     <span class="st">"HMRC data"</span>: <span class="ss">f"</span><span class="sc">{</span>sep26<span class="sc">.</span>non_oecd<span class="sc">:,.0f}</span><span class="ss"> t to non-OECD countries (</span><span class="sc">{</span>sep26<span class="sc">.</span>non_oecd_ex_eu<span class="sc">:,.0f}</span><span class="ss"> t outside the EU), out of </span><span class="sc">{</span>sep26<span class="sc">.</span>all_exports<span class="sc">:,.0f}</span><span class="ss"> t in total"</span>},</span>
+<span id="cb2-315"><a href="#cb2-315" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a>show(check)</span>
+<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-321"><a href="#cb2-321" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-322"><a href="#cb2-322" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-323"><a href="#cb2-323" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""The tonnage to Türkiye matches HMRC's data exactly, but it is not a record. I could not reproduce the non-OECD figure under any grouping I tried: even all non-EU exports that month came to only </span><span class="sc">{</span>sep26<span class="sc">.</span>non_eu<span class="sc">:,.0f}</span><span class="ss"> t. BAN may be using a different definition or a different version of the data, so I have not relied on it."""</span>)</span>
+<span id="cb2-324"><a href="#cb2-324" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-325"><a href="#cb2-325" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-326"><a href="#cb2-326" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations</span></span>
+<span id="cb2-327"><a href="#cb2-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-328"><a href="#cb2-328" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Declared destination, not final destination.** The data records the country the goods were declared as going to. Some waste sent to EU ports such as the Netherlands may be re-exported, and that onward movement is not visible here.</span>
+<span id="cb2-329"><a href="#cb2-329" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**One commodity code.** Plastic waste can also leave the UK under other codes, for example as refuse-derived fuel or mixed with other materials, or be declared as a product rather than waste. Those flows are not included.</span>
+<span id="cb2-330"><a href="#cb2-330" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Legal and illegal trade look the same.** The data shows declared trade only. It cannot show whether a shipment was legal, or what happened to the waste on arrival.</span>
+<span id="cb2-331"><a href="#cb2-331" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Revisions.** HMRC revises recent months, so figures for 2026 may change.</span>
+<span id="cb2-332"><a href="#cb2-332" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Membership is fixed.** EU and OECD membership is applied as of December 2026 (see the data notes).</span>
+<span id="cb2-333"><a href="#cb2-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-334"><a href="#cb2-334" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducing this analysis</span></span>
+<span id="cb2-335"><a href="#cb2-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-336"><a href="#cb2-336" aria-hidden="true" tabindex="-1"></a>The repository is at <span class="co">[</span><span class="ot">github.com/daviddbird/quarto-blog</span><span class="co">](https://github.com/daviddbird/quarto-blog)</span>. From the repository root:</span>
+<span id="cb2-337"><a href="#cb2-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-338"><a href="#cb2-338" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb2-339"><a href="#cb2-339" aria-hidden="true" tabindex="-1"></a><span class="co"># Download every HMRC export and import record for CN 3915 from 2012, plus the lookups</span></span>
+<span id="cb2-340"><a href="#cb2-340" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.plastic_exports.fetch</span>
+<span id="cb2-341"><a href="#cb2-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-342"><a href="#cb2-342" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the tidy monthly exports table with EU and OECD flags</span></span>
+<span id="cb2-343"><a href="#cb2-343" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.plastic_exports.clean</span>
+<span id="cb2-344"><a href="#cb2-344" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-345"><a href="#cb2-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-346"><a href="#cb2-346" aria-hidden="true" tabindex="-1"></a>Exploration is in <span class="in">`notebooks/plastic-exports-explore.ipynb`</span>.</span>
+<span id="cb2-347"><a href="#cb2-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-348"><a href="#cb2-348" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next steps</span></span>
+<span id="cb2-349"><a href="#cb2-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-350"><a href="#cb2-350" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The EU side of the story.** Compare with EU exports from Eurostat's Comext data, to see whether EU waste is moving to Türkiye and other OECD countries as the ban takes hold. The first months of data after the ban should appear in early 2027.</span>
+<span id="cb2-351"><a href="#cb2-351" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Mirror data.** Check UK exports against what destination countries report as imports from the UK in UN Comtrade.</span>
+<span id="cb2-352"><a href="#cb2-352" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Who exports.** The Environment Agency's packaging export records (PERNs) and HMRC's trader lookup could show which companies are behind the flows.</span>
+</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
