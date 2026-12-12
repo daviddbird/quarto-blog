@@ -1,0 +1,324 @@
+---
+title: "Where does the UK's plastic waste go?"
+description: "Fifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China's import ban to Türkiye, and what the EU's 2026 ban might mean."
+date: "2026-12-12"
+categories: [Python, DuckDB, trade data, plastic waste, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from IPython.display import HTML, Markdown, display
+
+px.defaults.template = "plotly_white"
+
+ROOT = next(
+    p for p in [Path.cwd(), *Path.cwd().parents]
+    if (p / "data" / "interim" / "plastic_exports").exists()
+)
+D = ROOT / "data" / "interim" / "plastic_exports"
+
+GROUP_ORDER = ["China & Hong Kong", "Other Asia & Oceania", "Türkiye", "EU27", "Rest of world"]
+GROUP_COLOURS = {
+    "China & Hong Kong": "#c0504d",
+    "Other Asia & Oceania": "#e8a33d",
+    "Türkiye": "#3b6ea5",
+    "EU27": "#9bb7d4",
+    "Rest of world": "#b3b3b3",
+}
+
+
+def show(df, **kwargs):
+    display(HTML(df.to_html(index=False, border=0, classes="table table-sm", **kwargs)))
+
+
+def kt(x):
+    """Tonnes as thousands of tonnes, e.g. 154,297 -> '154,000 t'."""
+    return f"{round(x, -3):,.0f} t"
+
+
+def pct(x):
+    return f"{x:.0%}"
+
+
+def ordinal(n):
+    n = int(n)
+    suffix = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+con = duckdb.connect()
+con.sql(f"""
+    CREATE OR REPLACE VIEW x AS
+    SELECT *,
+           year(month) AS year,
+           NOT is_oecd AND NOT is_eu AS non_oecd_ex_eu,
+           CASE
+               WHEN iso2 IN ('CN', 'HK') THEN 'China & Hong Kong'
+               WHEN iso2 = 'TR' THEN 'Türkiye'
+               WHEN is_eu THEN 'EU27'
+               WHEN hmrc_region = 'Asia and Oceania' THEN 'Other Asia & Oceania'
+               ELSE 'Rest of world'
+           END AS dest_group
+    FROM '{D}/exports_monthly.parquet'
+""")
+
+LAST = con.execute("SELECT max(month_id) FROM x").fetchone()[0]
+LAST_YEAR, LAST_MONTH = LAST // 100, LAST % 100
+LAST_LABEL = pd.Timestamp(year=LAST_YEAR, month=LAST_MONTH, day=1).strftime("%B %Y")
+PARTIAL = f"{LAST_YEAR} (Jan–{pd.Timestamp(year=LAST_YEAR, month=LAST_MONTH, day=1):%b})"
+
+annual = con.sql("""
+    SELECT year, dest_group, sum(tonnes) AS tonnes FROM x GROUP BY ALL ORDER BY year
+""").df()
+annual["year_label"] = annual.year.astype(str).where(annual.year != LAST_YEAR, PARTIAL)
+
+share = con.sql("""
+    SELECT year,
+           sum(tonnes) AS tonnes,
+           sum(tonnes) FILTER (WHERE iso2 = 'TR') / sum(tonnes) AS turkiye,
+           sum(tonnes) FILTER (WHERE non_oecd_ex_eu) / sum(tonnes) AS non_oecd_ex_eu,
+           sum(tonnes) FILTER (WHERE NOT is_oecd) / sum(tonnes) AS non_oecd,
+           sum(tonnes) FILTER (WHERE is_eu) / sum(tonnes) AS eu,
+           sum(tonnes) FILTER (WHERE iso2 IN ('CN', 'HK')) / sum(tonnes) AS china_hk
+    FROM x GROUP BY ALL ORDER BY year
+""").df().set_index("year")
+
+tr = con.sql("""
+    SELECT month, sum(tonnes) AS tonnes FROM x WHERE iso2 = 'TR' GROUP BY ALL ORDER BY month
+""").df()
+tr["rank"] = tr.tonnes.rank(ascending=False, method="min").astype(int)
+tr_sep26 = tr[tr.month == pd.Timestamp("2026-09-01")].iloc[0]
+tr_peak = tr.loc[tr.tonnes.idxmax()]
+
+ytd = con.sql(f"""
+    SELECT country, sum(tonnes) AS tonnes
+    FROM x WHERE year = {LAST_YEAR}
+    GROUP BY ALL ORDER BY tonnes DESC
+""").df()
+
+sep26 = con.sql("""
+    SELECT sum(tonnes) AS all_exports,
+           sum(tonnes) FILTER (WHERE NOT is_oecd) AS non_oecd,
+           sum(tonnes) FILTER (WHERE non_oecd_ex_eu) AS non_oecd_ex_eu,
+           sum(tonnes) FILTER (WHERE NOT is_eu) AS non_eu
+    FROM x WHERE month_id = 202609
+""").df().iloc[0]
+
+pre_join = con.execute("""
+    SELECT sum(tonnes) FROM x
+    WHERE (iso2 = 'LV' AND month < DATE '2016-07-01')
+       OR (iso2 = 'LT' AND month < DATE '2018-07-01')
+       OR (iso2 = 'CO' AND month < DATE '2020-05-01')
+       OR (iso2 = 'CR' AND month < DATE '2021-06-01')
+""").fetchone()[0] or 0
+total_all = con.execute("SELECT sum(tonnes) FROM x").fetchone()[0]
+
+eu_non_oecd = con.sql("""
+    SELECT year, sum(tonnes) AS tonnes FROM x
+    WHERE iso2 IN ('RO', 'BG', 'HR') GROUP BY ALL ORDER BY year
+""").df().set_index("year").tonnes
+
+s = share  # shorthand for inline figures
+```
+
+## Summary
+
+```{python}
+#| output: asis
+peak_year = int(share.tonnes.idxmax())
+print(f"""
+- In 2012 the UK exported {kt(share.loc[2012, 'tonnes'])} of plastic waste, and **{pct(s.loc[2012, 'china_hk'])}** of it went to China and Hong Kong. After China closed its doors in 2018, that share fell to almost nothing within three years.
+- The waste moved first to Malaysia and other Southeast Asian countries, then to **Türkiye**, which took {pct(s.loc[2020, 'turkiye'])} of UK plastic waste exports in 2020 and has been the largest single destination every year since 2023.
+- When the Basel Convention's plastic waste amendments took effect in January 2021, the share going to non-OECD countries outside the EU fell from {pct(s.loc[2020, 'non_oecd_ex_eu'])} in 2020 to {pct(s.loc[2021, 'non_oecd_ex_eu'])} in 2021, and the EU's share rose to {pct(s.loc[2021, 'eu'])}.
+- That shift is wearing off. In {PARTIAL} the share going to non-OECD countries outside the EU was back to **{pct(s.loc[LAST_YEAR, 'non_oecd_ex_eu'])}**, mostly to Malaysia, Indonesia and Vietnam, while the EU's share had slipped to {pct(s.loc[LAST_YEAR, 'eu'])}.
+- A widely circulated claim that UK exports to Türkiye reached an all-time high in September 2026 is not supported by HMRC's data: the {tr_sep26.tonnes:,.0f} t exported that month was the {ordinal(tr_sep26['rank'])}-largest month since 2012, below the peak of {tr_peak.tonnes:,.0f} t in {tr_peak.month:%B %Y}.
+""")
+```
+
+## The question
+
+Each time one route for plastic waste closes, the waste tends to find another. China's 2018 ban on imported plastic waste, the Basel Convention's 2021 controls on mixed plastic waste, and the EU's ban on plastic waste exports to non-OECD countries, which took effect on 21 November 2026, each changed which countries could legally receive it. The UK is outside the EU, so the EU's ban does not apply to it.
+
+This page uses HMRC's trade statistics to follow where UK plastic waste has gone since 2012, how each restriction redirected it, and where it is going now.
+
+## Data
+
+```{python}
+#| output: asis
+print(f"""The data is HMRC's Overseas Trade Statistics for commodity code 3915, *waste, parings and scrap, of plastics*, and its sub-codes for polyethylene, polystyrene, PVC and other plastics. It covers UK exports to every country, monthly from January 2012 to {LAST_LABEL}, by weight in tonnes. It was retrieved from the [uktradeinfo API](https://www.uktradeinfo.com/api-documentation/) in December 2026.""")
+```
+
+### Sources and licences
+
+- **HMRC Overseas Trade Statistics** via uktradeinfo.com, Crown copyright, published under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Contains public sector information licensed under the Open Government Licence v3.0.
+- **Basel Action Network**, *Plastic Waste Trade Watch* newsletter (December 2026): used only as the source of the claims checked below.
+
+### Definitions and data notes
+
+- **Weight.** Tonnes are HMRC's declared net mass. Values in pounds are in the data but not used here.
+- **EU.** The current 27 member states, applied to every year.
+- **OECD.** OECD membership as it stands in December 2026 (38 countries), applied to every year. This is the line used by the Basel Convention's plastic waste rules and by the EU's export ban.
+
+```{python}
+#| output: asis
+print(f"""
+- **Membership changes.** Four destinations joined the OECD during the period: Latvia (2016), Lithuania (2018), Colombia (2020) and Costa Rica (2021). UK exports to them before they joined came to about {round(pre_join, -2):,.0f} t, {'under 0.1%' if pre_join / total_all < 0.001 else f'{pre_join / total_all:.1%}'} of the series, so using today's membership for every year makes no visible difference.
+- **EU members outside the OECD.** Romania, Bulgaria and Croatia are EU members but not (yet) OECD members. They took {eu_non_oecd.get(LAST_YEAR, 0):,.0f} t of UK plastic waste in {PARTIAL}. The EU's ban does not cover them, so the main measure on this page is **non-OECD countries outside the EU**. Counting them in, the non-OECD share in {PARTIAL} would be {pct(s.loc[LAST_YEAR, 'non_oecd'])} rather than {pct(s.loc[LAST_YEAR, 'non_oecd_ex_eu'])}.
+- **Türkiye.** HMRC labels it "Turkey"; it is relabelled here.
+- **{LAST_YEAR} is a partial year** (January to {pd.Timestamp(year=LAST_YEAR, month=LAST_MONTH, day=1):%B}). Shares are comparable with earlier years; totals are not.
+""")
+```
+
+## Results
+
+### Where it went, year by year
+
+```{python}
+#| label: fig-annual
+#| fig-cap: "UK exports of plastic waste (CN 3915) by destination, tonnes."
+fig = px.bar(
+    annual, x="year_label", y="tonnes", color="dest_group",
+    category_orders={"dest_group": GROUP_ORDER},
+    color_discrete_map=GROUP_COLOURS,
+    labels={"year_label": "", "tonnes": "tonnes", "dest_group": ""},
+)
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""Until 2017 most UK plastic waste went to China and Hong Kong. China's import ban, announced in 2017 and in force from January 2018, ended that within two years. In 2018 the tonnage went mainly to Malaysia, Indonesia and Taiwan, and from 2019 to Türkiye. Total exports have also fallen, from {kt(share.loc[2012, 'tonnes'])} in 2012 to {kt(share.loc[2025, 'tonnes'])} in 2025.""")
+```
+
+### Shares of the total
+
+```{python}
+#| label: fig-share
+#| fig-cap: "Share of UK plastic waste exports by weight. Dotted lines: China's import ban (2018) and the Basel plastic waste amendments (2021)."
+sh = share.reset_index()[["year", "turkiye", "non_oecd_ex_eu", "eu"]].rename(columns={
+    "turkiye": "Türkiye", "non_oecd_ex_eu": "Non-OECD, outside the EU", "eu": "EU27",
+})
+fig = px.line(
+    sh, x="year", y=["Türkiye", "Non-OECD, outside the EU", "EU27"], markers=True,
+    color_discrete_map={"Türkiye": "#3b6ea5", "Non-OECD, outside the EU": "#e8a33d", "EU27": "#9bb7d4"},
+    labels={"value": "share of UK exports", "year": "", "variable": ""},
+)
+for yr, txt in [(2018, "China ban"), (2021, "Basel amendments")]:
+    fig.add_vline(x=yr - 0.5, line_dash="dot", line_color="grey")
+    fig.add_annotation(x=yr - 0.5, y=1.02, yref="paper", text=txt, showarrow=False, font_size=11)
+fig.update_yaxes(tickformat=".0%", rangemode="tozero")
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=30))
+fig.show()
+```
+
+```{python}
+#| output: asis
+low_year = int(s.non_oecd_ex_eu.idxmin())
+print(f"""The share going to non-OECD countries outside the EU fell from {pct(s.loc[2012, 'non_oecd_ex_eu'])} in 2012 to a low of {pct(s.loc[low_year, 'non_oecd_ex_eu'])} in {low_year}, and was back to {pct(s.loc[LAST_YEAR, 'non_oecd_ex_eu'])} in {PARTIAL}.""")
+```
+
+### The five largest destinations each year
+
+```{python}
+top = con.sql("""
+    SELECT year, country,
+           row_number() OVER (PARTITION BY year ORDER BY sum(tonnes) DESC) AS rnk
+    FROM x GROUP BY year, country
+""").df()
+wide = top[top.rnk <= 5].pivot(index="rnk", columns="year", values="country")
+wide = wide[[y for y in wide.columns if y >= 2016]]
+wide.columns = [PARTIAL if c == LAST_YEAR else str(c) for c in wide.columns]
+wide.index.name = "Rank"
+show(wide.reset_index())
+```
+
+### Türkiye, month by month
+
+```{python}
+#| label: fig-turkiye
+#| fig-cap: "UK plastic waste exports to Türkiye, tonnes per month, with the 12-month average."
+tr["12-month average"] = tr.tonnes.rolling(12).mean()
+fig = go.Figure()
+fig.add_scatter(x=tr.month, y=tr.tonnes, name="Monthly", line=dict(color="#9bb7d4"))
+fig.add_scatter(x=tr.month, y=tr["12-month average"], name="12-month average",
+                line=dict(color="#3b6ea5", width=3))
+fig.update_layout(template="plotly_white", yaxis_title="tonnes",
+                  legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""Türkiye took almost no UK plastic waste before 2017. Monthly exports peaked at {kt(tr_peak.tonnes)} in {tr_peak.month:%B %Y}, fell sharply later in 2021, and have climbed back since. In {PARTIAL} Türkiye took {kt(ytd.iloc[0].tonnes)}, {pct(s.loc[LAST_YEAR, 'turkiye'])} of all UK plastic waste exports.""")
+```
+
+### Where it is going now
+
+```{python}
+#| label: tbl-ytd
+#| tbl-cap: "Largest destinations so far this year."
+t = ytd.head(10).copy()
+t["share"] = (t.tonnes / ytd.tonnes.sum()).map(pct)
+t["tonnes"] = t.tonnes.map(lambda v: f"{v:,.0f}")
+show(t.rename(columns={"country": "Country", "tonnes": "Tonnes", "share": "Share"}))
+```
+
+## Checking the figures in the news
+
+The Basel Action Network's *Plastic Waste Trade Watch* newsletter for December 2026 reported two figures for UK exports in September 2026. HMRC's data, retrieved for this page, gives:
+
+```{python}
+check = pd.DataFrame([
+    {"Claim": "UK exports to Türkiye, September 2026",
+     "BAN figure": "22,206 t, an all-time high",
+     "HMRC data": f"{tr_sep26.tonnes:,.0f} t, the {ordinal(tr_sep26['rank'])}-largest month since 2012 (peak {tr_peak.tonnes:,.0f} t, {tr_peak.month:%B %Y})"},
+    {"Claim": "UK exports to non-OECD countries, September 2026",
+     "BAN figure": "52,616 t",
+     "HMRC data": f"{sep26.non_oecd:,.0f} t to non-OECD countries ({sep26.non_oecd_ex_eu:,.0f} t outside the EU), out of {sep26.all_exports:,.0f} t in total"},
+])
+show(check)
+```
+
+```{python}
+#| output: asis
+print(f"""The tonnage to Türkiye matches HMRC's data exactly, but it is not a record. I could not reproduce the non-OECD figure under any grouping I tried: even all non-EU exports that month came to only {sep26.non_eu:,.0f} t. BAN may be using a different definition or a different version of the data, so I have not relied on it.""")
+```
+
+## Limitations
+
+- **Declared destination, not final destination.** The data records the country the goods were declared as going to. Some waste sent to EU ports such as the Netherlands may be re-exported, and that onward movement is not visible here.
+- **One commodity code.** Plastic waste can also leave the UK under other codes, for example as refuse-derived fuel or mixed with other materials, or be declared as a product rather than waste. Those flows are not included.
+- **Legal and illegal trade look the same.** The data shows declared trade only. It cannot show whether a shipment was legal, or what happened to the waste on arrival.
+- **Revisions.** HMRC revises recent months, so figures for 2026 may change.
+- **Membership is fixed.** EU and OECD membership is applied as of December 2026 (see the data notes).
+
+## Reproducing this analysis
+
+The repository is at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog). From the repository root:
+
+```bash
+# Download every HMRC export and import record for CN 3915 from 2012, plus the lookups
+python -m src.plastic_exports.fetch
+
+# Build the tidy monthly exports table with EU and OECD flags
+python -m src.plastic_exports.clean
+```
+
+Exploration is in `notebooks/plastic-exports-explore.ipynb`.
+
+## Next steps
+
+- **The EU side of the story.** Compare with EU exports from Eurostat's Comext data, to see whether EU waste is moving to Türkiye and other OECD countries as the ban takes hold. The first months of data after the ban should appear in early 2027.
+- **Mirror data.** Check UK exports against what destination countries report as imports from the UK in UN Comtrade.
+- **Who exports.** The Environment Agency's packaging export records (PERNs) and HMRC's trader lookup could show which companies are behind the flows.

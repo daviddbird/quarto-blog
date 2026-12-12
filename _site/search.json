@@ -1,5 +1,236 @@
 [
   {
+    "objectID": "projects/plastic-exports/index.html",
+    "href": "projects/plastic-exports/index.html",
+    "title": "Where does the UK’s plastic waste go?",
+    "section": "",
+    "text": "In 2012 the UK exported 813,000 t of plastic waste, and 82% of it went to China and Hong Kong. After China closed its doors in 2018, that share fell to almost nothing within three years.\nThe waste moved first to Malaysia and other Southeast Asian countries, then to Türkiye, which took 39% of UK plastic waste exports in 2020 and has been the largest single destination every year since 2023.\nWhen the Basel Convention’s plastic waste amendments took effect in January 2021, the share going to non-OECD countries outside the EU fell from 20% in 2020 to 4% in 2021, and the EU’s share rose to 68%.\nThat shift is wearing off. In 2026 (Jan–Oct) the share going to non-OECD countries outside the EU was back to 20%, mostly to Malaysia, Indonesia and Vietnam, while the EU’s share had slipped to 51%.\nA widely circulated claim that UK exports to Türkiye reached an all-time high in September 2026 is not supported by HMRC’s data: the 22,206 t exported that month was the 6th-largest month since 2012, below the peak of 30,363 t in February 2021."
+  },
+  {
+    "objectID": "projects/plastic-exports/index.html#summary",
+    "href": "projects/plastic-exports/index.html#summary",
+    "title": "Where does the UK’s plastic waste go?",
+    "section": "",
+    "text": "In 2012 the UK exported 813,000 t of plastic waste, and 82% of it went to China and Hong Kong. After China closed its doors in 2018, that share fell to almost nothing within three years.\nThe waste moved first to Malaysia and other Southeast Asian countries, then to Türkiye, which took 39% of UK plastic waste exports in 2020 and has been the largest single destination every year since 2023.\nWhen the Basel Convention’s plastic waste amendments took effect in January 2021, the share going to non-OECD countries outside the EU fell from 20% in 2020 to 4% in 2021, and the EU’s share rose to 68%.\nThat shift is wearing off. In 2026 (Jan–Oct) the share going to non-OECD countries outside the EU was back to 20%, mostly to Malaysia, Indonesia and Vietnam, while the EU’s share had slipped to 51%.\nA widely circulated claim that UK exports to Türkiye reached an all-time high in September 2026 is not supported by HMRC’s data: the 22,206 t exported that month was the 6th-largest month since 2012, below the peak of 30,363 t in February 2021."
+  },
+  {
+    "objectID": "projects/plastic-exports/index.html#the-question",
+    "href": "projects/plastic-exports/index.html#the-question",
+    "title": "Where does the UK’s plastic waste go?",
+    "section": "The question",
+    "text": "The question\nEach time one route for plastic waste closes, the waste tends to find another. China’s 2018 ban on imported plastic waste, the Basel Convention’s 2021 controls on mixed plastic waste, and the EU’s ban on plastic waste exports to non-OECD countries, which took effect on 21 November 2026, each changed which countries could legally receive it. The UK is outside the EU, so the EU’s ban does not apply to it.\nThis page uses HMRC’s trade statistics to follow where UK plastic waste has gone since 2012, how each restriction redirected it, and where it is going now."
+  },
+  {
+    "objectID": "projects/plastic-exports/index.html#data",
+    "href": "projects/plastic-exports/index.html#data",
+    "title": "Where does the UK’s plastic waste go?",
+    "section": "Data",
+    "text": "Data\nThe data is HMRC’s Overseas Trade Statistics for commodity code 3915, waste, parings and scrap, of plastics, and its sub-codes for polyethylene, polystyrene, PVC and other plastics. It covers UK exports to every country, monthly from January 2012 to October 2026, by weight in tonnes. It was retrieved from the uktradeinfo API in December 2026.\n\nSources and licences\n\nHMRC Overseas Trade Statistics via uktradeinfo.com, Crown copyright, published under the Open Government Licence v3.0. Contains public sector information licensed under the Open Government Licence v3.0.\nBasel Action Network, Plastic Waste Trade Watch newsletter (December 2026): used only as the source of the claims checked below.\n\n\n\nDefinitions and data notes\n\nWeight. Tonnes are HMRC’s declared net mass. Values in pounds are in the data but not used here.\nEU. The current 27 member states, applied to every year.\nOECD. OECD membership as it stands in December 2026 (38 countries), applied to every year. This is the line used by the Basel Convention’s plastic waste rules and by the EU’s export ban.\nMembership changes. Four destinations joined the OECD during the period: Latvia (2016), Lithuania (2018), Colombia (2020) and Costa Rica (2021). UK exports to them before they joined came to about 9,100 t, under 0.1% of the series, so using today’s membership for every year makes no visible difference.\nEU members outside the OECD. Romania, Bulgaria and Croatia are EU members but not (yet) OECD members. They took 8,140 t of UK plastic waste in 2026 (Jan–Oct). The EU’s ban does not cover them, so the main measure on this page is non-OECD countries outside the EU. Counting them in, the non-OECD share in 2026 (Jan–Oct) would be 21% rather than 20%.\nTürkiye. HMRC labels it “Turkey”; it is relabelled here.\n2026 is a partial year (January to October). Shares are comparable with earlier years; totals are not."
+  },
+  {
+    "objectID": "projects/plastic-exports/index.html#results",
+    "href": "projects/plastic-exports/index.html#results",
+    "title": "Where does the UK’s plastic waste go?",
+    "section": "Results",
+    "text": "Results\n\nWhere it went, year by year\n\n\n\n\n\n\n\n        \n        \n        \n\n\n(a) UK exports of plastic waste (CN 3915) by destination, tonnes.\n\n\n\n\n\n\n                            \n                                            \n\n\n(b)\n\n\n\n\n\nFigure 1\n\n\n\n\nUntil 2017 most UK plastic waste went to China and Hong Kong. China’s import ban, announced in 2017 and in force from January 2018, ended that within two years. In 2018 the tonnage went mainly to Malaysia, Indonesia and Taiwan, and from 2019 to Türkiye. Total exports have also fallen, from 813,000 t in 2012 to 676,000 t in 2025.\n\n\nShares of the total\n\n\n\n\n                            \n                                            \n\n\nFigure 2: Share of UK plastic waste exports by weight. Dotted lines: China’s import ban (2018) and the Basel plastic waste amendments (2021).\n\n\n\n\nThe share going to non-OECD countries outside the EU fell from 90% in 2012 to a low of 4% in 2021, and was back to 20% in 2026 (Jan–Oct).\n\n\nThe five largest destinations each year\n\n\n\n\n\n\nRank\n2016\n2017\n2018\n2019\n2020\n2021\n2022\n2023\n2024\n2025\n2026 (Jan–Oct)\n\n\n\n\n1\nChina\nChina\nMalaysia\nTürkiye\nTürkiye\nTürkiye\nNetherlands\nTürkiye\nTürkiye\nTürkiye\nTürkiye\n\n\n2\nHong Kong\nMalaysia\nTürkiye\nHong Kong\nMalaysia\nNetherlands\nTürkiye\nNetherlands\nNetherlands\nNetherlands\nNetherlands\n\n\n3\nMalaysia\nHong Kong\nIndonesia\nNetherlands\nPoland\nPoland\nGermany\nGermany\nGermany\nMalaysia\nMalaysia\n\n\n4\nNetherlands\nVietnam\nTaiwan\nMalaysia\nNetherlands\nSpain\nBelgium\nBelgium\nBelgium\nGermany\nBelgium\n\n\n5\nIndonesia\nTürkiye\nNetherlands\nPoland\nSpain\nGermany\nPoland\nVietnam\nMalaysia\nBelgium\nSpain\n\n\n\n\n\n\n\n\nTürkiye, month by month\n\n\n\n\n                            \n                                            \n\n\nFigure 3: UK plastic waste exports to Türkiye, tonnes per month, with the 12-month average.\n\n\n\n\nTürkiye took almost no UK plastic waste before 2017. Monthly exports peaked at 30,000 t in February 2021, fell sharply later in 2021, and have climbed back since. In 2026 (Jan–Oct) Türkiye took 154,000 t, 26% of all UK plastic waste exports.\n\n\nWhere it is going now\n\n\n\n\nTable 1: Largest destinations so far this year.\n\n\n\n\n\n\n\nCountry\nTonnes\nShare\n\n\n\n\nTürkiye\n154,297\n26%\n\n\nNetherlands\n100,690\n17%\n\n\nMalaysia\n54,730\n9%\n\n\nBelgium\n32,834\n6%\n\n\nSpain\n28,831\n5%\n\n\nSweden\n25,992\n4%\n\n\nGermany\n25,414\n4%\n\n\nFrance\n20,990\n4%\n\n\nIndonesia\n20,863\n4%\n\n\nVietnam\n17,695\n3%"
+  },
+  {
+    "objectID": "projects/plastic-exports/index.html#checking-the-figures-in-the-news",
+    "href": "projects/plastic-exports/index.html#checking-the-figures-in-the-news",
+    "title": "Where does the UK’s plastic waste go?",
+    "section": "Checking the figures in the news",
+    "text": "Checking the figures in the news\nThe Basel Action Network’s Plastic Waste Trade Watch newsletter for December 2026 reported two figures for UK exports in September 2026. HMRC’s data, retrieved for this page, gives:\n\n\n\n\n\n\nClaim\nBAN figure\nHMRC data\n\n\n\n\nUK exports to Türkiye, September 2026\n22,206 t, an all-time high\n22,206 t, the 6th-largest month since 2012 (peak 30,363 t, February 2021)\n\n\nUK exports to non-OECD countries, September 2026\n52,616 t\n14,467 t to non-OECD countries (13,805 t outside the EU), out of 67,395 t in total\n\n\n\n\n\n\nThe tonnage to Türkiye matches HMRC’s data exactly, but it is not a record. I could not reproduce the non-OECD figure under any grouping I tried: even all non-EU exports that month came to only 36,082 t. BAN may be using a different definition or a different version of the data, so I have not relied on it."
+  },
+  {
+    "objectID": "projects/plastic-exports/index.html#limitations",
+    "href": "projects/plastic-exports/index.html#limitations",
+    "title": "Where does the UK’s plastic waste go?",
+    "section": "Limitations",
+    "text": "Limitations\n\nDeclared destination, not final destination. The data records the country the goods were declared as going to. Some waste sent to EU ports such as the Netherlands may be re-exported, and that onward movement is not visible here.\nOne commodity code. Plastic waste can also leave the UK under other codes, for example as refuse-derived fuel or mixed with other materials, or be declared as a product rather than waste. Those flows are not included.\nLegal and illegal trade look the same. The data shows declared trade only. It cannot show whether a shipment was legal, or what happened to the waste on arrival.\nRevisions. HMRC revises recent months, so figures for 2026 may change.\nMembership is fixed. EU and OECD membership is applied as of December 2026 (see the data notes)."
+  },
+  {
+    "objectID": "projects/plastic-exports/index.html#reproducing-this-analysis",
+    "href": "projects/plastic-exports/index.html#reproducing-this-analysis",
+    "title": "Where does the UK’s plastic waste go?",
+    "section": "Reproducing this analysis",
+    "text": "Reproducing this analysis\nThe repository is at github.com/daviddbird/quarto-blog. From the repository root:\n# Download every HMRC export and import record for CN 3915 from 2012, plus the lookups\npython -m src.plastic_exports.fetch\n\n# Build the tidy monthly exports table with EU and OECD flags\npython -m src.plastic_exports.clean\nExploration is in notebooks/plastic-exports-explore.ipynb."
+  },
+  {
+    "objectID": "projects/plastic-exports/index.html#next-steps",
+    "href": "projects/plastic-exports/index.html#next-steps",
+    "title": "Where does the UK’s plastic waste go?",
+    "section": "Next steps",
+    "text": "Next steps\n\nThe EU side of the story. Compare with EU exports from Eurostat’s Comext data, to see whether EU waste is moving to Türkiye and other OECD countries as the ban takes hold. The first months of data after the ban should appear in early 2027.\nMirror data. Check UK exports against what destination countries report as imports from the UK in UN Comtrade.\nWho exports. The Environment Agency’s packaging export records (PERNs) and HMRC’s trader lookup could show which companies are behind the flows."
+  },
+  {
+    "objectID": "projects/party-funding/index.html",
+    "href": "projects/party-funding/index.html",
+    "title": "Donor concentration in UK political party funding",
+    "section": "",
+    "text": "Data: 77,672 accepted donations worth £1.29bn (nominal) to 97 parties on the Great Britain register, 2001 to June 2026, from the Electoral Commission’s donations register (extract of 29 November 2026).\nRange: across the 9 parties with at least £3m in donations and 20 donors, the ten largest donors account for between 15% (Conservative and Unionist Party) and 92% (Co-operative Party) of a party’s donations.\nDifferent sources of money: the mix of donor types differs sharply between parties (individuals, companies, trade unions, associations), which shapes how concentrated each party’s funding is.\nRobustness: excluding aggregated rows, or donors that are associations or other parties, changes top-ten shares by at most 4.1 percentage points for the parties charted.\n\n\n\nThe same method, filters and thresholds are applied to every party. The analysis describes reported donations only; it says nothing about influence, and it does not show parties’ total income."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#summary",
+    "href": "projects/party-funding/index.html#summary",
+    "title": "Donor concentration in UK political party funding",
+    "section": "",
+    "text": "Data: 77,672 accepted donations worth £1.29bn (nominal) to 97 parties on the Great Britain register, 2001 to June 2026, from the Electoral Commission’s donations register (extract of 29 November 2026).\nRange: across the 9 parties with at least £3m in donations and 20 donors, the ten largest donors account for between 15% (Conservative and Unionist Party) and 92% (Co-operative Party) of a party’s donations.\nDifferent sources of money: the mix of donor types differs sharply between parties (individuals, companies, trade unions, associations), which shapes how concentrated each party’s funding is.\nRobustness: excluding aggregated rows, or donors that are associations or other parties, changes top-ten shares by at most 4.1 percentage points for the parties charted.\n\n\n\nThe same method, filters and thresholds are applied to every party. The analysis describes reported donations only; it says nothing about influence, and it does not show parties’ total income."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#what-the-data-covers",
+    "href": "projects/party-funding/index.html#what-the-data-covers",
+    "title": "Donor concentration in UK political party funding",
+    "section": "What the data covers",
+    "text": "What the data covers\nThe Electoral Commission publishes a register of donations to parties and other regulated entities. The register includes public funding and gifts that were later returned, so I first narrow it to the donations that count as private money accepted by a party.\n\n\n\n\n\n\nStep\nRows\n£m\n\n\n\n\nAll rows in the register extract\n94,887\n1,745.3\n\n\nAccepted donations (excluding public funds, impermissible or unidentified donors, unreported totals, returned, forfeited or deferred gifts)\n90,224\n1,477.7\n\n\n... to political parties\n78,257\n1,298.3\n\n\n... on the Great Britain register (analysis population)\n77,672\n1,292.4\n\n\n\n\n\n\n\n\nNorthern Irish parties report on a separate register with different history and rules. Accepted donations to parties on that register total £5.9m (0.5% of the combined total), so they are left out of the headline figures and could be analysed separately (the pipeline supports it)."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#how-concentrated-is-each-partys-funding",
+    "href": "projects/party-funding/index.html#how-concentrated-is-each-partys-funding",
+    "title": "Donor concentration in UK political party funding",
+    "section": "How concentrated is each party’s funding?",
+    "text": "How concentrated is each party’s funding?\nFor each party I add up each donor’s gifts and rank donors by total. The chart shows how the party’s donations divide between its largest donor, the next four, the next five, and everyone else.\n\n\n\n\n                            \n                                            \n\n\nFigure 1: Share of each party’s accepted donations by donor rank, 2001 to 2026. Parties with at least £3m in donations and 20 donors; Great Britain register.\n\n\n\n\nSmaller parties are left out because shares from a handful of donors are not informative: a party with one donor is 100% concentrated by construction."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#where-the-money-comes-from",
+    "href": "projects/party-funding/index.html#where-the-money-comes-from",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Where the money comes from",
+    "text": "Where the money comes from\n\n\n\n\n                            \n                                            \n\n\nFigure 2: Share of each party’s accepted donations by type of donor. Same parties as above.\n\n\n\n\nThree features of the donations affect how to read the figures above:\n\n\n\n\n\n\nParty\nGiven to the central party (%)\nNon-cash gifts (%)\nAggregated rows (%)\n\n\n\n\nConservative and Unionist Party\n89\n6\n2\n\n\nLabour Party\n88\n6\n2\n\n\nLiberal Democrats\n58\n5\n10\n\n\nReform UK\n100\n0\n1\n\n\nCo-operative Party\n93\n2\n1\n\n\nUK Independence Party (UKIP)\n78\n36\n6\n\n\nScottish National Party (SNP)\n97\n1\n1\n\n\nGreen Party\n70\n1\n13\n\n\nPlaid Cymru - The Party of Wales\n86\n7\n5\n\n\n\n\n\n\nDonations to a party’s local units (constituency associations and similar) are rolled up to the party, so “central” shows how much of the money is not local. “Aggregated rows” are register entries that, as I understand the Commission’s data, combine several smaller gifts; they are kept in the headline figures and tested in the sensitivity analysis below.\n\n\nThe Co-operative Party is included for completeness. 95% of its donations come from donors in the other category (societies, trusts and similar bodies), and its ten largest donors account for 92% of the total."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#has-concentration-changed-over-time",
+    "href": "projects/party-funding/index.html#has-concentration-changed-over-time",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Has concentration changed over time?",
+    "text": "Has concentration changed over time?\n\n\n\n\n                            \n                                            \n\n\nFigure 3: Share of a year’s accepted donations given by the party’s ten largest donors in that year. Four largest parties by total donations; years with fewer than 20 donors are left as gaps. Dotted line: reporting thresholds raised in November 2023.\n\n\n\n\n\n\nShares are unaffected by inflation, which is why they are used here rather than pound amounts (all pound figures in this analysis are nominal). Single years are noisy because one large gift can move a party’s share, and 2026 is a part-year (the latest donations to parties in this extract are dated 30 June 2026). Where a party had fewer than 20 donors in a year, the line is left blank rather than joined across the gap. Reporting thresholds also changed during the period (for central parties from £5,000 to £7,500 after the Political Parties and Elections Act 2009 and to £11,180 in 2023; for local units from £1,000 to £1,500 and then £2,230), so the number of mid-sized donors on the register is not strictly comparable across years."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#does-the-answer-depend-on-what-counts-as-a-donor",
+    "href": "projects/party-funding/index.html#does-the-answer-depend-on-what-counts-as-a-donor",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Does the answer depend on what counts as a donor?",
+    "text": "Does the answer depend on what counts as a donor?\nTwo judgement calls could change the picture, so I test both.\n\nAggregated rows. Exclude register rows flagged as aggregations.\nAssociations and parties as donors. Many unincorporated associations and registered parties that give to a party are themselves party-affiliated (council groups, fundraising societies, clubs, other parties), so their gifts may not be outside money. Exclude donors with those statuses. Some are supporter groups that arguably are outside donors, so I show both views rather than choosing one.\n\n\n\n\n\n\n\nParty\nTop-10 share (%): all\nTop-10 share (%): excluding aggregated rows\nTop-10 share (%): excluding associations and parties\nDonors: all\nDonors: excluding associations and parties\n\n\n\n\nConservative and Unionist Party\n15.5\n15.7\n14.4\n7993\n7579\n\n\nLabour Party\n63.0\n63.5\n65.5\n2975\n2471\n\n\nLiberal Democrats\n25.2\n27.4\n27.5\n4389\n3982\n\n\nReform UK\n81.1\n82.0\n81.1\n149\n149\n\n\nCo-operative Party\n91.9\n92.5\n91.9\n49\n48\n\n\nUK Independence Party (UKIP)\n57.1\n59.1\n57.3\n428\n425\n\n\nScottish National Party (SNP)\n64.9\n65.9\n65.0\n209\n208\n\n\nGreen Party\n30.2\n34.4\n30.6\n351\n343\n\n\nPlaid Cymru - The Party of Wales\n64.4\n66.9\n65.2\n103\n95"
+  },
+  {
+    "objectID": "projects/party-funding/index.html#method",
+    "href": "projects/party-funding/index.html#method",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Method",
+    "text": "Method\n\n\n\nSource. The Electoral Commission’s donations register, downloaded in full on 29 November 2026 and stored unchanged (see Data source and licence below).\nScope. The funnel table above: accepted donations to political parties on the Great Britain register. Public funds, impermissible or unidentified donors, “total value not reported individually” lines and returned, forfeited or deferred gifts are excluded.\nRoll-up. Donations to every accounting unit of a party (central party and local units) are added up under the party’s regulated-entity ID, so renamed parties stay together.\nDonor identity. The register’s own donor ID is not a stable identifier: the same donor can appear under hundreds of IDs. Donors are identified instead by company registration number where there is one (after restoring lost leading zeros), otherwise by a normalised name (case, punctuation, honorifics, legal suffixes and bracketed acronyms removed). I then reviewed the largest donors by hand and applied 72 merges: middle-initial variants that met a rule (no conflicting initials, at least one recipient party in common, and a smaller variant of at least £100,000), plus a handful of manual merges for a spelling variant and for successor unions (for example, Amicus and Transport and General Workers Union sections merged into Unite). Two of the largest candidate merges, where the smaller variant had given about £2.0m and £1.7m across all recipients, were deliberately left unmerged: for one, the two variants have no recipient party in common; for the other, the name group contains incompatible middle initials, which suggests more than one person.\nMeasures. Each donor’s gifts to a party are summed and ranked. The top-1, top-5 and top-10 shares are the proportion of the party’s donations from its largest one, five and ten donors.\nChecks. The aggregation and association tests above, and reviews of the pipeline’s counts at each step."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#limitations",
+    "href": "projects/party-funding/index.html#limitations",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Limitations",
+    "text": "Limitations\n\nReported donations only. Gifts below the reporting thresholds do not appear. The thresholds rose after the Political Parties and Elections Act 2009 and again in 2023, so donor counts and the share of mid-sized donors are not strictly comparable across years.\nDonor counts are upper bounds. The largest donors were reviewed by hand, but the long tail still contains name variants and typos that were not merged.\nIndividuals are identified by name only. The register does not publish individuals’ postcodes, so two different people with the same name could be merged, and one person under different spellings could be split.\nTwo large candidate merges were not made. The evidence was insufficient (see Method). If either is in fact one donor, concentration for the parties involved is slightly understated.\nCompany numbers are noisy. The register contains mistyped or truncated registration numbers, which can split one company into several. I check them against Companies House in a follow-up project.\nConcentration is not influence. The analysis cannot show why donors give or what they receive, and it excludes membership income, public funding and anything below the thresholds.\nNominal values. Pound amounts are not adjusted for inflation."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#data-source-and-licence",
+    "href": "projects/party-funding/index.html#data-source-and-licence",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Data source and licence",
+    "text": "Data source and licence\nSource: Electoral Commission, political donations register.\nContains public sector information licensed under the Open Government Licence v3.0.\nThis analysis is my own work. It is not endorsed by the Electoral Commission, and any errors are mine.\n\n\nThe page presents aggregated results and does not name individual donors."
+  },
+  {
+    "objectID": "projects/party-funding/index.html#reproducing-this-analysis",
+    "href": "projects/party-funding/index.html#reproducing-this-analysis",
+    "title": "Donor concentration in UK political party funding",
+    "section": "Reproducing this analysis",
+    "text": "Reproducing this analysis\nThe pipeline lives in src/party_funding/ and each step writes its output to disk. Run them in this order from the repository root:\n# 1. Download the register and store the raw snapshot\npython src/party_funding/load.py\n\n# 2. Type the columns and flag the donation streams\npython src/party_funding/clean.py\n\n# 3. Resolve donors and apply the reviewed merges\n#    (organisation merges are in data/labels/party_funding/donor_merges.csv;\n#    merges for individual donors are kept locally and not published)\npython src/party_funding/donors.py\n\n# 4. Build the concentration, mix and sensitivity tables\npython src/party_funding/concentration.py"
+  },
+  {
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Where does the UK’s plastic waste go?\n\n\n\nPython\n\n\nDuckDB\n\n\ntrade data\n\n\nplastic waste\n\n\npublic data\n\n\n\nFifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China’s import ban to Türkiye, and what the EU’s 2026…\n\n\n\nDec 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nWho really handles England’s waste?\n\n\n\nPython\n\n\nDuckDB\n\n\nCompanies House\n\n\nentity matching\n\n\npublic data\n\n\n\nLinking waste site operators to Companies House legal entities and parent groups, and what that does to the picture of who handles England’s waste.\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nCompany donors to UK political parties, checked against Companies House\n\n\n\nPython\n\n\nDuckDB\n\n\nCompanies House\n\n\nentity resolution\n\n\npublic data\n\n\n\nHow many company donors can be tied to a real company, how many registration numbers on the register are wrong, and what the companies that give look like.\n\n\n\nDec 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nDonor concentration in UK political party funding\n\n\n\nPython\n\n\nDuckDB\n\n\nentity resolution\n\n\npublic data\n\n\n\nHow much of each party’s reported donation income comes from its largest donors, and how sensitive is that to what we count as a donor?\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I’m a data analyst based in Edinburgh. I enjoy the part of analysis that comes before the charts: working out what the question really is, getting messy data into a trustworthy shape, and explaining the result so people can act on it. I work mostly in SQL and Python, with R, Power BI and Microsoft Fabric where the job calls for them.\nI started in GIS at Esri UK, where I spent seven years supporting projects, before retraining in data analysis at CodeClan in 2019. I then worked as a data scientist at Topolytics working on a digital waste tracking POC, and as a business intelligence analyst at the University of Edinburgh’s School of Engineering working on their Work Allocation Management (WAM) system and helping to improve reporting within the School. Since October 2025 I’ve been a data analyst at Hyble, working on data pipelines and reporting in Microsoft Fabric and Power BI, integrating HubSpot and UserPilot data. I also use Claude to work faster and more carefully, and I’ve built tools for my team’s commercial staff.\nThis site is where I work through problems in public. Every project uses open data, shows the method as well as the result, and links to the code.\nContact me on LinkedIn"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "David Bird",
+    "section": "",
+    "text": "I turn messy, real-world data into decisions people can act on.\nThe projects here use public data only, show the method as well as the result, and link to the code.\nSee projects"
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html",
+    "href": "projects/party-funding-companies/index.html",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "",
+    "text": "Scope: 3,599 company and limited liability partnership donor records, worth £269m, which is 21% of all accepted donations to parties on the Great Britain register (2001 to June 2026).\nValidation: I checked each registration number against the 5.7 million live companies in the Companies House snapshot of 6 December 2026. For 84% of the money, the number exists and the company’s name agrees with the donor’s name.\nNot found: for 12% of the money the number is not among live companies and no company has a safe matching name. These include companies that no longer exist and some mistyped numbers; the snapshot cannot separate the two.\nTypos recovered: a further 1.1% of the money has a number that is not in the register but one or two characters from the only company with that name, so I treat it as the same company.\nDuplicates: after validation, 3,599 donor records collapse to 3,488 companies. The ten largest company donors give 23.1% of company money (against 23.0% before), so the concentration picture does not hinge on this clean-up.\nProfile: 68% of matched company money comes from companies that were more than ten years old at their first gift; 1.0% from companies less than a year old.\n\n\n\nThis is a data-quality and description exercise. It does not test whether any donation was permissible, and it says nothing about intent or influence."
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html#summary",
+    "href": "projects/party-funding-companies/index.html#summary",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "",
+    "text": "Scope: 3,599 company and limited liability partnership donor records, worth £269m, which is 21% of all accepted donations to parties on the Great Britain register (2001 to June 2026).\nValidation: I checked each registration number against the 5.7 million live companies in the Companies House snapshot of 6 December 2026. For 84% of the money, the number exists and the company’s name agrees with the donor’s name.\nNot found: for 12% of the money the number is not among live companies and no company has a safe matching name. These include companies that no longer exist and some mistyped numbers; the snapshot cannot separate the two.\nTypos recovered: a further 1.1% of the money has a number that is not in the register but one or two characters from the only company with that name, so I treat it as the same company.\nDuplicates: after validation, 3,599 donor records collapse to 3,488 companies. The ten largest company donors give 23.1% of company money (against 23.0% before), so the concentration picture does not hinge on this clean-up.\nProfile: 68% of matched company money comes from companies that were more than ten years old at their first gift; 1.0% from companies less than a year old.\n\n\n\nThis is a data-quality and description exercise. It does not test whether any donation was permissible, and it says nothing about intent or influence."
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html#what-is-being-checked",
+    "href": "projects/party-funding-companies/index.html#what-is-being-checked",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "What is being checked",
+    "text": "What is being checked\nCompanies and limited liability partnerships are permissible donors only if they are registered in the UK and carry on business here, and the register records a company registration number for them. That number is entered by the party, so typos and truncations creep in. Companies House publishes the company registry, so I can check each number against it, compare the names, and add what the registry knows: when the company was incorporated, what it does and how big its accounts are.\nThe analysis starts from the donor records built in the concentration project, and keeps accepted donations to political parties from donors whose status is company or limited liability partnership."
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html#how-well-do-the-registration-numbers-hold-up",
+    "href": "projects/party-funding-companies/index.html#how-well-do-the-registration-numbers-hold-up",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "How well do the registration numbers hold up?",
+    "text": "How well do the registration numbers hold up?\n\n\n\n\n\n\nOutcome\nDonor records\n£m\nShare of value\n\n\n\n\nRegistration number found, name agrees\n2,447\n226.6\n84.1%\n\n\nRegistration number found, but the name differs\n42\n0.5\n0.2%\n\n\nNumber not in the live register; one company has the name and a near-identical number (likely typo)\n91\n3.0\n1.1%\n\n\nNumber not in the live register; no safe match\n728\n31.8\n11.8%\n\n\nNo number on the register; one company has the name\n134\n3.9\n1.5%\n\n\nNo number on the register; no safe match\n157\n3.6\n1.3%\n\n\n\n\n\n\n\n\n\n\n                            \n                                            \n\n\nFigure 1: Share of company donations by validation outcome (accepted donations to parties, Great Britain register).\n\n\n\n\n\n\nTwo things stand out. First, most of the money ties cleanly to a live company, so the register’s company numbers are mostly reliable. Second, the largest group of problems is not typos but numbers that are no longer on the register at all (12% of the money). The snapshot holds live companies only, so a donor that has since been dissolved looks the same as a mistyped number. I therefore describe this group as “not in the live register” and do not claim these numbers are wrong.\nThe 0.2% of money where the number exists but the name is different is where the register’s number really is wrong, or the donor was renamed in a way the previous-name list does not capture. These records are kept but not treated as validated."
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html#what-do-the-companies-that-give-look-like",
+    "href": "projects/party-funding-companies/index.html#what-do-the-companies-that-give-look-like",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "What do the companies that give look like?",
+    "text": "What do the companies that give look like?\nThe rest of this page describes the donors that tie to a company (a number that exists and a matching name, or a safe name-based correction): {len(tr):,} records and £{tr_total / 1e6:,.0f}m. Everything below is as recorded in the Companies House snapshot of {ch_snapshot}, not as at the time of the donation.\n\nSize of accounts\n\n\n\n\n                            \n                                            \n\n\nFigure 2: Company donations by the type of accounts the company files, £m (matched companies; as at the snapshot date).\n\n\n\n\nThe accounts type is a rough guide to a company’s size, and a record of what the company files, not of what it can afford. Many donors are groups or subsidiaries giving on behalf of a larger business.\n\n\nAge of the company at its first gift\n\n\n\n\n                            \n                                            \n\n\nFigure 3: Company donations by the company’s age at its first recorded gift (matched companies).\n\n\n\n\n\n\n68% of matched company money comes from companies that were already more than ten years old when they first gave. 36 companies (£2.3m) were less than a year old at their first gift. Newly formed companies are common for ordinary reasons, such as a project or property vehicle, and the age is context rather than evidence of anything. 4 matched records were left out of this chart because the registry shows the company incorporated after the first gift; these are successor entities, for example a firm converting to a limited liability partnership.\n\n\n\n\nWhat the companies do\n\n\n\n\n                            \n                                            \n\n\nFigure 4: Company donations by sector (first SIC code on the company’s record; twelve largest groups by value).\n\n\n\n\n\n\nHolding companies, head offices and property companies lead, partly because groups often give through a holding or property company rather than an operating business. A SIC code describes what a company says it does, and it is often a default. 19 matched donors (£12.9m) are registered under the code for political organisations; many of these look like constituency associations and similar bodies that are themselves companies, so they are funds moving within the party system rather than outside business money. They are shown separately here and left out of one of the concentration rows below."
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html#does-validating-the-donors-change-the-concentration-picture",
+    "href": "projects/party-funding-companies/index.html#does-validating-the-donors-change-the-concentration-picture",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "Does validating the donors change the concentration picture?",
+    "text": "Does validating the donors change the concentration picture?\n\n\n\n\n\n\nUnit\nDonors\nTop 1\nTop 5\nTop 10\n\n\n\n\nDonor keys (before validation)\n3,599\n5.7%\n15.6%\n23.0%\n\n\nCompanies (after validation)\n3,488\n5.7%\n15.7%\n23.1%\n\n\nCompanies, excluding political organisations\n3,471\n6.0%\n14.6%\n21.9%\n\n\n\n\n\n\n\n\nCollapsing duplicate donor records into companies moves the ten-donor share of company money from 23.0% to 23.1%. Excluding political organisations gives 21.9%. The concentration findings in the first project are therefore not an artefact of company-number noise."
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html#method",
+    "href": "projects/party-funding-companies/index.html#method",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "Method",
+    "text": "Method\n\n\n\nPopulation. Accepted donations to political parties on the Great Britain register from donors with status company or limited liability partnership, grouped by the donor key built in the first project (3,599 keys).\nCompanies House data. The Free Company Data Product, snapshot of 6 December 2026: 5,698,802 live companies. Dissolved companies are not in this file.\nExact join. Each donor’s registration number is joined to the company number. Numbers with a lost leading zero were restored in the first project.\nName check. Names are compared after the same normalisation on both sides (case, punctuation, “and”/“&”, legal suffixes such as Ltd, PLC and LLP, and a leading “The”), against the company’s current name and up to ten previous names. A similarity score from 0 to 100 combines word-order-insensitive matching, matching with spaces removed (so “J.S.” and “JS” agree) and a subset test (so a short name matches a longer one that contains it). Scores of 90 or more count as agreement, 70 to 89 as partial agreement, and below 70 as a different name.\nName-only matching. Where the number is missing or not in the register, I look for companies with the same normalised name. A match is accepted when exactly one company has the name, it was incorporated no later than the donor’s last gift (a later company that reused a dissolved company’s name cannot be the donor), and, when the donor gave a number, the two numbers differ by at most two edits (also compared with prefix letters and leading zeros removed, which catches a digit that has slipped along).\nCompany key. Trusted matches take the company number as their key, so records for one company under different spellings or numbers combine. Everything else keeps its donor key.\nEnrichment. Incorporation date, company status, accounts category and SIC codes come from the snapshot."
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html#limitations",
+    "href": "projects/party-funding-companies/index.html#limitations",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "Limitations",
+    "text": "Limitations\n\nLive companies only. A donor that has since been dissolved cannot be validated from this file. Around 12% of the money sits in that group, and I cannot say how much of it is typos and how much is dissolved companies.\nToday’s profile, not the donor’s profile at the time. Accounts type, SIC code and company status are as at the snapshot. Company age at first gift is exact because incorporation dates do not change.\nNames are a weak signal. Name similarity can miss genuine renames and can agree for different companies with similar names. The number-plus-name test is stronger than either alone, and I would not rely on a name-only match for a single donor.\nIndividuals are not covered. This page looks at companies and limited liability partnerships only. Donations from individuals, trade unions and associations are out of scope.\nDescription, not compliance. The checks do not test whether a donor met the legal tests for a permissible donor, and a company being young, small or in an unusual sector says nothing about that.\nNominal values. Pound amounts are not adjusted for inflation."
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html#data-sources-and-licence",
+    "href": "projects/party-funding-companies/index.html#data-sources-and-licence",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "Data sources and licence",
+    "text": "Data sources and licence\nElectoral Commission, political donations register, extract of the date shown on the concentration project page. Contains public sector information licensed under the Open Government Licence v3.0.\nCompanies House, Free Company Data Product, snapshot of the date shown above. Contains information from Companies House. I have not found an explicit licence statement for this product, so the data is used here for analysis only, with the source and snapshot date given; no data from it is republished.\nThis analysis is my own work. It is not endorsed by the Electoral Commission or Companies House, and any errors are mine. The page presents aggregated results and does not name individual donors."
+  },
+  {
+    "objectID": "projects/party-funding-companies/index.html#reproducing-this-analysis",
+    "href": "projects/party-funding-companies/index.html#reproducing-this-analysis",
+    "title": "Company donors to UK political parties, checked against Companies House",
+    "section": "Reproducing this analysis",
+    "text": "Reproducing this analysis\nRun the concentration pipeline first, then load the Companies House file and run the validation. From the repository root:\n# Download the Free Company Data Product (one CSV) into data/raw/companies_house/&lt;snapshot date&gt;/\n# then convert it to Parquet and write a manifest\npython src/companies_house/load.py\n\n# Validate company donors against it and write company_donors.parquet\npython src/party_funding/companies.py"
+  },
+  {
     "objectID": "projects/waste-operators/index.html",
     "href": "projects/waste-operators/index.html",
     "title": "Who really handles England’s waste?",
@@ -89,173 +320,5 @@
     "title": "Who really handles England’s waste?",
     "section": "Next steps",
     "text": "Next steps\n\nCheck dissolved parents and unmatched operators against the Companies House API, which would show whether a missing owner is dissolved or renamed.\nUse the removed-waste file to follow where waste goes after each site.\nEarlier years, and Scotland."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html",
-    "href": "projects/party-funding-companies/index.html",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "",
-    "text": "Scope: 3,599 company and limited liability partnership donor records, worth £269m, which is 21% of all accepted donations to parties on the Great Britain register (2001 to June 2026).\nValidation: I checked each registration number against the 5.7 million live companies in the Companies House snapshot of 6 December 2026. For 84% of the money, the number exists and the company’s name agrees with the donor’s name.\nNot found: for 12% of the money the number is not among live companies and no company has a safe matching name. These include companies that no longer exist and some mistyped numbers; the snapshot cannot separate the two.\nTypos recovered: a further 1.1% of the money has a number that is not in the register but one or two characters from the only company with that name, so I treat it as the same company.\nDuplicates: after validation, 3,599 donor records collapse to 3,488 companies. The ten largest company donors give 23.1% of company money (against 23.0% before), so the concentration picture does not hinge on this clean-up.\nProfile: 68% of matched company money comes from companies that were more than ten years old at their first gift; 1.0% from companies less than a year old.\n\n\n\nThis is a data-quality and description exercise. It does not test whether any donation was permissible, and it says nothing about intent or influence."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html#summary",
-    "href": "projects/party-funding-companies/index.html#summary",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "",
-    "text": "Scope: 3,599 company and limited liability partnership donor records, worth £269m, which is 21% of all accepted donations to parties on the Great Britain register (2001 to June 2026).\nValidation: I checked each registration number against the 5.7 million live companies in the Companies House snapshot of 6 December 2026. For 84% of the money, the number exists and the company’s name agrees with the donor’s name.\nNot found: for 12% of the money the number is not among live companies and no company has a safe matching name. These include companies that no longer exist and some mistyped numbers; the snapshot cannot separate the two.\nTypos recovered: a further 1.1% of the money has a number that is not in the register but one or two characters from the only company with that name, so I treat it as the same company.\nDuplicates: after validation, 3,599 donor records collapse to 3,488 companies. The ten largest company donors give 23.1% of company money (against 23.0% before), so the concentration picture does not hinge on this clean-up.\nProfile: 68% of matched company money comes from companies that were more than ten years old at their first gift; 1.0% from companies less than a year old.\n\n\n\nThis is a data-quality and description exercise. It does not test whether any donation was permissible, and it says nothing about intent or influence."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html#what-is-being-checked",
-    "href": "projects/party-funding-companies/index.html#what-is-being-checked",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "What is being checked",
-    "text": "What is being checked\nCompanies and limited liability partnerships are permissible donors only if they are registered in the UK and carry on business here, and the register records a company registration number for them. That number is entered by the party, so typos and truncations creep in. Companies House publishes the company registry, so I can check each number against it, compare the names, and add what the registry knows: when the company was incorporated, what it does and how big its accounts are.\nThe analysis starts from the donor records built in the concentration project, and keeps accepted donations to political parties from donors whose status is company or limited liability partnership."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html#how-well-do-the-registration-numbers-hold-up",
-    "href": "projects/party-funding-companies/index.html#how-well-do-the-registration-numbers-hold-up",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "How well do the registration numbers hold up?",
-    "text": "How well do the registration numbers hold up?\n\n\n\n\n\n\nOutcome\nDonor records\n£m\nShare of value\n\n\n\n\nRegistration number found, name agrees\n2,447\n226.6\n84.1%\n\n\nRegistration number found, but the name differs\n42\n0.5\n0.2%\n\n\nNumber not in the live register; one company has the name and a near-identical number (likely typo)\n91\n3.0\n1.1%\n\n\nNumber not in the live register; no safe match\n728\n31.8\n11.8%\n\n\nNo number on the register; one company has the name\n134\n3.9\n1.5%\n\n\nNo number on the register; no safe match\n157\n3.6\n1.3%\n\n\n\n\n\n\n\n\n\n\n                            \n                                            \n\n\nFigure 1: Share of company donations by validation outcome (accepted donations to parties, Great Britain register).\n\n\n\n\n\n\nTwo things stand out. First, most of the money ties cleanly to a live company, so the register’s company numbers are mostly reliable. Second, the largest group of problems is not typos but numbers that are no longer on the register at all (12% of the money). The snapshot holds live companies only, so a donor that has since been dissolved looks the same as a mistyped number. I therefore describe this group as “not in the live register” and do not claim these numbers are wrong.\nThe 0.2% of money where the number exists but the name is different is where the register’s number really is wrong, or the donor was renamed in a way the previous-name list does not capture. These records are kept but not treated as validated."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html#what-do-the-companies-that-give-look-like",
-    "href": "projects/party-funding-companies/index.html#what-do-the-companies-that-give-look-like",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "What do the companies that give look like?",
-    "text": "What do the companies that give look like?\nThe rest of this page describes the donors that tie to a company (a number that exists and a matching name, or a safe name-based correction): {len(tr):,} records and £{tr_total / 1e6:,.0f}m. Everything below is as recorded in the Companies House snapshot of {ch_snapshot}, not as at the time of the donation.\n\nSize of accounts\n\n\n\n\n                            \n                                            \n\n\nFigure 2: Company donations by the type of accounts the company files, £m (matched companies; as at the snapshot date).\n\n\n\n\nThe accounts type is a rough guide to a company’s size, and a record of what the company files, not of what it can afford. Many donors are groups or subsidiaries giving on behalf of a larger business.\n\n\nAge of the company at its first gift\n\n\n\n\n                            \n                                            \n\n\nFigure 3: Company donations by the company’s age at its first recorded gift (matched companies).\n\n\n\n\n\n\n68% of matched company money comes from companies that were already more than ten years old when they first gave. 36 companies (£2.3m) were less than a year old at their first gift. Newly formed companies are common for ordinary reasons, such as a project or property vehicle, and the age is context rather than evidence of anything. 4 matched records were left out of this chart because the registry shows the company incorporated after the first gift; these are successor entities, for example a firm converting to a limited liability partnership.\n\n\n\n\nWhat the companies do\n\n\n\n\n                            \n                                            \n\n\nFigure 4: Company donations by sector (first SIC code on the company’s record; twelve largest groups by value).\n\n\n\n\n\n\nHolding companies, head offices and property companies lead, partly because groups often give through a holding or property company rather than an operating business. A SIC code describes what a company says it does, and it is often a default. 19 matched donors (£12.9m) are registered under the code for political organisations; many of these look like constituency associations and similar bodies that are themselves companies, so they are funds moving within the party system rather than outside business money. They are shown separately here and left out of one of the concentration rows below."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html#does-validating-the-donors-change-the-concentration-picture",
-    "href": "projects/party-funding-companies/index.html#does-validating-the-donors-change-the-concentration-picture",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "Does validating the donors change the concentration picture?",
-    "text": "Does validating the donors change the concentration picture?\n\n\n\n\n\n\nUnit\nDonors\nTop 1\nTop 5\nTop 10\n\n\n\n\nDonor keys (before validation)\n3,599\n5.7%\n15.6%\n23.0%\n\n\nCompanies (after validation)\n3,488\n5.7%\n15.7%\n23.1%\n\n\nCompanies, excluding political organisations\n3,471\n6.0%\n14.6%\n21.9%\n\n\n\n\n\n\n\n\nCollapsing duplicate donor records into companies moves the ten-donor share of company money from 23.0% to 23.1%. Excluding political organisations gives 21.9%. The concentration findings in the first project are therefore not an artefact of company-number noise."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html#method",
-    "href": "projects/party-funding-companies/index.html#method",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "Method",
-    "text": "Method\n\n\n\nPopulation. Accepted donations to political parties on the Great Britain register from donors with status company or limited liability partnership, grouped by the donor key built in the first project (3,599 keys).\nCompanies House data. The Free Company Data Product, snapshot of 6 December 2026: 5,698,802 live companies. Dissolved companies are not in this file.\nExact join. Each donor’s registration number is joined to the company number. Numbers with a lost leading zero were restored in the first project.\nName check. Names are compared after the same normalisation on both sides (case, punctuation, “and”/“&”, legal suffixes such as Ltd, PLC and LLP, and a leading “The”), against the company’s current name and up to ten previous names. A similarity score from 0 to 100 combines word-order-insensitive matching, matching with spaces removed (so “J.S.” and “JS” agree) and a subset test (so a short name matches a longer one that contains it). Scores of 90 or more count as agreement, 70 to 89 as partial agreement, and below 70 as a different name.\nName-only matching. Where the number is missing or not in the register, I look for companies with the same normalised name. A match is accepted when exactly one company has the name, it was incorporated no later than the donor’s last gift (a later company that reused a dissolved company’s name cannot be the donor), and, when the donor gave a number, the two numbers differ by at most two edits (also compared with prefix letters and leading zeros removed, which catches a digit that has slipped along).\nCompany key. Trusted matches take the company number as their key, so records for one company under different spellings or numbers combine. Everything else keeps its donor key.\nEnrichment. Incorporation date, company status, accounts category and SIC codes come from the snapshot."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html#limitations",
-    "href": "projects/party-funding-companies/index.html#limitations",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "Limitations",
-    "text": "Limitations\n\nLive companies only. A donor that has since been dissolved cannot be validated from this file. Around 12% of the money sits in that group, and I cannot say how much of it is typos and how much is dissolved companies.\nToday’s profile, not the donor’s profile at the time. Accounts type, SIC code and company status are as at the snapshot. Company age at first gift is exact because incorporation dates do not change.\nNames are a weak signal. Name similarity can miss genuine renames and can agree for different companies with similar names. The number-plus-name test is stronger than either alone, and I would not rely on a name-only match for a single donor.\nIndividuals are not covered. This page looks at companies and limited liability partnerships only. Donations from individuals, trade unions and associations are out of scope.\nDescription, not compliance. The checks do not test whether a donor met the legal tests for a permissible donor, and a company being young, small or in an unusual sector says nothing about that.\nNominal values. Pound amounts are not adjusted for inflation."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html#data-sources-and-licence",
-    "href": "projects/party-funding-companies/index.html#data-sources-and-licence",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "Data sources and licence",
-    "text": "Data sources and licence\nElectoral Commission, political donations register, extract of the date shown on the concentration project page. Contains public sector information licensed under the Open Government Licence v3.0.\nCompanies House, Free Company Data Product, snapshot of the date shown above. Contains information from Companies House. I have not found an explicit licence statement for this product, so the data is used here for analysis only, with the source and snapshot date given; no data from it is republished.\nThis analysis is my own work. It is not endorsed by the Electoral Commission or Companies House, and any errors are mine. The page presents aggregated results and does not name individual donors."
-  },
-  {
-    "objectID": "projects/party-funding-companies/index.html#reproducing-this-analysis",
-    "href": "projects/party-funding-companies/index.html#reproducing-this-analysis",
-    "title": "Company donors to UK political parties, checked against Companies House",
-    "section": "Reproducing this analysis",
-    "text": "Reproducing this analysis\nRun the concentration pipeline first, then load the Companies House file and run the validation. From the repository root:\n# Download the Free Company Data Product (one CSV) into data/raw/companies_house/&lt;snapshot date&gt;/\n# then convert it to Parquet and write a manifest\npython src/companies_house/load.py\n\n# Validate company donors against it and write company_donors.parquet\npython src/party_funding/companies.py"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "David Bird",
-    "section": "",
-    "text": "I turn messy, real-world data into decisions people can act on.\nThe projects here use public data only, show the method as well as the result, and link to the code.\nSee projects"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "I’m a data analyst based in Edinburgh. I enjoy the part of analysis that comes before the charts: working out what the question really is, getting messy data into a trustworthy shape, and explaining the result so people can act on it. I work mostly in SQL and Python, with R, Power BI and Microsoft Fabric where the job calls for them.\nI started in GIS at Esri UK, where I spent seven years supporting projects, before retraining in data analysis at CodeClan in 2019. I then worked as a data scientist at Topolytics working on a digital waste tracking POC, and as a business intelligence analyst at the University of Edinburgh’s School of Engineering working on their Work Allocation Management (WAM) system and helping to improve reporting within the School. Since October 2025 I’ve been a data analyst at Hyble, working on data pipelines and reporting in Microsoft Fabric and Power BI, integrating HubSpot and UserPilot data. I also use Claude to work faster and more carefully, and I’ve built tools for my team’s commercial staff.\nThis site is where I work through problems in public. Every project uses open data, shows the method as well as the result, and links to the code.\nContact me on LinkedIn"
-  },
-  {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
-    "section": "",
-    "text": "Who really handles England’s waste?\n\n\n\nPython\n\n\nDuckDB\n\n\nCompanies House\n\n\nentity matching\n\n\npublic data\n\n\n\nLinking waste site operators to Companies House legal entities and parent groups, and what that does to the picture of who handles England’s waste.\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nCompany donors to UK political parties, checked against Companies House\n\n\n\nPython\n\n\nDuckDB\n\n\nCompanies House\n\n\nentity resolution\n\n\npublic data\n\n\n\nHow many company donors can be tied to a real company, how many registration numbers on the register are wrong, and what the companies that give look like.\n\n\n\nDec 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nDonor concentration in UK political party funding\n\n\n\nPython\n\n\nDuckDB\n\n\nentity resolution\n\n\npublic data\n\n\n\nHow much of each party’s reported donation income comes from its largest donors, and how sensitive is that to what we count as a donor?\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "projects/party-funding/index.html",
-    "href": "projects/party-funding/index.html",
-    "title": "Donor concentration in UK political party funding",
-    "section": "",
-    "text": "Data: 77,672 accepted donations worth £1.29bn (nominal) to 97 parties on the Great Britain register, 2001 to June 2026, from the Electoral Commission’s donations register (extract of 29 November 2026).\nRange: across the 9 parties with at least £3m in donations and 20 donors, the ten largest donors account for between 15% (Conservative and Unionist Party) and 92% (Co-operative Party) of a party’s donations.\nDifferent sources of money: the mix of donor types differs sharply between parties (individuals, companies, trade unions, associations), which shapes how concentrated each party’s funding is.\nRobustness: excluding aggregated rows, or donors that are associations or other parties, changes top-ten shares by at most 4.1 percentage points for the parties charted.\n\n\n\nThe same method, filters and thresholds are applied to every party. The analysis describes reported donations only; it says nothing about influence, and it does not show parties’ total income."
-  },
-  {
-    "objectID": "projects/party-funding/index.html#summary",
-    "href": "projects/party-funding/index.html#summary",
-    "title": "Donor concentration in UK political party funding",
-    "section": "",
-    "text": "Data: 77,672 accepted donations worth £1.29bn (nominal) to 97 parties on the Great Britain register, 2001 to June 2026, from the Electoral Commission’s donations register (extract of 29 November 2026).\nRange: across the 9 parties with at least £3m in donations and 20 donors, the ten largest donors account for between 15% (Conservative and Unionist Party) and 92% (Co-operative Party) of a party’s donations.\nDifferent sources of money: the mix of donor types differs sharply between parties (individuals, companies, trade unions, associations), which shapes how concentrated each party’s funding is.\nRobustness: excluding aggregated rows, or donors that are associations or other parties, changes top-ten shares by at most 4.1 percentage points for the parties charted.\n\n\n\nThe same method, filters and thresholds are applied to every party. The analysis describes reported donations only; it says nothing about influence, and it does not show parties’ total income."
-  },
-  {
-    "objectID": "projects/party-funding/index.html#what-the-data-covers",
-    "href": "projects/party-funding/index.html#what-the-data-covers",
-    "title": "Donor concentration in UK political party funding",
-    "section": "What the data covers",
-    "text": "What the data covers\nThe Electoral Commission publishes a register of donations to parties and other regulated entities. The register includes public funding and gifts that were later returned, so I first narrow it to the donations that count as private money accepted by a party.\n\n\n\n\n\n\nStep\nRows\n£m\n\n\n\n\nAll rows in the register extract\n94,887\n1,745.3\n\n\nAccepted donations (excluding public funds, impermissible or unidentified donors, unreported totals, returned, forfeited or deferred gifts)\n90,224\n1,477.7\n\n\n... to political parties\n78,257\n1,298.3\n\n\n... on the Great Britain register (analysis population)\n77,672\n1,292.4\n\n\n\n\n\n\n\n\nNorthern Irish parties report on a separate register with different history and rules. Accepted donations to parties on that register total £5.9m (0.5% of the combined total), so they are left out of the headline figures and could be analysed separately (the pipeline supports it)."
-  },
-  {
-    "objectID": "projects/party-funding/index.html#how-concentrated-is-each-partys-funding",
-    "href": "projects/party-funding/index.html#how-concentrated-is-each-partys-funding",
-    "title": "Donor concentration in UK political party funding",
-    "section": "How concentrated is each party’s funding?",
-    "text": "How concentrated is each party’s funding?\nFor each party I add up each donor’s gifts and rank donors by total. The chart shows how the party’s donations divide between its largest donor, the next four, the next five, and everyone else.\n\n\n\n\n                            \n                                            \n\n\nFigure 1: Share of each party’s accepted donations by donor rank, 2001 to 2026. Parties with at least £3m in donations and 20 donors; Great Britain register.\n\n\n\n\nSmaller parties are left out because shares from a handful of donors are not informative: a party with one donor is 100% concentrated by construction."
-  },
-  {
-    "objectID": "projects/party-funding/index.html#where-the-money-comes-from",
-    "href": "projects/party-funding/index.html#where-the-money-comes-from",
-    "title": "Donor concentration in UK political party funding",
-    "section": "Where the money comes from",
-    "text": "Where the money comes from\n\n\n\n\n                            \n                                            \n\n\nFigure 2: Share of each party’s accepted donations by type of donor. Same parties as above.\n\n\n\n\nThree features of the donations affect how to read the figures above:\n\n\n\n\n\n\nParty\nGiven to the central party (%)\nNon-cash gifts (%)\nAggregated rows (%)\n\n\n\n\nConservative and Unionist Party\n89\n6\n2\n\n\nLabour Party\n88\n6\n2\n\n\nLiberal Democrats\n58\n5\n10\n\n\nReform UK\n100\n0\n1\n\n\nCo-operative Party\n93\n2\n1\n\n\nUK Independence Party (UKIP)\n78\n36\n6\n\n\nScottish National Party (SNP)\n97\n1\n1\n\n\nGreen Party\n70\n1\n13\n\n\nPlaid Cymru - The Party of Wales\n86\n7\n5\n\n\n\n\n\n\nDonations to a party’s local units (constituency associations and similar) are rolled up to the party, so “central” shows how much of the money is not local. “Aggregated rows” are register entries that, as I understand the Commission’s data, combine several smaller gifts; they are kept in the headline figures and tested in the sensitivity analysis below.\n\n\nThe Co-operative Party is included for completeness. 95% of its donations come from donors in the other category (societies, trusts and similar bodies), and its ten largest donors account for 92% of the total."
-  },
-  {
-    "objectID": "projects/party-funding/index.html#has-concentration-changed-over-time",
-    "href": "projects/party-funding/index.html#has-concentration-changed-over-time",
-    "title": "Donor concentration in UK political party funding",
-    "section": "Has concentration changed over time?",
-    "text": "Has concentration changed over time?\n\n\n\n\n                            \n                                            \n\n\nFigure 3: Share of a year’s accepted donations given by the party’s ten largest donors in that year. Four largest parties by total donations; years with fewer than 20 donors are left as gaps. Dotted line: reporting thresholds raised in November 2023.\n\n\n\n\n\n\nShares are unaffected by inflation, which is why they are used here rather than pound amounts (all pound figures in this analysis are nominal). Single years are noisy because one large gift can move a party’s share, and 2026 is a part-year (the latest donations to parties in this extract are dated 30 June 2026). Where a party had fewer than 20 donors in a year, the line is left blank rather than joined across the gap. Reporting thresholds also changed during the period (for central parties from £5,000 to £7,500 after the Political Parties and Elections Act 2009 and to £11,180 in 2023; for local units from £1,000 to £1,500 and then £2,230), so the number of mid-sized donors on the register is not strictly comparable across years."
-  },
-  {
-    "objectID": "projects/party-funding/index.html#does-the-answer-depend-on-what-counts-as-a-donor",
-    "href": "projects/party-funding/index.html#does-the-answer-depend-on-what-counts-as-a-donor",
-    "title": "Donor concentration in UK political party funding",
-    "section": "Does the answer depend on what counts as a donor?",
-    "text": "Does the answer depend on what counts as a donor?\nTwo judgement calls could change the picture, so I test both.\n\nAggregated rows. Exclude register rows flagged as aggregations.\nAssociations and parties as donors. Many unincorporated associations and registered parties that give to a party are themselves party-affiliated (council groups, fundraising societies, clubs, other parties), so their gifts may not be outside money. Exclude donors with those statuses. Some are supporter groups that arguably are outside donors, so I show both views rather than choosing one.\n\n\n\n\n\n\n\nParty\nTop-10 share (%): all\nTop-10 share (%): excluding aggregated rows\nTop-10 share (%): excluding associations and parties\nDonors: all\nDonors: excluding associations and parties\n\n\n\n\nConservative and Unionist Party\n15.5\n15.7\n14.4\n7993\n7579\n\n\nLabour Party\n63.0\n63.5\n65.5\n2975\n2471\n\n\nLiberal Democrats\n25.2\n27.4\n27.5\n4389\n3982\n\n\nReform UK\n81.1\n82.0\n81.1\n149\n149\n\n\nCo-operative Party\n91.9\n92.5\n91.9\n49\n48\n\n\nUK Independence Party (UKIP)\n57.1\n59.1\n57.3\n428\n425\n\n\nScottish National Party (SNP)\n64.9\n65.9\n65.0\n209\n208\n\n\nGreen Party\n30.2\n34.4\n30.6\n351\n343\n\n\nPlaid Cymru - The Party of Wales\n64.4\n66.9\n65.2\n103\n95"
-  },
-  {
-    "objectID": "projects/party-funding/index.html#method",
-    "href": "projects/party-funding/index.html#method",
-    "title": "Donor concentration in UK political party funding",
-    "section": "Method",
-    "text": "Method\n\n\n\nSource. The Electoral Commission’s donations register, downloaded in full on 29 November 2026 and stored unchanged (see Data source and licence below).\nScope. The funnel table above: accepted donations to political parties on the Great Britain register. Public funds, impermissible or unidentified donors, “total value not reported individually” lines and returned, forfeited or deferred gifts are excluded.\nRoll-up. Donations to every accounting unit of a party (central party and local units) are added up under the party’s regulated-entity ID, so renamed parties stay together.\nDonor identity. The register’s own donor ID is not a stable identifier: the same donor can appear under hundreds of IDs. Donors are identified instead by company registration number where there is one (after restoring lost leading zeros), otherwise by a normalised name (case, punctuation, honorifics, legal suffixes and bracketed acronyms removed). I then reviewed the largest donors by hand and applied 72 merges: middle-initial variants that met a rule (no conflicting initials, at least one recipient party in common, and a smaller variant of at least £100,000), plus a handful of manual merges for a spelling variant and for successor unions (for example, Amicus and Transport and General Workers Union sections merged into Unite). Two of the largest candidate merges, where the smaller variant had given about £2.0m and £1.7m across all recipients, were deliberately left unmerged: for one, the two variants have no recipient party in common; for the other, the name group contains incompatible middle initials, which suggests more than one person.\nMeasures. Each donor’s gifts to a party are summed and ranked. The top-1, top-5 and top-10 shares are the proportion of the party’s donations from its largest one, five and ten donors.\nChecks. The aggregation and association tests above, and reviews of the pipeline’s counts at each step."
-  },
-  {
-    "objectID": "projects/party-funding/index.html#limitations",
-    "href": "projects/party-funding/index.html#limitations",
-    "title": "Donor concentration in UK political party funding",
-    "section": "Limitations",
-    "text": "Limitations\n\nReported donations only. Gifts below the reporting thresholds do not appear. The thresholds rose after the Political Parties and Elections Act 2009 and again in 2023, so donor counts and the share of mid-sized donors are not strictly comparable across years.\nDonor counts are upper bounds. The largest donors were reviewed by hand, but the long tail still contains name variants and typos that were not merged.\nIndividuals are identified by name only. The register does not publish individuals’ postcodes, so two different people with the same name could be merged, and one person under different spellings could be split.\nTwo large candidate merges were not made. The evidence was insufficient (see Method). If either is in fact one donor, concentration for the parties involved is slightly understated.\nCompany numbers are noisy. The register contains mistyped or truncated registration numbers, which can split one company into several. I check them against Companies House in a follow-up project.\nConcentration is not influence. The analysis cannot show why donors give or what they receive, and it excludes membership income, public funding and anything below the thresholds.\nNominal values. Pound amounts are not adjusted for inflation."
-  },
-  {
-    "objectID": "projects/party-funding/index.html#data-source-and-licence",
-    "href": "projects/party-funding/index.html#data-source-and-licence",
-    "title": "Donor concentration in UK political party funding",
-    "section": "Data source and licence",
-    "text": "Data source and licence\nSource: Electoral Commission, political donations register.\nContains public sector information licensed under the Open Government Licence v3.0.\nThis analysis is my own work. It is not endorsed by the Electoral Commission, and any errors are mine.\n\n\nThe page presents aggregated results and does not name individual donors."
-  },
-  {
-    "objectID": "projects/party-funding/index.html#reproducing-this-analysis",
-    "href": "projects/party-funding/index.html#reproducing-this-analysis",
-    "title": "Donor concentration in UK political party funding",
-    "section": "Reproducing this analysis",
-    "text": "Reproducing this analysis\nThe pipeline lives in src/party_funding/ and each step writes its output to disk. Run them in this order from the repository root:\n# 1. Download the register and store the raw snapshot\npython src/party_funding/load.py\n\n# 2. Type the columns and flag the donation streams\npython src/party_funding/clean.py\n\n# 3. Resolve donors and apply the reviewed merges\n#    (organisation merges are in data/labels/party_funding/donor_merges.csv;\n#    merges for individual donors are kept locally and not published)\npython src/party_funding/donors.py\n\n# 4. Build the concentration, mix and sensitivity tables\npython src/party_funding/concentration.py"
   }
 ]
