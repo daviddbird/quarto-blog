@@ -1,22 +1,46 @@
 ---
-title: "David Bird"
-subtitle: "Data analyst: SQL, Python, Power BI, Microsoft Fabric"
-about:
-  template: solana
-  image: profile.jpg
-  image-width: 12em
-  links:
-    - icon: github
-      text: GitHub
-      href: https://github.com/daviddbird
-format: 
+pagetitle: "David Bird · Data analyst"
+description: "Data analyst in Edinburgh. Projects using public UK data, with the method and the code."
+image: hero.svg
+page-layout: full
+toc: false
+format:
   html:
     code-tools: false
+listing:
+  id: featured
+  contents: "projects/*/index.qmd"
+  type: grid
+  sort: "date desc"
+  max-items: 3
+  grid-columns: 3
+  image-height: 170px
+  fields: [image, title, date]
 ---
 
-I turn messy, real-world data into decisions people can act on.
+::::: {.home-wrap}
 
-The projects here use public data only, show the method as well as the result,
-and link to the code.
+:::: {.home-hero}
+::: {.grid}
 
-[See projects](projects/index.qmd){.btn .btn-primary}
+::: {.g-col-12 .g-col-md-8}
+<h1 class="headline">I turn messy, real-world data into decisions people can act on.</h1>
+
+<p class="lede">I'm a data analyst based in Edinburgh. These projects use public UK data and show the method as well as the result.</p>
+
+[See all projects](projects/index.qmd){.btn .btn-primary}
+:::
+
+::: {.g-col-12 .g-col-md-4 .portrait}
+![](hero.svg){fig-alt="Scattered data points shaped into an ordered grid and resolved into one decision"}
+:::
+
+:::
+::::
+
+## Recent projects {.section-title}
+
+::: {#featured}
+:::
+
+:::::

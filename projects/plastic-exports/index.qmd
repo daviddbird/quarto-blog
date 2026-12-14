@@ -2,7 +2,8 @@
 title: "Where does the UK's plastic waste go?"
 description: "Fifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China's import ban to Türkiye, and what the EU's 2026 ban might mean."
 date: "2026-12-12"
-categories: [Python, DuckDB, trade data, plastic waste, public data]
+image: cover.svg
+categories: [trade data, plastic waste]
 jupyter: python3
 execute:
   echo: false
@@ -19,7 +20,10 @@ import plotly.express as px
 import plotly.graph_objects as go
 from IPython.display import HTML, Markdown, display
 
-px.defaults.template = "plotly_white"
+import sys  # noqa: E402
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path.insert(0, str(_SRC))
+import site_style  # noqa: E402,F401  sets the site's Plotly template
 
 ROOT = next(
     p for p in [Path.cwd(), *Path.cwd().parents]
@@ -253,7 +257,7 @@ fig = go.Figure()
 fig.add_scatter(x=tr.month, y=tr.tonnes, name="Monthly", line=dict(color="#9bb7d4"))
 fig.add_scatter(x=tr.month, y=tr["12-month average"], name="12-month average",
                 line=dict(color="#3b6ea5", width=3))
-fig.update_layout(template="plotly_white", yaxis_title="tonnes",
+fig.update_layout(yaxis_title="tonnes",
                   legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
 fig.show()
 ```

@@ -144,7 +144,7 @@
     "href": "projects/index.html",
     "title": "Projects",
     "section": "",
-    "text": "Where does the UK’s plastic waste go?\n\n\n\nPython\n\n\nDuckDB\n\n\ntrade data\n\n\nplastic waste\n\n\npublic data\n\n\n\nFifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China’s import ban to Türkiye, and what the EU’s 2026…\n\n\n\nDec 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nWho really handles England’s waste?\n\n\n\nPython\n\n\nDuckDB\n\n\nCompanies House\n\n\nentity matching\n\n\npublic data\n\n\n\nLinking waste site operators to Companies House legal entities and parent groups, and what that does to the picture of who handles England’s waste.\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nCompany donors to UK political parties, checked against Companies House\n\n\n\nPython\n\n\nDuckDB\n\n\nCompanies House\n\n\nentity resolution\n\n\npublic data\n\n\n\nHow many company donors can be tied to a real company, how many registration numbers on the register are wrong, and what the companies that give look like.\n\n\n\nDec 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nDonor concentration in UK political party funding\n\n\n\nPython\n\n\nDuckDB\n\n\nentity resolution\n\n\npublic data\n\n\n\nHow much of each party’s reported donation income comes from its largest donors, and how sensitive is that to what we count as a donor?\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "Where does the UK’s plastic waste go?\n\n\n\ntrade data\n\n\nplastic waste\n\n\n\nFifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China’s import ban to Türkiye, and what the EU’s 2026…\n\n\n\nDec 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWho really handles England’s waste?\n\n\n\nCompanies House\n\n\nentity matching\n\n\n\nLinking waste site operators to Companies House legal entities and parent groups, and what that does to the picture of who handles England’s waste.\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCompany donors to UK political parties, checked against Companies House\n\n\n\npolitical funding\n\n\nCompanies House\n\n\n\nHow many company donors can be tied to a real company, how many registration numbers on the register are wrong, and what the companies that give look like.\n\n\n\nDec 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDonor concentration in UK political party funding\n\n\n\npolitical funding\n\n\nentity resolution\n\n\n\nHow much of each party’s reported donation income comes from its largest donors, and how sensitive is that to what we count as a donor?\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -156,9 +156,16 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "David Bird",
+    "title": "\nI turn messy, real-world data into decisions people can act on.\n",
     "section": "",
-    "text": "I turn messy, real-world data into decisions people can act on.\nThe projects here use public data only, show the method as well as the result, and link to the code.\nSee projects"
+    "text": "I’m a data analyst based in Edinburgh. These projects use public UK data and show the method as well as the result.\n\nSee all projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 6, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#recent-projects",
+    "href": "index.html#recent-projects",
+    "title": "\nI turn messy, real-world data into decisions people can act on.\n",
+    "section": "",
+    "text": "Dec 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 6, 2026\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "projects/party-funding-companies/index.html",

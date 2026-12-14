@@ -2,6 +2,7 @@ jupyter
 pandas
 duckdb
 plotly
+kaleido>=1   # static chart export for project thumbnails (src/site_style.py)
 rapidfuzz
 # splink   # uncomment if you go the probabilistic route
 pyxlsb

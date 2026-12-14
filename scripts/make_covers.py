@@ -1,0 +1,195 @@
+"""Generate the cover image for each project listing card.
+
+One shared visual language for every cover:
+  * warm paper background, no text
+  * one dark "subject" mark (INK)
+  * amber for the key finding
+  * blues for everything else
+
+Each project gets its own motif function below. Shapes are illustrative
+(deterministic, seeded) rather than plotted data; the chart on the page is the
+evidence, the cover is the invitation.
+
+Run from the repo root:  python scripts/make_covers.py
+Writes projects/<slug>/cover.svg
+"""
+from __future__ import annotations
+
+import math
+import random
+from pathlib import Path
+
+W, H = 1200, 675
+PAPER = "#f1ece2"
+INK = "#1f2a37"
+BLUE = "#3b6ea5"
+LIGHT = "#9bb7d4"
+PALE = "#c9d6e4"
+AMBER = "#e8a33d"
+RED = "#c0504d"
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def svg(body: str, title: str) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" '
+        f'width="{W}" height="{H}" role="img" aria-label="{title}">\n'
+        f'<rect width="{W}" height="{H}" fill="{PAPER}"/>\n{body}\n</svg>\n'
+    )
+
+
+def circle(x, y, r, fill, extra=""):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{fill}" {extra}/>'
+
+
+# ---------------------------------------------------------------------------
+# Motifs
+# ---------------------------------------------------------------------------
+
+def plastic_exports() -> str:
+    """One origin, arcs to destinations that keep shifting: the old route fades,
+    the new main route is amber."""
+    ox, oy = 230, 470
+    parts = []
+    flows = [  # (end x, end y, width, colour, opacity, lift)
+        (1010, 170, 46, RED, 0.25, 140),     # China & Hong Kong: the route that closed
+        (1050, 310, 30, LIGHT, 1.0, 170),    # other Asia
+        (1000, 430, 58, AMBER, 1.0, 150),    # Türkiye: today's main route
+        (900, 560, 18, BLUE, 1.0, 60),       # EU
+        (760, 610, 8, PALE, 1.0, -40),       # rest of world
+    ]
+    for ex, ey, w, col, op, lift in flows:
+        cx = (ox + ex) / 2
+        cy = min(oy, ey) - lift
+        parts.append(
+            f'<path d="M{ox} {oy} Q{cx:.0f} {cy:.0f} {ex} {ey}" fill="none" '
+            f'stroke="{col}" stroke-width="{w}" stroke-linecap="round" opacity="{op}"/>'
+        )
+        parts.append(circle(ex, ey, w * 0.55 + 6, col, f'opacity="{op}"'))
+    parts.append(circle(ox, oy, 38, INK))
+    return svg("\n".join(parts), "Arcs of plastic waste leaving one origin for shifting destinations")
+
+
+def waste_operators() -> str:
+    """Many small operator names on the left converge on a few parent groups."""
+    rng = random.Random(11)
+    groups = [(960, 190, 70, INK), (1010, 360, 50, AMBER), (950, 515, 38, BLUE)]
+    parts = []
+    dots = []
+    for i in range(46):
+        x = rng.uniform(110, 430)
+        y = rng.uniform(70, 605)
+        g = groups[rng.choices([0, 1, 2], weights=[5, 3, 2])[0]]
+        dots.append((x, y, rng.uniform(5, 11), g))
+    for x, y, r, (gx, gy, gr, _) in dots:
+        c1 = x + (gx - x) * 0.55
+        parts.append(
+            f'<path d="M{x:.0f} {y:.0f} C{c1:.0f} {y:.0f} {c1:.0f} {gy} {gx - gr} {gy}" '
+            f'fill="none" stroke="{LIGHT}" stroke-width="2.2" opacity="0.8"/>'
+        )
+    for x, y, r, _ in dots:
+        parts.append(circle(x, y, r, BLUE))
+    for gx, gy, gr, col in groups:
+        parts.append(circle(gx, gy, gr, col))
+    return svg("\n".join(parts), "Many small operators converging on a few parent groups")
+
+
+def party_funding() -> str:
+    """One very large donor beside a field of small ones."""
+    rng = random.Random(5)
+    parts = [circle(370, 345, 205, AMBER)]
+    placed = []
+    while len(placed) < 150:
+        x = rng.uniform(640, 1130)
+        y = rng.uniform(55, 620)
+        r = rng.choice([4, 5, 6, 7, 9, 12])
+        if all(math.hypot(x - px, y - py) > r + pr + 6 for px, py, pr in placed):
+            placed.append((x, y, r))
+    for i, (x, y, r) in enumerate(placed):
+        parts.append(circle(x, y, r, BLUE if r < 9 else INK if i % 5 == 0 else BLUE))
+    parts.append(circle(590, 120, 24, INK))
+    parts.append(circle(615, 560, 16, LIGHT))
+    return svg("\n".join(parts), "One large donor circle beside many small donor dots")
+
+
+def party_funding_companies() -> str:
+    """A register of numbers: most check out, some don't match, one is missing."""
+    rng = random.Random(3)
+    cols, rows, size, gap = 18, 9, 44, 14
+    x0 = (W - (cols * size + (cols - 1) * gap)) / 2
+    y0 = (H - (rows * size + (rows - 1) * gap)) / 2
+    parts = []
+    for r in range(rows):
+        for c in range(cols):
+            x = x0 + c * (size + gap)
+            y = y0 + r * (size + gap)
+            u = rng.random()
+            if u < 0.035:
+                parts.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{size}" height="{size}" rx="6" fill="{AMBER}"/>')
+            elif u < 0.045:
+                parts.append(
+                    f'<rect x="{x + 3:.0f}" y="{y + 3:.0f}" width="{size - 6}" height="{size - 6}" rx="5" '
+                    f'fill="none" stroke="{INK}" stroke-width="5"/>'
+                    f'<path d="M{x + 13:.0f} {y + 13:.0f} L{x + size - 13:.0f} {y + size - 13:.0f} '
+                    f'M{x + size - 13:.0f} {y + 13:.0f} L{x + 13:.0f} {y + size - 13:.0f}" '
+                    f'stroke="{INK}" stroke-width="5" stroke-linecap="round"/>'
+                )
+            else:
+                fill = PALE if rng.random() < 0.8 else LIGHT
+                parts.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{size}" height="{size}" rx="6" fill="{fill}"/>')
+    return svg("\n".join(parts), "A grid of registration numbers, a few flagged as wrong or missing")
+
+
+def hero() -> str:
+    """Site emblem: scattered data (left) is shaped into an ordered grid (middle)
+    and resolves into one decision (amber, right). Square, for the home page."""
+    S = 600
+    rng = random.Random(21)
+    parts = [f'<rect width="{S}" height="{S}" rx="28" fill="{PAPER}"/>']
+    gx0, gy0, size, gap, rows, cols = 248, 168, 26, 14, 7, 3
+    row_y = [gy0 + r * (size + gap) + size / 2 for r in range(rows)]
+    grid_right = gx0 + cols * size + (cols - 1) * gap
+    target = (468, 300, 66)
+    # lines from grid rows to the decision
+    for y in row_y:
+        c1 = grid_right + 50
+        parts.append(f'<path d="M{grid_right + 6} {y:.0f} C{c1} {y:.0f} {c1} {target[1]} {target[0] - target[2]} {target[1]}" '
+                     f'fill="none" stroke="{LIGHT}" stroke-width="3"/>')
+    # scattered dots and their lines into the grid
+    dots = []
+    while len(dots) < 30:
+        x, y, r = rng.uniform(62, 180), rng.uniform(110, 490), rng.choice([5, 6, 8, 10, 12])
+        if all(math.hypot(x - a, y - b) > r + c + 8 for a, b, c in dots):
+            dots.append((x, y, r))
+    for x, y, r in dots:
+        ty = min(row_y, key=lambda v: abs(v - y))
+        parts.append(f'<path d="M{x:.0f} {y:.0f} C{x + 45:.0f} {y:.0f} {gx0 - 45} {ty:.0f} {gx0 - 6} {ty:.0f}" '
+                     f'fill="none" stroke="{PALE}" stroke-width="2"/>')
+    for x, y, r in dots:
+        parts.append(circle(x, y, r, BLUE if r >= 8 else LIGHT))
+    for r_i in range(rows):
+        for c in range(cols):
+            fill = BLUE if (r_i + c) % 3 == 0 else LIGHT
+            parts.append(f'<rect x="{gx0 + c * (size + gap)}" y="{gy0 + r_i * (size + gap)}" width="{size}" height="{size}" rx="5" fill="{fill}"/>')
+    parts.append(circle(*target, AMBER))
+    parts.append(circle(target[0], target[1], 14, INK))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}" width="{S}" height="{S}" role="img" '
+            f'aria-label="Scattered data points shaped into an ordered grid and resolved into one decision">\n'
+            + "\n".join(parts) + "\n</svg>\n")
+
+
+COVERS = {
+    "plastic-exports": plastic_exports,
+    "waste-operators": waste_operators,
+    "party-funding": party_funding,
+    "party-funding-companies": party_funding_companies,
+}
+
+if __name__ == "__main__":
+    for slug, fn in COVERS.items():
+        out = ROOT / "projects" / slug / "cover.svg"
+        out.write_text(fn(), encoding="utf-8")
+        print("wrote", out.relative_to(ROOT))
+    (ROOT / "hero.svg").write_text(hero(), encoding="utf-8")
+    print("wrote hero.svg")
