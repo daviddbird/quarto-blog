@@ -2,7 +2,8 @@
 title: "Who really handles England's waste?"
 description: "Linking waste site operators to Companies House legal entities and parent groups, and what that does to the picture of who handles England's waste."
 date: "2026-12-11"
-categories: [Python, DuckDB, Companies House, entity matching, public data]
+image: cover.svg
+categories: [Companies House, entity matching]
 jupyter: python3
 execute:
   echo: false
@@ -21,7 +22,10 @@ import pandas as pd
 import plotly.express as px
 from IPython.display import HTML, Markdown, display
 
-px.defaults.template = "plotly_white"
+import sys  # noqa: E402
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path.insert(0, str(_SRC))
+import site_style  # noqa: E402,F401  sets the site's Plotly template
 
 ROOT = next(
     p for p in [Path.cwd(), *Path.cwd().parents]

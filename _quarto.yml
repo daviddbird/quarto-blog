@@ -8,6 +8,11 @@ project:
 website:
   draft-mode: gone
   title: "David Bird"
+  site-url: https://davidbird.org
+  description: "Data analyst in Edinburgh. Projects using public UK data, with the method and the code."
+  favicon: favicon.svg
+  open-graph: true
+  twitter-card: true
   navbar:
     left:
       - href: index.qmd
@@ -19,10 +24,23 @@ website:
     right:
       - icon: github
         href: https://github.com/daviddbird
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://uk.linkedin.com/in/daviddbird
+        aria-label: LinkedIn
+  page-footer:
+    left: "© 2026 David Bird · Public data, open method"
+    right:
+      - icon: github
+        href: https://github.com/daviddbird
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://uk.linkedin.com/in/daviddbird
+        aria-label: LinkedIn
 
 format:
   html:
-    theme: cosmo
+    theme: [cosmo, theme/custom.scss]
     toc: true
     code-fold: true
     code-tools: true

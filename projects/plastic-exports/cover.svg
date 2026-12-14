@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Arcs of plastic waste leaving one origin for shifting destinations">
+<rect width="1200" height="675" fill="#f1ece2"/>
+<path d="M230 470 Q620 30 1010 170" fill="none" stroke="#c0504d" stroke-width="46" stroke-linecap="round" opacity="0.25"/>
+<circle cx="1010.0" cy="170.0" r="31.3" fill="#c0504d" opacity="0.25"/>
+<path d="M230 470 Q640 140 1050 310" fill="none" stroke="#9bb7d4" stroke-width="30" stroke-linecap="round" opacity="1.0"/>
+<circle cx="1050.0" cy="310.0" r="22.5" fill="#9bb7d4" opacity="1.0"/>
+<path d="M230 470 Q615 280 1000 430" fill="none" stroke="#e8a33d" stroke-width="58" stroke-linecap="round" opacity="1.0"/>
+<circle cx="1000.0" cy="430.0" r="37.9" fill="#e8a33d" opacity="1.0"/>
+<path d="M230 470 Q565 410 900 560" fill="none" stroke="#3b6ea5" stroke-width="18" stroke-linecap="round" opacity="1.0"/>
+<circle cx="900.0" cy="560.0" r="15.9" fill="#3b6ea5" opacity="1.0"/>
+<path d="M230 470 Q495 510 760 610" fill="none" stroke="#c9d6e4" stroke-width="8" stroke-linecap="round" opacity="1.0"/>
+<circle cx="760.0" cy="610.0" r="10.4" fill="#c9d6e4" opacity="1.0"/>
+<circle cx="230.0" cy="470.0" r="38.0" fill="#1f2a37" />
+</svg>

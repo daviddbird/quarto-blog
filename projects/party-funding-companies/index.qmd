@@ -2,7 +2,8 @@
 title: "Company donors to UK political parties, checked against Companies House"
 description: "How many company donors can be tied to a real company, how many registration numbers on the register are wrong, and what the companies that give look like."
 date: "2026-12-06"
-categories: [Python, DuckDB, Companies House, entity resolution, public data]
+image: cover.svg
+categories: [political funding, Companies House]
 jupyter: python3
 execute:
   echo: false
@@ -18,7 +19,10 @@ import pandas as pd
 import plotly.express as px
 from IPython.display import HTML, Markdown, display
 
-px.defaults.template = "plotly_white"
+import sys  # noqa: E402
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path.insert(0, str(_SRC))
+import site_style  # noqa: E402,F401  sets the site's Plotly template
 
 ROOT = next(
     p for p in [Path.cwd(), *Path.cwd().parents]
