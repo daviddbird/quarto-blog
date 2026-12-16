@@ -1,7 +1,8 @@
 [
   {
-    "listing": "/projects/index.html",
+    "listing": "/index.html",
     "items": [
+      "/projects/grid-constraints/index.html",
       "/projects/plastic-exports/index.html",
       "/projects/waste-operators/index.html",
       "/projects/party-funding-companies/index.html",
@@ -9,8 +10,9 @@
     ]
   },
   {
-    "listing": "/index.html",
+    "listing": "/projects/index.html",
     "items": [
+      "/projects/grid-constraints/index.html",
       "/projects/plastic-exports/index.html",
       "/projects/waste-operators/index.html",
       "/projects/party-funding-companies/index.html",

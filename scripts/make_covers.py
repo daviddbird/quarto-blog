@@ -179,11 +179,43 @@ def hero() -> str:
             + "\n".join(parts) + "\n</svg>\n")
 
 
+def grid_constraints() -> str:
+    """Power held back north of a dashed boundary (pale, with stopped flows), and
+    expensive replacement power to the south (blues, one large amber)."""
+    rng = random.Random(7)
+    parts = []
+    # boundary: a gently sloping dashed line, like B6 across the country
+    y_at = lambda x: 300 - (x - 100) * 0.08  # noqa: E731
+    # northern generation: many pale dots, flows that stop at the boundary
+    north = []
+    while len(north) < 34:
+        x, y, r = rng.uniform(140, 1080), rng.uniform(50, 230), rng.choice([7, 9, 11, 14, 18])
+        if y < y_at(x) - 50 and all(math.hypot(x - a, y - b) > r + c + 10 for a, b, c in north):
+            north.append((x, y, r))
+    for x, y, r in north:
+        stop = y_at(x) - 16
+        if r >= 11:
+            parts.append(f'<path d="M{x:.0f} {y + r + 4:.0f} L{x:.0f} {stop:.0f}" stroke="{PALE}" '
+                         f'stroke-width="4" stroke-linecap="round"/>')
+            parts.append(f'<path d="M{x - 9:.0f} {stop - 9:.0f} L{x:.0f} {stop:.0f} L{x + 9:.0f} {stop - 9:.0f}" '
+                         f'fill="none" stroke="{PALE}" stroke-width="4" stroke-linecap="round"/>')
+    for x, y, r in north:
+        parts.append(circle(x, y, r, LIGHT if r >= 11 else PALE))
+    parts.append(f'<path d="M60 {y_at(60):.0f} L1140 {y_at(1140):.0f}" stroke="{INK}" stroke-width="7" '
+                 f'stroke-dasharray="26 16" stroke-linecap="round"/>')
+    # southern replacement: a few large blue units and one amber, the most expensive
+    south = [(260, 500, 46, BLUE), (470, 590, 34, BLUE), (690, 470, 40, BLUE), (930, 560, 64, AMBER), (1080, 430, 28, BLUE)]
+    for x, y, r, col in south:
+        parts.append(circle(x, y, r, col))
+    return svg("\n".join(parts), "Power held back above a dashed boundary, replaced by large units below it")
+
+
 COVERS = {
     "plastic-exports": plastic_exports,
     "waste-operators": waste_operators,
     "party-funding": party_funding,
     "party-funding-companies": party_funding_companies,
+    "grid-constraints": grid_constraints,
 }
 
 if __name__ == "__main__":
