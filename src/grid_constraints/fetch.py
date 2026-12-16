@@ -8,6 +8,9 @@ Two open sources, no API keys:
   - DISPTAV  indicative accepted bid/offer volumes per BM unit and period
   - EBOCF    indicative bid/offer cashflows per BM unit and period
   - BM unit reference list (fuel type, lead party, GSP group)
+  - SYSWARN  system warnings, incl. Electricity Margin Notices (from --warn-from)
+  - MID      market index (wholesale) price, half-hourly
+  - INDO     initial national demand outturn, half-hourly
   - BOD      submitted bid-offer prices, for a short list of units (--bod-only)
   Attribution: "Contains BMRS data © Elexon Limited copyright and database right"
 
@@ -25,6 +28,7 @@ Run from the repo root:
     python -m src.grid_constraints.fetch --skip-neso           # Elexon only
     python -m src.grid_constraints.fetch --psd-only            # Power Station Dictionary only
     python -m src.grid_constraints.fetch --bod-only            # bid-offer prices for BOD_UNITS
+    python -m src.grid_constraints.fetch --context-only        # SYSWARN, MID and INDO only
 
 Outputs
     data/raw/grid_constraints/            raw JSON and CSV as downloaded
@@ -149,6 +153,39 @@ def fetch_elexon(start, end):
     save_json(f"ebocf_{tag}", cash)
 
 
+def fetch_context(start, end, warn_from):
+    """System warnings, wholesale price and demand outturn around the study days."""
+    tag = f"{start:%Y%m%d}_{end:%Y%m%d}"
+    day_after = end + timedelta(days=1)
+
+    print(f"SYSWARN system warnings from {warn_from}...")
+    save_json(
+        f"syswarn_{warn_from:%Y%m%d}_{end:%Y%m%d}",
+        elexon_rows(
+            "/datasets/SYSWARN",
+            {"publishDateTimeFrom": f"{warn_from}T00:00Z", "publishDateTimeTo": f"{day_after}T00:00Z"},
+        ),
+    )
+
+    print("MID market index price...")
+    save_json(
+        f"mid_{tag}",
+        elexon_rows("/datasets/MID", {"from": f"{start}T00:00Z", "to": f"{day_after}T00:00Z"}),
+    )
+
+    # INDO is filtered by publish time; outturn for the last periods of a day is
+    # published shortly after midnight, so allow a few hours either side.
+    print("INDO demand outturn...")
+    save_json(
+        f"indo_{tag}",
+        elexon_rows(
+            "/datasets/INDO",
+            {"publishDateTimeFrom": f"{start - timedelta(days=1)}T22:00Z",
+             "publishDateTimeTo": f"{day_after}T03:00Z"},
+        ),
+    )
+
+
 def fetch_bod(start, end, units):
     """Submitted bid-offer pairs (prices in GBP/MWh) for a few units, one call per unit."""
     tag = f"{start:%Y%m%d}_{end:%Y%m%d}"
@@ -234,10 +271,18 @@ def main():
     ap.add_argument("--skip-neso", action="store_true")
     ap.add_argument("--psd-only", action="store_true", help="only fetch the Power Station Dictionary")
     ap.add_argument("--bod-only", action="store_true", help="only fetch bid-offer prices for BOD_UNITS")
+    ap.add_argument("--context-only", action="store_true", help="only fetch SYSWARN, MID and INDO")
+    ap.add_argument("--warn-from", default="2026-11-01", help="first day for system warnings, YYYY-MM-DD")
     args = ap.parse_args()
 
     start = date.fromisoformat(args.start)
     end = date.fromisoformat(args.end) if args.end else start
+
+    warn_from = date.fromisoformat(args.warn_from)
+
+    if args.context_only:
+        fetch_context(start, end, warn_from)
+        return
 
     if args.bod_only:
         print("Bid-offer data...")
@@ -251,6 +296,7 @@ def main():
     if not args.skip_elexon:
         fetch_elexon(start, end)
         fetch_bod(start, end, BOD_UNITS)
+        fetch_context(start, end, warn_from)
     if not args.skip_neso:
         fetch_neso()
 
