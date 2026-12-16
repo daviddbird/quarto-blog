@@ -1,0 +1,467 @@
+---
+title: "Britain's power bottleneck: one winter Monday at the Scottish border"
+description: "Open data from Elexon and NESO on 7 December 2026: Scottish power stations turned down because the grid couldn't carry their output south, replacement power from England and Wales costing up to £890/MWh, and what the bottleneck costs over a year."
+date: "2026-12-16"
+image: cover.svg
+categories: [electricity, energy, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import re
+import sys
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from IPython.display import HTML, display
+
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path.insert(0, str(_SRC))
+import site_style  # noqa: E402  sets the site's Plotly template
+from site_style import AMBER, BLUE, INK, LIGHT_BLUE, MUTED  # noqa: E402
+
+ROOT = next(
+    p for p in [Path.cwd(), *Path.cwd().parents]
+    if (p / "data" / "interim" / "grid_constraints").exists()
+)
+D = ROOT / "data" / "interim" / "grid_constraints"
+DAY = "2026-12-07"
+TAG = "20261207_20261207"
+B6_GROUP = "SCOTEX"
+METHOD_CHANGE = pd.Timestamp("2024-04-22")
+con = duckdb.connect()
+
+
+def q(sql):
+    return con.sql(sql).df()
+
+
+def show(df, **kwargs):
+    display(HTML(df.to_html(index=False, border=0, classes="table table-sm", **kwargs)))
+
+
+def gbp_m(x):
+    sign = "−" if x < 0 else ""
+    return f"{sign}£{abs(x) / 1e6:,.2f}m"
+
+
+def mwh(x):
+    return f"{round(x, -1):,.0f} MWh"
+
+
+# B6 drawn as a straight line from the Solway Firth to Berwick. It is only a guide:
+# NESO's boundary follows the transmission circuits, not a line on the map.
+B6_LINE = [(-3.6, 54.56), (-3.05, 54.98), (-2.0, 55.78), (-1.2, 56.39)]
+(_X1, _Y1), (_X2, _Y2) = B6_LINE[1], B6_LINE[2]
+
+
+def north_of_b6(lon, lat):
+    if pd.isna(lon) or pd.isna(lat):
+        return None
+    return lat > _Y1 + (lon - _X1) * (_Y2 - _Y1) / (_X2 - _X1)
+
+
+# --- B6: day-ahead flows and limits --------------------------------------------
+flows = q(f"SELECT * FROM '{D}/neso_day_ahead_constraint_flows_and_limits.parquet'")
+flows.columns = [c.strip() for c in flows.columns]
+flows = flows.rename(columns={"Constraint Group": "group", "Date_ Time GMT_BST": "time",
+                              "Limit_MW": "limit_mw", "Flow_MW": "flow_mw"})
+b6 = flows[flows["group"] == B6_GROUP].dropna(subset=["limit_mw", "flow_mw"])
+b6 = b6[(b6["limit_mw"] > 0) & (b6["limit_mw"] < 9999)].sort_values("time")
+b6["over_limit"] = b6["flow_mw"] > b6["limit_mw"]
+b6_recent = b6[b6["time"] >= METHOD_CHANGE]
+b6_monthly = (b6_recent.set_index("time")["over_limit"].resample("MS").mean()
+              .rename("share_over").reset_index())
+b6_monthly = b6_monthly[b6_monthly["time"] < pd.Timestamp(DAY).replace(day=1)]  # whole months only
+b6_day = b6[b6["time"].dt.strftime("%Y-%m-%d") == DAY]
+share_over_all = b6_recent["over_limit"].mean()
+
+# --- Generation and demand on the day -------------------------------------------
+FUEL_GROUPS = {"CCGT": "Gas", "OCGT": "Gas", "WIND": "Wind", "NUCLEAR": "Nuclear",
+               "BIOMASS": "Biomass", "NPSHYD": "Hydro", "PS": "Pumped storage",
+               "COAL": "Other", "OIL": "Other", "OTHER": "Other"}
+fuel = q(f"SELECT * FROM '{D}/fuelhh_{TAG}.parquet'")
+fuel["group"] = fuel["fuelType"].map(FUEL_GROUPS).fillna(
+    fuel["fuelType"].where(~fuel["fuelType"].str.startswith("INT"), "Interconnectors"))
+fuel["group"] = fuel["group"].where(fuel["group"].isin(set(FUEL_GROUPS.values()) | {"Interconnectors"}), "Other")
+mix = fuel.groupby(["startTime", "group"], as_index=False)["generation"].sum()
+mix_share = mix.groupby("group")["generation"].sum() / mix["generation"].sum()
+indo = q(f"SELECT * FROM '{D}/indo_{TAG}.parquet'")
+indo = indo[indo["settlementDate"].astype(str) == DAY].sort_values("settlementPeriod")
+peak = indo.loc[indo["demand"].idxmax()]
+
+# --- Accepted bids and offers by unit -------------------------------------------
+vols = q(f"SELECT * FROM '{D}/disptav_{TAG}.parquet'")
+vols = vols[vols["dataType"] == "Original"]
+cash = q(f"SELECT * FROM '{D}/ebocf_{TAG}.parquet'")
+units = q(f"SELECT * FROM '{D}/bmunits.parquet'").drop_duplicates("elexonBmUnit")
+psd = q(f"SELECT * FROM '{D}/psd_bmu_locations.parquet'")
+# A few large units missing from the dictionary, placed by hand: two join a station already
+# in the dictionary, and Neart na Gaoithe gets approximate coordinates for the wind farm.
+_site = psd.drop_duplicates("plant_name").set_index("plant_name")
+MANUAL = pd.DataFrame([
+    {"bmUnit": "T_SEEL-1", "plant_name": "Spalding", **_site.loc["Spalding", ["latitude", "longitude"]].to_dict()},
+    {"bmUnit": "T_HUMR-2", "plant_name": "Immingham CHP", **_site.loc["Immingham CHP", ["latitude", "longitude"]].to_dict()},
+    {"bmUnit": "T_NNGAO-1", "plant_name": "Neart na Gaoithe", "latitude": 56.27, "longitude": -2.32},
+    {"bmUnit": "T_NNGAO-2", "plant_name": "Neart na Gaoithe", "latitude": 56.27, "longitude": -2.32},
+])
+psd = pd.concat([psd[~psd["bmUnit"].isin(MANUAL["bmUnit"])], MANUAL], ignore_index=True)
+boalf = q(f"SELECT * FROM '{D}/boalf_{TAG}.parquet'")
+so_units = set(boalf.loc[boalf["soFlag"] == True, "bmUnit"])  # noqa: E712
+
+v = vols.groupby(["bmUnit", "side"])["totalVolumeAccepted"].sum().unstack(fill_value=0)
+c = cash.groupby(["bmUnit", "side"])["totalCashflow"].sum().unstack(fill_value=0)
+day = (v.rename(columns={"bid": "down_mwh", "offer": "up_mwh"})
+        .join(c.rename(columns={"bid": "bid_gbp", "offer": "offer_gbp"}), how="outer")
+        .fillna(0).reset_index())
+day = (day.merge(units[["elexonBmUnit", "fuelType", "bmUnitName"]],
+                 left_on="bmUnit", right_on="elexonBmUnit", how="left")
+          .merge(psd[["bmUnit", "plant_name", "latitude", "longitude"]], on="bmUnit", how="left"))
+day["north"] = [north_of_b6(lo, la) for lo, la in zip(day["longitude"], day["latitude"])]
+day["region"] = day["north"].map({True: "Scotland (north of B6)", False: "England and Wales"}).fillna("Location not known")
+day["fuel"] = day["fuelType"].map(FUEL_GROUPS).fillna("Other")
+day["so"] = day["bmUnit"].isin(so_units)
+PLANT_NAMES = {"Connahs Quay": "Connah's Quay", "Crauchan": "Cruachan"}  # fix spellings in the dictionary
+day["plant"] = day["plant_name"].replace(PLANT_NAMES).fillna(day["bmUnitName"]).fillna(day["bmUnit"])
+day["net_gbp"] = day["bid_gbp"] + day["offer_gbp"]
+day["abs_mwh"] = day["down_mwh"].abs() + day["up_mwh"]
+located = day.loc[day["region"] != "Location not known", "abs_mwh"].sum() / day["abs_mwh"].sum()
+
+by_region = day.groupby("region")[["down_mwh", "up_mwh"]].sum()
+north_down = -by_region.loc["Scotland (north of B6)", "down_mwh"]
+north_up = by_region.loc["Scotland (north of B6)", "up_mwh"]
+south_up = by_region.loc["England and Wales", "up_mwh"]
+north_fuel = (day[day["north"] == True].groupby("fuel")["down_mwh"].sum()  # noqa: E712
+              .abs().sort_values(ascending=False))
+
+plants = (day[day["abs_mwh"] > 0]
+          .groupby(["plant", "region"], as_index=False)
+          .agg(fuel=("fuel", "first"), latitude=("latitude", "first"), longitude=("longitude", "first"),
+               down_mwh=("down_mwh", "sum"), up_mwh=("up_mwh", "sum"),
+               bid_gbp=("bid_gbp", "sum"), offer_gbp=("offer_gbp", "sum"), net_gbp=("net_gbp", "sum")))
+plants["avg_offer"] = plants["offer_gbp"] / plants["up_mwh"].where(plants["up_mwh"] > 0)
+plants["avg_bid"] = plants["bid_gbp"] / plants["down_mwh"].where(plants["down_mwh"] < 0)
+pehe = plants[plants["plant"] == "Peterhead"].iloc[0]
+moray = plants[plants["plant"] == "Moray East"].iloc[0]
+top_up = plants.nlargest(6, "offer_gbp")
+
+# --- Prices -------------------------------------------------------------------
+def pairs_long(df, col, name):
+    out = []
+    for unit, sp, d in df[["bmUnit", "settlementPeriod", col]].itertuples(index=False):
+        for k, val in (d or {}).items():
+            if val in (None, 0, 0.0) or isinstance(val, str):
+                continue
+            pair = -int(k[8:]) if k.startswith("negative") else int(k[8:])
+            out.append((unit, sp, pair, float(val)))
+    return pd.DataFrame(out, columns=["bmUnit", "settlementPeriod", "pairId", name])
+
+
+pv = pairs_long(vols, "pairVolumes", "mwh")
+pc = pairs_long(cash, "bidOfferPairCashflows", "gbp")
+offers = (pv[pv["pairId"] > 0].merge(pc[pc["pairId"] > 0], on=["bmUnit", "settlementPeriod", "pairId"])
+          .groupby("settlementPeriod")[["mwh", "gbp"]].sum())
+offers["offer_price"] = offers["gbp"] / offers["mwh"]
+mid = q(f"SELECT * FROM '{D}/mid_{TAG}.parquet'")
+mid = mid[(mid["dataProvider"] == "APXMIDP") & (mid["settlementDate"].astype(str) == DAY)].sort_values("settlementPeriod")
+wholesale_vw = (mid["price"] * mid["volume"]).sum() / mid["volume"].sum()
+prices = (mid.set_index("settlementPeriod")[["startTime", "price"]].rename(columns={"price": "Wholesale price"})
+          .join(offers["offer_price"].rename("Price paid for extra power")))
+offer_peak = offers["offer_price"].max()
+
+# --- Electricity Margin Notices --------------------------------------------------
+warn = q(f"SELECT * FROM '{D}/syswarn_20261101_20261207.parquet'")
+emn = warn[warn["warningType"] == "ELECTRICITY MARGIN NOTICE"].copy()
+emn["text"] = emn["warningText"].str.replace("\\n", "\n", regex=False)
+emn = emn[~emn["text"].str.contains("CANCELLATION")]
+
+
+def grab(pattern, text, cast=str):
+    m = re.search(pattern, text, flags=re.S)
+    return cast(m.group(1)) if m else None
+
+
+emn["applies_to"] = pd.to_datetime(
+    emn["text"].apply(lambda t: grab(r"hrs on\s+\w+\s+(\d{2}/\d{2}/\d{4})", t)), dayfirst=True)
+emn["shortfall_mw"] = emn["text"].apply(lambda t: grab(r"shortfall\s+(\d+)\s*MW", t, int))
+emn["excluded_mw"] = emn["text"].apply(lambda t: grab(r"(\d+)\s*MW of generation is excluded", t, int))
+emn_days = (emn.groupby("applies_to")
+               .agg(notices=("publishTime", "count"), shortfall=("shortfall_mw", "max"),
+                    excluded=("excluded_mw", "max"))
+               .reset_index())
+late = emn_days[emn_days["applies_to"] >= "2026-11-20"]
+late_notices = emn[emn["applies_to"] >= "2026-11-20"]
+n_late = len(late_notices)
+n_late_exceeds = int((late_notices["excluded_mw"] > late_notices["shortfall_mw"]).sum())
+
+# --- Constraint costs by financial year -------------------------------------------
+cb = q(f"SELECT * FROM '{D}/neso_constraint_breakdown.parquet'")
+cb["Date"] = pd.to_datetime(cb["Date"])
+cb["fy"] = cb["Date"].dt.year.where(cb["Date"].dt.month >= 4, cb["Date"].dt.year - 1)
+COST_COLS = {"Thermal constraints cost": "Thermal", "Voltage constraints cost": "Voltage",
+             "Increasing system inertia cost": "Inertia", "Reducing largest loss cost": "Largest loss"}
+annual = cb.groupby("fy")[list(COST_COLS)].sum().rename(columns=COST_COLS) / 1e6
+CB_LAST = cb["Date"].max()
+LAST_FY = int(annual.index.max())
+PARTIAL_FY = f"{LAST_FY}-{str(LAST_FY + 1)[2:]} (to {CB_LAST:%-d %b})"
+annual.index = [PARTIAL_FY if y == LAST_FY else f"{y}-{str(y + 1)[2:]}" for y in annual.index]
+thermal_first, thermal_last_full = annual["Thermal"].iloc[0], annual["Thermal"].iloc[-2]
+thermal_now = annual["Thermal"].iloc[-1]
+first_fy, last_full_fy = annual.index[0], annual.index[-2]
+```
+
+## Summary
+
+```{python}
+#| output: asis
+nf = north_fuel
+print(f"""
+- On Monday 7 December 2026 the grid operator turned down **{mwh(north_down)}** of generation in Scotland, north of the B6 boundary with England, and turned up {'nothing' if north_up < 1 else mwh(north_up)} there. All the extra power it bought from stations with a known location, {mwh(south_up)}, came from England and Wales.
+- The biggest single unit turned down wasn't a wind farm. It was **Peterhead**, a gas plant in Aberdeenshire, at {mwh(-pehe.down_mwh)}. Wind made up {mwh(nf.get('Wind', 0))} of the Scottish turn-down.
+- The Scottish units *paid* to be turned down that day: they were buying back power they had already sold. Peterhead paid {gbp_m(-pehe.bid_gbp)} and Moray East wind farm {gbp_m(-moray.bid_gbp)}.
+- The replacement power was expensive. Gas plants in England and Wales were paid averages of up to **£{top_up['avg_offer'].max():,.0f}/MWh**, and in the late afternoon the price of extra power reached £{offer_peak:,.0f}/MWh, against a wholesale price of £{wholesale_vw:,.2f}.
+- In late November and early December NESO issued Electricity Margin Notices, asking the market for more spare capacity. In {n_late_exceeds} of the {n_late} notices, the generation NESO excluded "due to system constraints" was larger than the shortfall it was warning about.
+- Thermal constraint costs, which cover bottlenecks like B6, rose from £{thermal_first:,.0f}m in {first_fy} to £{thermal_last_full:,.0f}m in {last_full_fy}, and had already reached **£{thermal_now:,.0f}m** in {PARTIAL_FY}.
+""")
+```
+
+## The question
+
+Scotland can generate more electricity than it uses, much of it from wind. Most demand is further south, and the transmission network can only carry so much power across the boundaries between Scotland and England. The most important of these is known as **B6**. When the market's plans would push more power across it than it can safely carry, the grid operator, the National Energy System Operator (NESO), pays generators north of the boundary to turn down and generators south of it to turn up.
+
+This page started from a Sky News explainer, [*Six warnings in three weeks: why Britain's lights are at risk this Christmas*](https://youtu.be/nYTmX_1gNkQ), which walked through the grid on 7 December 2026. A week later, The Times reported that NESO's control room engineers had told its board the grid [could become impossible to operate by the end of 2027](https://www.montelnews.com/news/uk-grid-risks-becoming-unmanageable-by-end-2027-engineers-warn/3528955) without significant changes. The government said it had no record of the warning, and NESO said work on forecasting and staffing was under way.
+
+The aim here is narrower: to rebuild the 7 December story from open data, check the figures, and put the day in the context of the year.
+
+## Data
+
+All the data is open and was retrieved in December 2026.
+
+### Sources and licences
+
+- **Elexon Insights Solution API** ([data.elexon.co.uk](https://developer.data.elexon.co.uk)): generation by fuel type (FUELHH), bid-offer acceptances (BOALF), indicative accepted volumes (DISPTAV) and cashflows (EBOCF) by unit, submitted bid-offer prices (BOD), the BM unit register, the market index price (MID), demand outturn (INDO) and system warnings (SYSWARN). Contains BMRS data © Elexon Limited copyright and database right.
+- **NESO Data Portal** ([neso.energy/data-portal](https://www.neso.energy/data-portal)): day-ahead constraint flows and limits, and constraint breakdown costs and volumes. Published under the NESO Open Data Licence.
+- **Power Station Dictionary** ([OSUKED](https://github.com/OSUKED/Power-Station-Dictionary)): links BM unit IDs to power station names and locations. MIT licence. Last updated May 2024, so some newer units are missing.
+
+### Definitions and data notes
+
+```{python}
+#| output: asis
+print(f"""
+- **B6.** NESO's day-ahead data names its boundaries by constraint group. This page uses **{B6_GROUP}** (Scottish export) for B6: its limit on 7 December was {b6_day['limit_mw'].iloc[0]:,.0f} MW, in line with the B6 limits NESO publishes weekly.
+- **North or south of B6.** Units are placed using the Power Station Dictionary's coordinates (plus four large units added by hand) and a straight line from the Solway Firth to Berwick. That's a simplification: the real boundary follows transmission circuits. Units with known locations account for {located:.0%} of the day's accepted volume; the rest are mostly small, embedded or virtual units, and appear here as "location not known".
+- **Turned down and turned up.** Accepted bids (turn down) and offers (turn up) in the Balancing Mechanism, using Elexon's indicative volumes. "Indicative" means these are Elexon's first calculations, before final settlement.
+- **Money.** Cashflows are Elexon's indicative figures. Positive means NESO paid the unit; negative means the unit paid NESO. I checked this against each unit's submitted prices: the implied prices sit inside the submitted ranges.
+- **Not every action is about B6.** NESO turns units up and down for many reasons, including simply balancing supply and demand. Elexon flags actions taken for system reasons (the *SO flag*), and on 7 December every Scottish unit that was turned down had flagged actions. Most of the turn-up in England and Wales wasn't flagged: NESO typically replaces power lost behind a constraint through ordinary energy actions.
+- **Day-ahead flows are forecasts.** Since 22 April 2024 they show the flow the market *planned*, before NESO's constraint actions. A planned flow above the limit therefore means NESO had to act. Earlier data was calculated differently, so this page only uses the flows from that date.
+""")
+```
+
+## Results
+
+### The bottleneck at B6
+
+```{python}
+#| label: fig-b6
+#| fig-cap: "Share of half-hours in each month when the market's planned flow across B6 (day-ahead) was above the limit NESO set."
+fig = px.bar(b6_monthly, x="time", y="share_over", labels={"time": "", "share_over": ""},
+             color_discrete_sequence=[BLUE])
+fig.update_yaxes(tickformat=".0%", range=[0, 1])
+fig.update_layout(margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+worst = b6_monthly.loc[b6_monthly["share_over"].idxmax()]
+print(f"""Since April 2024 the market's planned flow across B6 has been above the limit in {share_over_all:.0%} of half-hours. The worst month was {worst.time:%B %Y}, at {worst.share_over:.0%}. In those half-hours NESO needed to turn generation down in Scotland and replace it further south.""")
+```
+
+### A still winter Monday
+
+```{python}
+#| label: fig-mix
+#| fig-cap: "Generation in Great Britain by fuel type on 7 December 2026, with national demand (MW, half-hourly). Interconnectors below zero were exporting."
+ORDER = ["Nuclear", "Biomass", "Gas", "Wind", "Hydro", "Pumped storage", "Other", "Interconnectors"]
+COLOURS = {"Nuclear": "#8c6bb1", "Biomass": "#5a8f6b", "Gas": "#1b4f72", "Wind": LIGHT_BLUE,
+           "Hydro": "#3b8ea5", "Pumped storage": "#7fb3c8", "Other": "#9aa5b1", "Interconnectors": "#c9d1db"}
+fig = px.area(mix, x="startTime", y="generation", color="group",
+              category_orders={"group": ORDER}, color_discrete_map=COLOURS,
+              labels={"startTime": "", "generation": "MW", "group": ""})
+fig.add_scatter(x=indo["startTime"], y=indo["demand"], name="Demand", mode="lines",
+                line=dict(color=INK, width=2.5))
+fig.update_layout(legend=dict(orientation="h", y=-0.2), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""It was a cold, still day. Gas provided {mix_share.get('Gas', 0):.0%} of generation and wind only {mix_share.get('Wind', 0):.0%}. Demand peaked at {peak.demand:,.0f} MW between {pd.Timestamp(peak.startTime):%H:%M} and {pd.Timestamp(peak.startTime) + pd.Timedelta(minutes=30):%H:%M}. Even so, the market's planned flow across B6 came within {(b6_day['limit_mw'] - b6_day['flow_mw']).min():,.0f} MW of its {b6_day['limit_mw'].iloc[0]:,.0f} MW limit.""")
+```
+
+### Who was turned down, and who was turned up
+
+```{python}
+#| label: fig-map
+#| fig-cap: "Power stations turned down (amber) and turned up (blue) on 7 December 2026, sized by accepted volume. The dashed line is a rough guide to the B6 boundary."
+m = plants.dropna(subset=["latitude"]).copy()
+m["Action"] = m.apply(lambda r: "Turned down" if -r.down_mwh >= r.up_mwh else "Turned up", axis=1)
+m["MWh"] = m[["down_mwh", "up_mwh"]].abs().max(axis=1)
+m = m[m["MWh"] >= 50]
+m["label"] = m.apply(lambda r: f"{r.plant}<br>{r.Action.lower()} {r.MWh:,.0f} MWh<br>net £{r.net_gbp / 1e6:,.2f}m", axis=1)
+fig = px.scatter_geo(m, lat="latitude", lon="longitude", size="MWh", color="Action", size_max=38,
+                     color_discrete_map={"Turned down": AMBER, "Turned up": BLUE},
+                     hover_name="label", hover_data={c: False for c in m.columns})
+lons, lats = zip(*B6_LINE)
+fig.add_trace(go.Scattergeo(lon=lons, lat=lats, mode="lines", name="B6 (approx.)",
+                            line=dict(color=INK, width=2, dash="dash"), hoverinfo="skip"))
+fig.update_geos(projection_type="mercator", lonaxis_range=[-8, 2.5], lataxis_range=[49.8, 59.2],
+                showcountries=False, showcoastlines=True, coastlinecolor="#c9d1db",
+                showland=True, landcolor="#f4f1ea", showocean=False, showframe=False, resolution=50)
+fig.update_layout(height=640, margin=dict(l=0, r=0, t=10, b=0), legend=dict(orientation="h", y=-0.02))
+fig.show()
+```
+
+```{python}
+#| label: tbl-plants
+#| tbl-cap: "Largest movements on 7 December 2026. Net payment: positive means NESO paid the station."
+t = plants.assign(size=plants[["down_mwh", "up_mwh"]].abs().max(axis=1)).nlargest(12, "size")
+t = pd.DataFrame({
+    "Power station": t["plant"],
+    "Where": t["region"],
+    "Fuel": t["fuel"],
+    "Turned down (MWh)": (-t["down_mwh"]).map("{:,.0f}".format),
+    "Turned up (MWh)": t["up_mwh"].map("{:,.0f}".format),
+    "Net payment": t["net_gbp"].map(gbp_m),
+})
+show(t)
+```
+
+```{python}
+#| output: asis
+nf = north_fuel
+print(f"""North of B6, {mwh(north_down)} was turned down: {mwh(nf.get('Gas', 0))} from gas (all of it Peterhead), {mwh(nf.get('Wind', 0))} from wind, {mwh(nf.get('Pumped storage', 0))} from pumped storage at Cruachan and {mwh(nf.get('Hydro', 0))} from hydro. Nothing in Scotland was turned up. The turn-up came from gas plants across England and Wales, led by Seabank near Bristol, Connah's Quay in North Wales, Langage in Devon, Rye House in Hertfordshire and Grain in Kent.""")
+```
+
+### Who paid whom
+
+The usual picture of constraint payments is wind farms being paid to switch off. On 7 December it worked the other way. Prices were high, so the Scottish units had sold their output at a good price and then *paid* NESO to buy it back when they were turned down. The cost to consumers sat on the other side of the boundary, in the price of the replacement power.
+
+```{python}
+#| label: fig-prices
+#| fig-cap: "Wholesale price (APX market index) and the volume-weighted price of all accepted offers on 7 December 2026, £/MWh. Gaps mean no offers were accepted in that half-hour."
+p = prices.reset_index()
+fig = px.line(p, x="startTime", y=["Wholesale price", "Price paid for extra power"],
+              color_discrete_map={"Wholesale price": BLUE, "Price paid for extra power": AMBER},
+              labels={"startTime": "", "value": "£/MWh", "variable": ""})
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+tu = top_up.sort_values("avg_offer", ascending=False)
+names = ", ".join(f"{r.plant} £{r.avg_offer:,.0f}" for r in tu.itertuples())
+print(f"""The wholesale price averaged £{wholesale_vw:,.2f}/MWh over the day, weighted by volume. The average prices paid to the stations turned up most were: {names} per MWh. The price of extra power stayed above £{offers.loc[31:36, 'offer_price'].min():,.0f}/MWh from 15:00 to 18:00, as demand rose to its peak.""")
+```
+
+### A tight week: Electricity Margin Notices
+
+An Electricity Margin Notice asks the market for more spare capacity over the next day or so. NESO stresses that a notice does not mean blackouts are imminent. Each notice states the expected shortfall, and how much generation NESO has excluded from the available margin *because of system constraints*: power that exists but can't be relied on because of where it is.
+
+```{python}
+#| label: fig-emn
+#| fig-cap: "Electricity Margin Notices by the day they applied to: the largest shortfall and the largest amount of generation excluded because of system constraints, MW."
+e = emn_days.rename(columns={"shortfall": "Margin shortfall", "excluded": "Excluded by constraints"})
+fig = px.bar(e, x="applies_to", y=["Margin shortfall", "Excluded by constraints"], barmode="group",
+             color_discrete_map={"Margin shortfall": BLUE, "Excluded by constraints": AMBER},
+             labels={"applies_to": "", "value": "MW", "variable": ""})
+fig.update_xaxes(tickformat="%-d %b", dtick=86400000.0)
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+days_txt = ", ".join(f"{d:%-d %b}" for d in late["applies_to"])
+print(f"""Notices applied to {days_txt}. In {n_late_exceeds} of the {n_late} notices for those days, the generation excluded because of constraints was larger than the shortfall, and on every one of the days the largest exclusion ({late['excluded'].min():,.0f} to {late['excluded'].max():,.0f} MW) was larger than the largest shortfall ({late['shortfall'].min():,.0f} to {late['shortfall'].max():,.0f} MW). That doesn't prove the shortfalls would have disappeared without the constraints, but it is NESO's own statement that a large amount of generation couldn't be counted on because of the network. The earlier notices, for 9 November, excluded nothing.""")
+```
+
+### The cost over the year
+
+```{python}
+#| label: fig-costs
+#| fig-cap: "NESO constraint costs by financial year (April to March), £ million. The latest year is partial."
+a = annual.reset_index().rename(columns={"index": "year"})
+fig = px.bar(a, x="year", y=["Thermal", "Voltage", "Inertia", "Largest loss"],
+             color_discrete_map={"Thermal": BLUE, "Voltage": LIGHT_BLUE, "Inertia": AMBER, "Largest loss": "#9aa5b1"},
+             labels={"year": "", "value": "£ million", "variable": ""})
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""Thermal constraints are the cost of network bottlenecks like B6. They rose from £{thermal_first:,.0f}m in {first_fy} to £{thermal_last_full:,.0f}m in {last_full_fy}. In {PARTIAL_FY} they had already reached £{thermal_now:,.0f}m, with almost four months of the financial year still to come. This total covers every boundary in Great Britain, not only B6, and NESO publishes it with a delay of about a week.""")
+```
+
+## Checking the figures against the Sky News explainer
+
+The Sky News explainer's charts were all reproducible from the open data above. Every figure below comes from this page's data.
+
+```{python}
+def plant_val(name, col):
+    return plants.loc[plants["plant"] == name, col].sum()
+
+
+cru = day[day["bmUnit"].str.startswith("T_CRUA")]
+shb = plants[plants["plant"] == "South Humber Bank"].iloc[0]
+check = pd.DataFrame([
+    {"Figure": "Peterhead, payment", "Video": "−£2.82m", "This page": gbp_m(plant_val("Peterhead", "net_gbp"))},
+    {"Figure": "Moray East, payment", "Video": "−£0.56m", "This page": gbp_m(plant_val("Moray East", "net_gbp"))},
+    {"Figure": "Seabank, payment", "Video": "£3.28m", "This page": gbp_m(plant_val("Seabank", "net_gbp"))},
+    {"Figure": "Rye House, average price paid", "Video": "£708.05/MWh",
+     "This page": f"£{plant_val('Rye House', 'offer_gbp') / plant_val('Rye House', 'up_mwh'):,.2f}/MWh"},
+    {"Figure": "Wholesale market average", "Video": "£226.01/MWh", "This page": f"£{wholesale_vw:,.2f}/MWh"},
+    {"Figure": "Cruachan, payment", "Video": "−£0.11m",
+     "This page": f"{gbp_m(cru['net_gbp'].sum())} (both units; one unit alone: {gbp_m(cru['net_gbp'].min())})"},
+    {"Figure": "South Humber Bank, payment", "Video": "£0.35m",
+     "This page": f"{gbp_m(shb.offer_gbp)} for turning up, {gbp_m(shb.bid_gbp)} for turning down, net {gbp_m(shb.net_gbp)}"},
+])
+show(check)
+```
+
+The figures match to the penny, apart from Cruachan, where the video appears to count only one of the station's units, and South Humber Bank, where it shows only the payment for turning up. The days with Electricity Margin Notices also match the video's calendar.
+
+## Limitations
+
+- **One day.** 7 December 2026 was a still, cold, high-price day. On windy days with low prices, Scottish wind farms are usually *paid* to turn down, so the direction of the payments here is not typical of every day.
+- **B6 is approximate.** The constraint group used for B6, and the line used to place stations either side of it, are simplifications of NESO's network model.
+- **Indicative data.** Elexon's volumes and cashflows are indicative and can be revised at settlement.
+- **Constraint actions are hard to isolate.** The SO flag marks actions taken for system reasons, but replacement power is mostly bought through unflagged actions, so this page doesn't put a single £ figure on the cost of B6 for the day. NESO's daily constraint costs are the official figure, and they were not yet published for 7 December when this page was written.
+- **Missing locations.** Some of the day's accepted volume is from units the Power Station Dictionary doesn't cover (see the data notes), including some smaller ones in Scotland, so the Scottish totals are slightly understated.
+
+## Reproducing this analysis
+
+The repository is at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog). From the repository root:
+
+```bash
+# Elexon data for 7 December 2026, NESO datasets, Power Station Dictionary,
+# bid-offer prices for the largest units, and the margin notices, prices and demand
+python -m src.grid_constraints.fetch
+```
+
+Exploration is in `notebooks/grid-constraints-explore.ipynb`.
+
+## Next steps
+
+- **Forecasting.** NESO's engineers say the gap between forecast and actual supply and demand is getting wider. Elexon publishes wind and demand forecasts alongside outturns, so that claim can be tested directly.
+- **More days.** Run the same analysis for a whole winter, to see how typical 7 December was and how often the Scottish units paid rather than were paid.
+- **Better locations.** Hand-label the larger units the Power Station Dictionary misses.
