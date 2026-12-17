@@ -3,6 +3,10 @@ title: "Britain's power bottleneck: one winter Monday at the Scottish border"
 description: "Open data from Elexon and NESO on 7 December 2026: Scottish power stations turned down because the grid couldn't carry their output south, replacement power from England and Wales costing up to £890/MWh, and what the bottleneck costs over a year."
 date: "2026-12-16"
 image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
 categories: [electricity, energy, public data]
 jupyter: python3
 execute:

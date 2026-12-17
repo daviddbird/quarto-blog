@@ -3,6 +3,10 @@ title: "Who really handles England's waste?"
 description: "Linking waste site operators to Companies House legal entities and parent groups, and what that does to the picture of who handles England's waste."
 date: "2026-12-11"
 image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
 categories: [Companies House, entity matching]
 jupyter: python3
 execute:
