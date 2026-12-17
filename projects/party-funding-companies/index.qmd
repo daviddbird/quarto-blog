@@ -3,6 +3,10 @@ title: "Company donors to UK political parties, checked against Companies House"
 description: "How many company donors can be tied to a real company, how many registration numbers on the register are wrong, and what the companies that give look like."
 date: "2026-12-06"
 image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
 categories: [political funding, Companies House]
 jupyter: python3
 execute:

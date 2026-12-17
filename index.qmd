@@ -2,6 +2,10 @@
 pagetitle: "David Bird · Data analyst"
 description: "Data analyst in Edinburgh. Projects using public UK data, with the method and the code."
 image: hero.svg
+open-graph:
+  image: hero.png
+twitter-card:
+  image: hero.png
 page-layout: full
 toc: false
 format:

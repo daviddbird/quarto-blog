@@ -3,6 +3,10 @@ title: "Donor concentration in UK political party funding"
 description: "How much of each party's reported donation income comes from its largest donors, and how sensitive is that to what we count as a donor?"
 date: "2026-12-05"
 image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
 categories: [political funding, entity resolution]
 jupyter: python3
 execute:

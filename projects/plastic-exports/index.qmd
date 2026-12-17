@@ -3,6 +3,10 @@ title: "Where does the UK's plastic waste go?"
 description: "Fifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China's import ban to Türkiye, and what the EU's 2026 ban might mean."
 date: "2026-12-12"
 image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
 categories: [trade data, plastic waste]
 jupyter: python3
 execute:
