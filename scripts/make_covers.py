@@ -210,12 +210,40 @@ def grid_constraints() -> str:
     return svg("\n".join(parts), "Power held back above a dashed boundary, replaced by large units below it")
 
 
+def forecast_errors() -> str:
+    """A forecast (dark dashed line) running left to right, with the spread of misses
+    around it (a pale band) widening over time, and a few large misses in amber."""
+    rng = random.Random(11)
+    parts = []
+    x0, x1 = 80, 1120
+    base = lambda x: 360 - 70 * math.sin((x - x0) / 170) - 0.05 * (x - x0)  # noqa: E731
+    half = lambda x: 26 + 120 * ((x - x0) / (x1 - x0)) ** 1.4  # noqa: E731
+    xs = [x0 + i * (x1 - x0) / 120 for i in range(121)]
+    top = " ".join(f"L{x:.0f} {base(x) - half(x):.0f}" for x in xs)
+    bottom = " ".join(f"L{x:.0f} {base(x) + half(x):.0f}" for x in reversed(xs))
+    parts.append(f'<path d="M{x0} {base(x0) - half(x0):.0f} {top} {bottom} Z" fill="{PALE}" opacity="0.85"/>')
+    # outturn: dots scattered inside the band, spreading out as it widens
+    for i in range(70):
+        x = x0 + 15 + i * (x1 - x0 - 30) / 69
+        y = base(x) + max(-0.85, min(0.85, rng.gauss(0, 0.45))) * half(x)
+        parts.append(circle(x, y, 7, LIGHT if abs(y - base(x)) < 0.6 * half(x) else BLUE))
+    # the forecast itself
+    line = " ".join(f"L{x:.0f} {base(x):.0f}" for x in xs[1:])
+    parts.append(f'<path d="M{x0} {base(x0):.0f} {line}" fill="none" stroke="{INK}" stroke-width="7" '
+                 f'stroke-dasharray="26 16" stroke-linecap="round"/>')
+    # the biggest misses, late on: outside the band
+    for x, side, r in [(880, 1, 15), (985, -1, 19), (1075, 1, 24)]:
+        parts.append(circle(x, base(x) + side * (half(x) + 34 + r), r, AMBER))
+    return svg("\n".join(parts), "A dashed forecast line with a widening band of misses around it and a few large misses outside")
+
+
 COVERS = {
     "plastic-exports": plastic_exports,
     "waste-operators": waste_operators,
     "party-funding": party_funding,
     "party-funding-companies": party_funding_companies,
     "grid-constraints": grid_constraints,
+    "forecast-errors": forecast_errors,
 }
 
 if __name__ == "__main__":

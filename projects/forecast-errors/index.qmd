@@ -1,0 +1,381 @@
+---
+title: "Is Britain's grid getting harder to forecast?"
+description: "NESO's control room engineers say the gap between forecast and actual supply and demand is widening. Eight years of open forecast and outturn data show that the misses have grown by about 70% in megawatts while wind forecasting skill has barely moved. The system is getting bigger and harder to run: curtailment explains most of the recent over-forecasting of wind, and hidden rooftop solar is making demand harder to predict."
+date: "2026-12-17"
+image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
+categories: [electricity, energy, forecasting, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from IPython.display import HTML, display
+
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path[:0] = [str(_SRC.parent), str(_SRC)]
+import site_style  # noqa: E402  sets the site's Plotly template
+from site_style import AMBER, BLUE, INK, LIGHT_BLUE, MUTED  # noqa: E402
+from src.forecast_errors import tidy  # noqa: E402
+
+wind = tidy.wind_hh()
+wf = tidy.windfor_hh()
+demand = tidy.demand_hh()
+net = tidy.net_hh()
+day = tidy.daily()
+
+FIRST, LAST = 2019, 2026          # first full year of wind forecasts; latest (partial) year
+DEM_FIRST = 2022                  # first full year of half-hourly demand forecasts
+last_day = pd.Timestamp(wind["sdate"].max())
+
+
+def show(df, **kwargs):
+    display(HTML(df.to_html(border=0, classes="table table-sm", **kwargs)))
+
+
+def mw(x):
+    return f"{x:,.0f} MW"
+
+
+def gw(x):
+    return f"{x / 1000:,.1f} GW"
+
+
+def summarise(df, by, err="err", abs_err="abs_err"):
+    g = df.groupby(by)
+    return pd.DataFrame({
+        "halfhours": g.size(),
+        "bias": g[err].mean(),
+        "mae": g[abs_err].mean(),
+        "p99": g[abs_err].quantile(0.99),
+        "over_1gw": g[abs_err].apply(lambda x: (x > 1000).mean()),
+        "over_2gw": g[abs_err].apply(lambda x: (x > 2000).mean()),
+    })
+
+
+# --- Wind: NESO day-ahead incentive forecast -----------------------------------
+w_year = summarise(wind, "year").join(wind.groupby("year")["capacity"].mean())
+w_year["mae_pct"] = 100 * w_year["mae"] / w_year["capacity"]
+w_year["p99_pct"] = 100 * w_year["p99"] / w_year["capacity"]
+wa, wb = w_year.loc[FIRST], w_year.loc[LAST]
+
+# --- Wind: WINDFOR, clean day-ahead publication (hourly) -----------------------
+wf_year = summarise(wf, "year").join(wf.groupby("year")["capacity"].mean())
+wf_year["mae_pct"] = 100 * wf_year["mae"] / wf_year["capacity"]
+wfa, wfb = wf_year.loc[FIRST], wf_year.loc[LAST]
+wf_early = wf_year.loc[2018:2021, "mae_pct"].mean()
+wf_late = wf_year.loc[2023:2026, "mae_pct"].mean()
+
+# --- Bias and curtailment (days with NESO constraint data) ---------------------
+dc = day.dropna(subset=["thermal_volume"])
+bias = dc.groupby("year").agg(forecast=("forecast_mwh", "sum"), outturn=("outturn_mwh", "sum"),
+                              curtailed=("curtailed_mwh", "sum"))
+bias["raw"] = 100 * (bias["forecast"] - bias["outturn"]) / bias["outturn"]
+bias["adjusted"] = 100 * (bias["forecast"] - bias["outturn"] - bias["curtailed"]) / (bias["outturn"] + bias["curtailed"])
+corr_curt = dc.groupby("year")[["curtailed_mwh", "err_mwh"]].corr().unstack().iloc[:, 1]
+first_over = int(bias.index[bias["raw"] > 0].min())
+last_constraint_day = pd.Timestamp(dc["sdate"].max())
+
+# --- Demand ------------------------------------------------------------------
+d_year = summarise(demand, "year")
+d_year["mape"] = (100 * demand["abs_err"] / demand["outturn_triad"]).groupby(demand["year"]).mean()
+da_, db_ = d_year.loc[DEM_FIRST], d_year.loc[LAST]
+era = demand[demand["year"].isin([2022, 2023, 2025, 2026]) & (demand["sp"] <= 48)].assign(
+    era=lambda x: np.where(x["year"] <= 2023, f"{DEM_FIRST}–23", "2025–26"))
+tod = era.groupby(["era", "sp"])["abs_err"].mean().reset_index()
+midday = era["sp"].between(21, 32)          # 10:00 to 16:00 local
+mid_change = era[midday].groupby("era")["abs_err"].mean()
+oth_change = era[~midday].groupby("era")["abs_err"].mean()
+d_season = demand[demand["year"] == LAST].groupby("winter")["abs_err"].mean()
+
+# --- Net shortfall -------------------------------------------------------------
+n = net.merge(day[["sdate", "curtailed_mwh"]], on="sdate", how="left").assign(abs_short=lambda x: x["shortfall"].abs())
+n_year = summarise(n, "year", err="shortfall", abs_err="abs_short")
+n_year["short_p99"] = n.groupby("year")["shortfall"].quantile(0.99)
+n_year["long_p99"] = -n.groupby("year")["shortfall"].quantile(0.01)
+n_year["corr"] = n.groupby("year")[["wind_err", "demand_err"]].corr().unstack().iloc[:, 1]
+low_cut = n["curtailed_mwh"].quantile(0.25)
+low = n[n["curtailed_mwh"] < low_cut]
+low_year = pd.DataFrame({
+    "days": low.groupby("year")["sdate"].nunique(),
+    "short_p99": low.groupby("year")["shortfall"].quantile(0.99),
+    "long_p99": -low.groupby("year")["shortfall"].quantile(0.01),
+    "over_2gw": low.groupby("year")["abs_short"].apply(lambda x: (x > 2000).mean()),
+})
+na, nb = n_year.loc[DEM_FIRST], n_year.loc[LAST]
+
+# --- Seasons and peak ------------------------------------------------------------
+w_recent = wind[wind["year"] >= 2024]
+season = w_recent.groupby("winter")["abs_err"].agg(["mean", lambda x: x.quantile(0.99)])
+season.columns = ["mae", "p99"]
+pk = w_recent.groupby("peak")["abs_err"].mean()
+
+# --- Constraint costs ------------------------------------------------------------
+dc = dc.assign(adj_err_mw=dc["err_adj_mwh"].abs() / (dc["periods"] * 0.5))
+dc["wind_band"] = pd.qcut(dc["outturn_adj_mwh"], 5, labels=["Very low", "Low", "Middle", "High", "Very high"])
+dc["err_band"] = dc.groupby("wind_band", observed=True)["adj_err_mw"].transform(
+    lambda x: pd.qcut(x, 3, labels=["Smallest third", "Middle third", "Largest third"]).astype(str))
+cost_tbl = (dc.groupby(["wind_band", "err_band"], observed=True)["thermal_cost"].median() / 1e6).unstack()
+cost_tbl = cost_tbl[["Smallest third", "Middle third", "Largest third"]]
+rank_corr = dc.groupby("wind_band", observed=True).apply(
+    lambda x: x["adj_err_mw"].rank().corr(x["thermal_cost"].rank()))
+rank_corr_raw = dc.groupby("wind_band", observed=True).apply(
+    lambda x: x["wind_mae"].rank().corr(x["thermal_cost"].rank()))
+wind_vs_cost = dc["outturn_adj_mwh"].rank().corr(dc["thermal_cost"].rank())
+
+# --- Checks ------------------------------------------------------------------
+ape_triad = 100 * (demand["forecast"] - demand["outturn_triad"]).abs() / demand["outturn_triad"]
+ape_match = ((ape_triad - demand["ape_neso"]).abs() < 0.05).mean()
+abs_match = (demand["abs_err"] == demand["abs_err_neso"]).mean()
+k = wf.dropna(subset=["neso_forecast"]).assign(
+    neso_abs=lambda x: (x["neso_forecast"] - x["outturn"]).abs(),
+    month=lambda x: pd.to_datetime(x["sdate"]).dt.to_period("M"))
+k = k[k["year"].isin([2025, 2026])]
+mixed = k.groupby("month")["neso_ts_late"].transform(lambda s: 0 < s.mean() < 1)
+vint = k[mixed].groupby("neso_ts_late").agg(hours=("abs_err", "size"), neso=("neso_abs", "mean"), windfor=("abs_err", "mean"))
+vint["ratio"] = vint["neso"] / vint["windfor"]
+late_share = (wind["lead_hours"] < 0).groupby(wind["year"]).mean()
+n_fixed_days = wind.loc[wind["capacity_fixed"], "sdate"].nunique()
+```
+
+```{python}
+# Load Plotly's JavaScript once, outside any figure, so it isn't counted as a subfigure
+from plotly.offline import init_notebook_mode
+init_notebook_mode(connected=True)
+```
+
+## Summary
+
+```{python}
+#| output: asis
+print(f"""
+- NESO's day-ahead wind forecast missed by an average of **{mw(wb.mae)}** in {LAST}, against {mw(wa.mae)} in {FIRST}. The largest 1% of misses were above **{gw(wb.p99)}**, against {gw(wa.p99)}. Misses of more than 2 GW went from {wa.over_2gw:.0%} of half-hours to {wb.over_2gw:.0%}.
+- Most of that growth comes from the size of the wind fleet, which rose from {gw(wa.capacity)} to {gw(wb.capacity)}. Measured against capacity, the average miss was {wa.mae_pct:.1f}% in {FIRST} and {wb.mae_pct:.1f}% in {LAST}. A second, cleaner day-ahead series published on Elexon's BMRS suggests a modest slip, from about {wf_early:.1f}% to {wf_late:.1f}%.
+- Since {first_over} the wind forecast has been too *high* overall, by {bias.loc[LAST, 'raw']:.0f}% in {LAST}. That is mostly curtailment: wind farms paid to switch off behind network bottlenecks don't appear in metered output. Adding the curtailed volume back, the forecast has been too low in every year, by {-bias.loc[LAST, 'adjusted']:.0f}% in {LAST}.
+- Demand forecasts have got worse more recently: the mean error rose from {mw(da_.mae)} in {DEM_FIRST} to **{mw(db_.mae)}** in {LAST}, and the absolute percentage error from {da_.mape:.2f}% to {db_.mape:.2f}%. The growth is mostly in the middle of the day, when rooftop solar is hidden inside demand.
+- Taking wind and demand together, the largest 1% of combined misses grew from {gw(na.p99)} in {DEM_FIRST} to **{gw(nb.p99)}** in {LAST}. The control room is covering bigger gaps.
+- Days with bigger (curtailment-adjusted) wind forecast errors had somewhat higher constraint costs at the same level of wind, but the link is weak. How much wind there is matters far more.
+- **What it adds up to.** Britain isn't suddenly getting worse at forecasting wind. The system it is forecasting is getting bigger and harder to run. A larger wind fleet means bigger misses in megawatts at the same skill. Network bottlenecks mean wind that was forecast correctly is switched off and shows up as error. Rooftop solar that NESO can't see makes demand harder to predict, and that is the one place forecasts have clearly got worse. The engineers are right that the gaps are widening. The causes are mostly structural.
+""")
+```
+
+## The question
+
+On 14 December 2026 The Times reported that control room engineers at the National Energy System Operator (NESO) had told its board the grid [could become impossible to operate by the end of 2027](https://www.montelnews.com/news/uk-grid-risks-becoming-unmanageable-by-end-2027-engineers-warn/3528955) without significant changes. One of their concerns was forecasting: the gap between what is forecast the day before and what actually happens is, they said, getting wider. The government said it had no record of the warning.
+
+Forecast error matters because the control room has to hold enough reserve, and take enough balancing actions, to cover whatever the day-ahead picture got wrong. This page tests the forecasting part of the claim with open data:
+
+1. Are day-ahead forecast errors for wind and demand getting larger?
+2. Is that because forecasting has got worse, or because there's more wind to forecast?
+3. Are errors worse in winter or at the evening peak?
+4. How do they relate to the cost of managing network constraints?
+
+It doesn't test the engineers' other concerns, such as software, system inertia or staffing. The [previous project](../grid-constraints/) looked at one day of those constraint costs at the Scottish border.
+
+## Data
+
+All the data is open and was retrieved on 17 December 2026.
+
+### Sources and licences
+
+- **NESO Data Portal** ([neso.energy/data-portal](https://www.neso.energy/data-portal)), NESO Open Data Licence:
+  - *Historic day-ahead wind forecasts*: NESO's national day-ahead wind forecast for each half-hour from April 2018, with the transmission-connected wind capacity it covers.
+  - *Day-ahead half-hourly demand forecast performance*: the day-ahead national demand forecast for each half-hour from April 2021, with outturn and NESO's own error measures.
+  - *Constraint breakdown*: daily constraint costs and volumes, reused from the [grid constraints project](../grid-constraints/).
+- **Elexon Insights Solution API** ([data.elexon.co.uk](https://developer.data.elexon.co.uk)): metered wind generation by half-hour (FUELHH) and every publication of the national wind forecast (WINDFOR). Contains BMRS data © Elexon Limited copyright and database right.
+
+### Definitions and data notes
+
+```{python}
+#| output: asis
+print(f"""
+- **Error** is forecast minus outturn, so a positive error means the forecast was too high. The *mean absolute error* averages the size of the misses, ignoring direction. The *99th percentile* is the size of miss exceeded in only 1% of half-hours: these tail misses are what reserve has to cover.
+- **Day-ahead.** NESO's wind forecast is its incentive forecast, made around 09:00 the day before. Its demand forecast is also published the morning before. WINDFOR is the wind forecast published on Elexon's BMRS. This page takes the latest publication made between 07:00 and 12:00 UTC on the day before, which gives an hourly series with a known publication time.
+- **Wind outturn** is metered wind from Elexon (FUELHH), the same transmission-connected wind farms the forecast covers. Smaller wind farms connected to local networks aren't in either. They show up as lower demand instead.
+- **Curtailment.** When the network can't carry the power, NESO pays generators to turn down, mostly Scottish wind. Metered output is then lower than the wind farms could have produced, so the forecast looks too high. NESO's daily *thermal constraint volume* is used as an estimate of the curtailed energy. It's an upper bound for wind, since some of that volume is other generation. NESO data on this was available up to {last_constraint_day:%-d %B %Y}.
+- **Demand** is national demand, as NESO defines it. In TRIAD season (November to February), some large users cut demand at expected peaks to avoid charges. NESO measures its error against demand with that avoidance added back, and this page does the same.
+- **Combined miss** = (demand outturn − demand forecast) + (wind forecast − wind outturn). Positive means the system was shorter than planned the day before.
+- **Years** are calendar years. Wind starts in April 2018 and demand in April 2021, and {LAST} runs to {last_day:%-d %B}. Headline comparisons use {FIRST} for wind and {DEM_FIRST} for demand, the first full years.
+""")
+```
+
+## Results
+
+### Wind: much bigger misses in megawatts
+
+```{python}
+#| label: fig-wind-mw
+#| fig-cap: "NESO day-ahead wind forecast error by year: mean absolute error and the 99th percentile, MW, with transmission-connected wind capacity. 2018 starts in April; 2026 ends in mid-December."
+y = w_year.reset_index()
+fig = go.Figure()
+fig.add_bar(x=y["year"], y=y["capacity"], name="Wind capacity", marker_color="#e3e8ef")
+fig.add_scatter(x=y["year"], y=y["p99"], name="99th percentile miss", mode="lines+markers", line=dict(color=AMBER, width=3))
+fig.add_scatter(x=y["year"], y=y["mae"], name="Mean miss", mode="lines+markers", line=dict(color=BLUE, width=3))
+fig.update_layout(yaxis_title="MW", legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""Between {FIRST} and {LAST} the mean miss grew by {wb.mae / wa.mae - 1:.0%} and the 99th percentile by {wb.p99 / wa.p99 - 1:.0%}. Half-hours with a miss of more than 1 GW went from {wa.over_1gw:.0%} to {wb.over_1gw:.0%}. The step up came in 2022 and has not reversed.""")
+```
+
+### ...but not relative to the size of the fleet
+
+```{python}
+#| label: fig-wind-pct
+#| fig-cap: "Mean absolute day-ahead wind forecast error as a percentage of transmission-connected wind capacity: NESO's incentive forecast (half-hourly) and the WINDFOR forecast published the morning before (hourly)."
+c = pd.DataFrame({"NESO incentive forecast": w_year["mae_pct"], "WINDFOR, day before": wf_year["mae_pct"]}).reset_index()
+fig = px.line(c, x="year", y=["NESO incentive forecast", "WINDFOR, day before"], markers=True,
+              color_discrete_sequence=[BLUE, AMBER], labels={"year": "", "value": "% of capacity", "variable": ""})
+fig.update_yaxes(rangemode="tozero")
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""Wind capacity grew by {wb.capacity / wa.capacity - 1:.0%} over the same period, so bigger misses in MW are what you'd expect even if forecasting were no worse. As a share of capacity, NESO's forecast error was {wa.mae_pct:.1f}% in {FIRST} and {wb.mae_pct:.1f}% in {LAST}. It peaked at {w_year['mae_pct'].max():.1f}% in {int(w_year['mae_pct'].idxmax())}, a year when it was consistently too low.
+
+The WINDFOR series tells a slightly less comfortable story: about {wf_early:.1f}% of capacity in 2018–21 and {wf_late:.1f}% in 2023–26. The two series are not identical (WINDFOR runs several hundred MW higher), but both say the same thing about megawatts, and neither shows forecasting skill collapsing.""")
+```
+
+### Over-forecasting is mostly curtailment
+
+```{python}
+#| label: fig-bias
+#| fig-cap: "Day-ahead wind forecast bias by year, % of outturn: against metered output, and against metered output plus energy turned down for thermal constraints (an upper-bound estimate of curtailment)."
+b = bias[["raw", "adjusted"]].rename(columns={"raw": "Against metered output", "adjusted": "With curtailment added back"}).reset_index()
+fig = px.bar(b, x="year", y=["Against metered output", "With curtailment added back"], barmode="group",
+             color_discrete_sequence=[AMBER, BLUE], labels={"year": "", "value": "% of outturn", "variable": ""})
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""Until {first_over - 1} the forecast was usually too low. From {first_over} it has been too high, by {bias.loc[LAST, 'raw']:.0f}% of metered output in {LAST}. Over the same years, curtailment grew from {bias.loc[FIRST, 'curtailed'] / 1e6:.1f} TWh to {bias.loc[LAST, 'curtailed'] / 1e6:.1f} TWh. The day-to-day link between curtailment and over-forecasting tightened too: the correlation was {corr_curt.loc[FIRST]:.2f} in {FIRST} and {corr_curt.loc[LAST]:.2f} in {LAST}.
+
+With the curtailed energy added back, the forecast was too low in every year: by {-bias.loc[FIRST:2023, 'adjusted'].max():.0f}–{-bias.loc[FIRST:2023, 'adjusted'].min():.0f}% from {FIRST} to 2023, and {-bias.loc[2024:, 'adjusted'].max():.0f}–{-bias.loc[2024:, 'adjusted'].min():.0f}% since 2024. Because the adjustment is an upper bound, the true bias lies between the two bars. So much of the "error" in recent years is wind that was forecast correctly and then switched off. That still matters to the control room, but it's a network problem rather than a forecasting one.""")
+```
+
+### Demand: getting worse, mostly in the middle of the day
+
+```{python}
+#| label: fig-demand-tod
+#| fig-cap: "Mean absolute day-ahead demand forecast error by half-hour of the day (local time), 2022–23 against 2025–26, MW."
+t = tod.assign(time=lambda x: pd.to_datetime((x["sp"] - 1) * 30, unit="m").dt.strftime("%H:%M"))
+fig = px.line(t, x="time", y="abs_err", color="era", color_discrete_sequence=[MUTED, AMBER],
+              labels={"time": "", "abs_err": "MW", "era": ""})
+fig.update_xaxes(tickvals=[f"{h:02d}:00" for h in range(0, 24, 3)])
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+ea, eb = f"{DEM_FIRST}–23", "2025–26"
+print(f"""The demand forecast is less accurate than it was. Its mean error was {mw(da_.mae)} in {DEM_FIRST} and {mw(db_.mae)} in {LAST}, and its largest 1% of misses rose from {gw(da_.p99)} to {gw(db_.p99)}. Most of the change is in the last two years.
+
+Between 10:00 and 16:00, the mean error rose from {mw(mid_change[ea])} in {ea} to {mw(mid_change[eb])} in {eb} ({mid_change[eb] / mid_change[ea] - 1:+.0%}). At other times of day it went from {mw(oth_change[ea])} to {mw(oth_change[eb])} ({oth_change[eb] / oth_change[ea] - 1:+.0%}). In {LAST} the error was larger outside winter ({mw(d_season[False])}) than in winter ({mw(d_season[True])}). That pattern fits rooftop and other small solar: NESO doesn't see it directly, so it shows up as lower demand, and forecasting demand means forecasting the sunshine too.""")
+```
+
+### Wind and demand together
+
+```{python}
+#| label: tbl-net
+#| tbl-cap: "Combined day-ahead miss (wind plus demand), MW. Short side: system shorter than planned; long side: longer than planned. 2021 starts in April."
+t = n_year[["mae", "p99", "short_p99", "long_p99", "over_2gw", "corr"]].copy()
+t.columns = ["Mean miss", "99th percentile", "99th percentile, short", "99th percentile, long", "Share over 2 GW", "Wind–demand error correlation"]
+for col in t.columns[:4]:
+    t[col] = t[col].map("{:,.0f}".format)
+t["Share over 2 GW"] = t["Share over 2 GW"].map("{:.0%}".format)
+t["Wind–demand error correlation"] = t["Wind–demand error correlation"].map("{:.2f}".format)
+t.index.name = None
+show(t)
+```
+
+```{python}
+#| output: asis
+lo_first = low_year.index.min()
+print(f"""The two errors are almost unrelated (the correlations are close to zero), so they rarely cancel out. The combined miss grew from a mean of {mw(na.mae)} in {DEM_FIRST} to {mw(nb.mae)} in {LAST}, and its largest 1% from {gw(na.p99)} to {gw(nb.p99)}.
+
+The short side is inflated by curtailment, which lowers metered wind without the country being short of power. On the quarter of days with the least curtailment (under {low_cut:,.0f} MWh), the 99th percentile short-side miss was {gw(low_year.loc[DEM_FIRST, 'short_p99'])} in {DEM_FIRST} and {gw(low_year.loc[LAST, 'short_p99'])} in {LAST}, so the growth is real. Low-curtailment days are now rare, though: only {low_year.loc[LAST, 'days']} in {LAST}. The long side, which curtailment doesn't affect, has not grown: its 99th percentile was {gw(n_year.loc[2021, 'long_p99'])} in 2021 (from April), {gw(na.long_p99)} in {DEM_FIRST}, a year when wind was heavily under-forecast, and {gw(nb.long_p99)} in {LAST}.""")
+```
+
+### Winter and the evening peak
+
+```{python}
+#| output: asis
+print(f"""Wind forecast errors are not clearly worse when the system is under most pressure. Since 2024, the mean miss in winter (December to February) was {mw(season.loc[True, 'mae'])}, against {mw(season.loc[False, 'mae'])} for the rest of the year. The 99th percentile was {gw(season.loc[True, 'p99'])} and {gw(season.loc[False, 'p99'])}. At the evening peak (17:00 to 19:00), the mean miss was {mw(pk[True])}, against {mw(pk[False])} at other times. 2023 was the exception, with a much worse winter than summer.""")
+```
+
+### Forecast errors and constraint costs
+
+```{python}
+#| label: tbl-costs
+#| tbl-cap: "Median daily thermal constraint cost (£ million), by how windy the day was (fifths of curtailment-adjusted wind output) and by the size of the day's curtailment-adjusted wind forecast error (thirds within each wind band). April 2018 to early December 2026."
+t = cost_tbl.copy().round(2)
+t.index.name = "Wind output"
+t.columns.name = "Forecast error"
+show(t)
+```
+
+```{python}
+#| output: asis
+print(f"""How much wind there is drives constraint costs: the rank correlation between daily wind output and thermal constraint cost is {wind_vs_cost:.2f}. Within each wind band, days with bigger forecast errors tended to cost more, except on the windiest days, but the link is weak. The rank correlations range from {rank_corr.min():.2f} to {rank_corr.max():.2f}. Measuring the error against metered output instead would overstate the link on the windiest days ({rank_corr_raw.iloc[-1]:.2f} rather than {rank_corr.iloc[-1]:.2f}), because curtailment then shows up as both "error" and cost. Forecast errors add to the cost of managing the network, but they aren't the main driver of it.""")
+```
+
+## Checks
+
+```{python}
+#| output: asis
+print(f"""
+- **NESO's own error measures.** Recomputing NESO's demand errors reproduces its absolute error in {abs_match:.1%} of half-hours and its percentage error (against TRIAD-corrected demand) in {ape_match:.1%}.
+- **Forecast vintage.** In some years many NESO wind rows carry a forecast timestamp *after* the half-hour they forecast ({late_share.loc[2023]:.0%} in 2023, {late_share.loc[2026]:.0%} in {LAST}). If those were later, intraday forecasts, their errors would be much smaller. They aren't. In 2025–26 months with both kinds of row, NESO's error was {vint.loc[False, 'ratio']:.2f} times WINDFOR's day-before error on normal rows and {vint.loc[True, 'ratio']:.2f} times on late-stamped rows. The timestamps look like re-uploads of the original day-ahead forecasts.
+- **A second series.** WINDFOR, taken from publications made the morning before, gives the same picture of growing megawatt misses (mean {mw(wfa.mae)} in {FIRST}, {mw(wfb.mae)} in {LAST}; 99th percentile {gw(wfa.p99)} and {gw(wfb.p99)}).
+- **Capacity.** NESO's capacity figure was clearly wrong on {n_fixed_days} days (for example 1,136 MW on 5 March 2022). On those days it is replaced by the median of the surrounding four days.
+- **Joins.** Forecasts and outturns are matched on settlement date and period, which handles clock changes. {len(wind):,} half-hours of wind and {len(demand):,} of demand are included.
+""")
+```
+
+## Limitations
+
+- **One forecast for each half-hour.** NESO revises its forecasts during the day. This page looks only at the day-ahead forecast, which sets reserve requirements and much of the market's position, and not at the intraday forecasts the control room works from closer to real time.
+- **The curtailment adjustment is approximate.** Thermal constraint volume is daily, not half-hourly, and not all of it is wind. Results that depend on it are labelled as such.
+- **Small and embedded generation is invisible.** Wind and solar connected to local networks are not metered by NESO. Their errors sit inside the demand forecast, and the demand series starts only in April 2021.
+- **Association, not cause.** Windy days drive both forecast error and constraint cost. Comparing days with similar wind reduces that problem but doesn't remove it.
+- **Only part of the claim.** The engineers also raised software, modelling, system inertia and staffing. Forecast error is the part open data can test.
+
+## Reproducing this analysis
+
+The repository is at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog). From the repository root:
+
+```bash
+# NESO forecasts, Elexon metered wind (FUELHH) and wind forecasts (WINDFOR)
+python -m src.forecast_errors.fetch
+# NESO constraint costs and volumes (shared with the grid constraints project)
+python -m src.grid_constraints.fetch --skip-elexon
+```
+
+Joins and definitions are in `src/forecast_errors/tidy.py`, exploration is in `notebooks/forecast-errors-explore.ipynb`, and `src/forecast_errors/probe.py` documents the API checks used to choose the sources.
+
+## Next steps
+
+- **Solar.** Elexon's day-ahead solar forecasts didn't return consistently for recent years when tested. A complete source would make it possible to separate solar from demand error directly.
+- **Intraday forecasts.** WINDFOR keeps every publication, so the same comparison could be made at four hours ahead and one hour ahead, closer to what the control room acts on.
+- **Half-hourly curtailment.** Elexon's accepted bids by wind unit would replace the daily estimate with a half-hourly one.
+- **Reserve.** Compare the growth in tail misses with NESO's published reserve requirements.
