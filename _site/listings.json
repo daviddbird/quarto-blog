@@ -1,7 +1,8 @@
 [
   {
-    "listing": "/index.html",
+    "listing": "/projects/index.html",
     "items": [
+      "/projects/forecast-errors/index.html",
       "/projects/grid-constraints/index.html",
       "/projects/plastic-exports/index.html",
       "/projects/waste-operators/index.html",
@@ -10,8 +11,9 @@
     ]
   },
   {
-    "listing": "/projects/index.html",
+    "listing": "/index.html",
     "items": [
+      "/projects/forecast-errors/index.html",
       "/projects/grid-constraints/index.html",
       "/projects/plastic-exports/index.html",
       "/projects/waste-operators/index.html",

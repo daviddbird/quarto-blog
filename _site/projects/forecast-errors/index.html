@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.22">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-17">
+<meta name="description" content="NESO’s control room engineers say the gap between forecast and actual supply and demand is widening. Eight years of open forecast and outturn data show that the misses have grown by about 70% in megawatts while wind forecasting skill has barely moved. The system is getting bigger and harder to run: curtailment explains most of the recent over-forecasting of wind, and hidden rooftop solar is making demand harder to predict.">
+
+<title>David Bird – Is Britain’s grid getting harder to forecast?</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<meta property="og:title" content="David Bird - Is Britain’s grid getting harder to forecast?">
+<meta property="og:description" content="NESO’s control room engineers say the gap between forecast and actual supply and demand is widening. Eight years of open forecast and outturn data show that the misses have grown by about 70% in megawatts while wind forecasting skill has barely moved. The system is getting bigger and harder to run: curtailment explains most of the recent over-forecasting of wind, and hidden rooftop solar is making demand harder to predict.">
+<meta property="og:image" content="https://davidbird.org/projects/forecast-errors/cover.png">
+<meta property="og:site_name" content="David Bird">
+<meta property="og:image:height" content="675">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="David Bird - Is Britain’s grid getting harder to forecast?">
+<meta name="twitter:description" content="NESO’s control room engineers say the gap between forecast and actual supply and demand is widening. Eight years of open forecast and outturn data show that the misses have grown by about 70% in megawatts while wind forecasting skill has barely moved. The system is getting bigger and harder to run: curtailment explains most of the recent over-forecasting of wind, and hidden rooftop solar is making demand harder to predict.">
+<meta name="twitter:image" content="https://davidbird.org/projects/forecast-errors/cover.png">
+<meta name="twitter:image-height" content="675">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">David Bird</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/index.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/daviddbird"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://uk.linkedin.com/in/daviddbird"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#summary" id="toc-summary" class="nav-link active" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#the-question" id="toc-the-question" class="nav-link" data-scroll-target="#the-question">The question</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
+  <ul class="collapse">
+  <li><a href="#sources-and-licences" id="toc-sources-and-licences" class="nav-link" data-scroll-target="#sources-and-licences">Sources and licences</a></li>
+  <li><a href="#definitions-and-data-notes" id="toc-definitions-and-data-notes" class="nav-link" data-scroll-target="#definitions-and-data-notes">Definitions and data notes</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#wind-much-bigger-misses-in-megawatts" id="toc-wind-much-bigger-misses-in-megawatts" class="nav-link" data-scroll-target="#wind-much-bigger-misses-in-megawatts">Wind: much bigger misses in megawatts</a></li>
+  <li><a href="#but-not-relative-to-the-size-of-the-fleet" id="toc-but-not-relative-to-the-size-of-the-fleet" class="nav-link" data-scroll-target="#but-not-relative-to-the-size-of-the-fleet">…but not relative to the size of the fleet</a></li>
+  <li><a href="#over-forecasting-is-mostly-curtailment" id="toc-over-forecasting-is-mostly-curtailment" class="nav-link" data-scroll-target="#over-forecasting-is-mostly-curtailment">Over-forecasting is mostly curtailment</a></li>
+  <li><a href="#demand-getting-worse-mostly-in-the-middle-of-the-day" id="toc-demand-getting-worse-mostly-in-the-middle-of-the-day" class="nav-link" data-scroll-target="#demand-getting-worse-mostly-in-the-middle-of-the-day">Demand: getting worse, mostly in the middle of the day</a></li>
+  <li><a href="#wind-and-demand-together" id="toc-wind-and-demand-together" class="nav-link" data-scroll-target="#wind-and-demand-together">Wind and demand together</a></li>
+  <li><a href="#winter-and-the-evening-peak" id="toc-winter-and-the-evening-peak" class="nav-link" data-scroll-target="#winter-and-the-evening-peak">Winter and the evening peak</a></li>
+  <li><a href="#forecast-errors-and-constraint-costs" id="toc-forecast-errors-and-constraint-costs" class="nav-link" data-scroll-target="#forecast-errors-and-constraint-costs">Forecast errors and constraint costs</a></li>
+  </ul></li>
+  <li><a href="#checks" id="toc-checks" class="nav-link" data-scroll-target="#checks">Checks</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#reproducing-this-analysis" id="toc-reproducing-this-analysis" class="nav-link" data-scroll-target="#reproducing-this-analysis">Reproducing this analysis</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next steps</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Is Britain’s grid getting harder to forecast?</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+  <div class="quarto-categories">
+    <div class="quarto-category">electricity</div>
+    <div class="quarto-category">energy</div>
+    <div class="quarto-category">forecasting</div>
+    <div class="quarto-category">public data</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    NESO’s control room engineers say the gap between forecast and actual supply and demand is widening. Eight years of open forecast and outturn data show that the misses have grown by about 70% in megawatts while wind forecasting skill has barely moved. The system is getting bigger and harder to run: curtailment explains most of the recent over-forecasting of wind, and hidden rooftop solar is making demand harder to predict.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 17, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="77143728" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+        <script>
+        window.PlotlyConfig = {MathJaxConfig: 'local'};
+        if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+        </script>
+        <script type="module">import "https://cdn.plot.ly/plotly-4.1.1.min"</script>
+        
+</div>
+</div>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>NESO’s day-ahead wind forecast missed by an average of <strong>1,415 MW</strong> in 2026, against 832 MW in 2019. The largest 1% of misses were above <strong>5.8 GW</strong>, against 3.4 GW. Misses of more than 2 GW went from 8% of half-hours to 26%.</li>
+<li>Most of that growth comes from the size of the wind fleet, which rose from 13.4 GW to 24.6 GW. Measured against capacity, the average miss was 6.2% in 2019 and 5.8% in 2026. A second, cleaner day-ahead series published on Elexon’s BMRS suggests a modest slip, from about 5.6% to 7.2%.</li>
+<li>Since 2024 the wind forecast has been too <em>high</em> overall, by 13% in 2026. That is mostly curtailment: wind farms paid to switch off behind network bottlenecks don’t appear in metered output. Adding the curtailed volume back, the forecast has been too low in every year, by 7% in 2026.</li>
+<li>Demand forecasts have got worse more recently: the mean error rose from 627 MW in 2022 to <strong>754 MW</strong> in 2026, and the absolute percentage error from 2.36% to 3.05%. The growth is mostly in the middle of the day, when rooftop solar is hidden inside demand.</li>
+<li>Taking wind and demand together, the largest 1% of combined misses grew from 5.4 GW in 2022 to <strong>6.5 GW</strong> in 2026. The control room is covering bigger gaps.</li>
+<li>Days with bigger (curtailment-adjusted) wind forecast errors had somewhat higher constraint costs at the same level of wind, but the link is weak. How much wind there is matters far more.</li>
+<li><strong>What it adds up to.</strong> Britain isn’t suddenly getting worse at forecasting wind. The system it is forecasting is getting bigger and harder to run. A larger wind fleet means bigger misses in megawatts at the same skill. Network bottlenecks mean wind that was forecast correctly is switched off and shows up as error. Rooftop solar that NESO can’t see makes demand harder to predict, and that is the one place forecasts have clearly got worse. The engineers are right that the gaps are widening. The causes are mostly structural.</li>
+</ul>
+</section>
+<section id="the-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-question">The question</h2>
+<p>On 14 December 2026 The Times reported that control room engineers at the National Energy System Operator (NESO) had told its board the grid <a href="https://www.montelnews.com/news/uk-grid-risks-becoming-unmanageable-by-end-2027-engineers-warn/3528955">could become impossible to operate by the end of 2027</a> without significant changes. One of their concerns was forecasting: the gap between what is forecast the day before and what actually happens is, they said, getting wider. The government said it had no record of the warning.</p>
+<p>Forecast error matters because the control room has to hold enough reserve, and take enough balancing actions, to cover whatever the day-ahead picture got wrong. This page tests the forecasting part of the claim with open data:</p>
+<ol type="1">
+<li>Are day-ahead forecast errors for wind and demand getting larger?</li>
+<li>Is that because forecasting has got worse, or because there’s more wind to forecast?</li>
+<li>Are errors worse in winter or at the evening peak?</li>
+<li>How do they relate to the cost of managing network constraints?</li>
+</ol>
+<p>It doesn’t test the engineers’ other concerns, such as software, system inertia or staffing. The <a href="../grid-constraints/">previous project</a> looked at one day of those constraint costs at the Scottish border.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>All the data is open and was retrieved on 17 December 2026.</p>
+<section id="sources-and-licences" class="level3">
+<h3 class="anchored" data-anchor-id="sources-and-licences">Sources and licences</h3>
+<ul>
+<li><strong>NESO Data Portal</strong> (<a href="https://www.neso.energy/data-portal">neso.energy/data-portal</a>), NESO Open Data Licence:
+<ul>
+<li><em>Historic day-ahead wind forecasts</em>: NESO’s national day-ahead wind forecast for each half-hour from April 2018, with the transmission-connected wind capacity it covers.</li>
+<li><em>Day-ahead half-hourly demand forecast performance</em>: the day-ahead national demand forecast for each half-hour from April 2021, with outturn and NESO’s own error measures.</li>
+<li><em>Constraint breakdown</em>: daily constraint costs and volumes, reused from the <a href="../grid-constraints/">grid constraints project</a>.</li>
+</ul></li>
+<li><strong>Elexon Insights Solution API</strong> (<a href="https://developer.data.elexon.co.uk">data.elexon.co.uk</a>): metered wind generation by half-hour (FUELHH) and every publication of the national wind forecast (WINDFOR). Contains BMRS data © Elexon Limited copyright and database right.</li>
+</ul>
+</section>
+<section id="definitions-and-data-notes" class="level3">
+<h3 class="anchored" data-anchor-id="definitions-and-data-notes">Definitions and data notes</h3>
+<ul>
+<li><strong>Error</strong> is forecast minus outturn, so a positive error means the forecast was too high. The <em>mean absolute error</em> averages the size of the misses, ignoring direction. The <em>99th percentile</em> is the size of miss exceeded in only 1% of half-hours: these tail misses are what reserve has to cover.</li>
+<li><strong>Day-ahead.</strong> NESO’s wind forecast is its incentive forecast, made around 09:00 the day before. Its demand forecast is also published the morning before. WINDFOR is the wind forecast published on Elexon’s BMRS. This page takes the latest publication made between 07:00 and 12:00 UTC on the day before, which gives an hourly series with a known publication time.</li>
+<li><strong>Wind outturn</strong> is metered wind from Elexon (FUELHH), the same transmission-connected wind farms the forecast covers. Smaller wind farms connected to local networks aren’t in either. They show up as lower demand instead.</li>
+<li><strong>Curtailment.</strong> When the network can’t carry the power, NESO pays generators to turn down, mostly Scottish wind. Metered output is then lower than the wind farms could have produced, so the forecast looks too high. NESO’s daily <em>thermal constraint volume</em> is used as an estimate of the curtailed energy. It’s an upper bound for wind, since some of that volume is other generation. NESO data on this was available up to 6 December 2026.</li>
+<li><strong>Demand</strong> is national demand, as NESO defines it. In TRIAD season (November to February), some large users cut demand at expected peaks to avoid charges. NESO measures its error against demand with that avoidance added back, and this page does the same.</li>
+<li><strong>Combined miss</strong> = (demand outturn − demand forecast) + (wind forecast − wind outturn). Positive means the system was shorter than planned the day before.</li>
+<li><strong>Years</strong> are calendar years. Wind starts in April 2018 and demand in April 2021, and 2026 runs to 16 December. Headline comparisons use 2019 for wind and 2022 for demand, the first full years.</li>
+</ul>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<section id="wind-much-bigger-misses-in-megawatts" class="level3">
+<h3 class="anchored" data-anchor-id="wind-much-bigger-misses-in-megawatts">Wind: much bigger misses in megawatts</h3>
+<div id="cell-fig-wind-mw" class="cell" data-execution_count="5">
+<div id="fig-wind-mw" class="cell-output cell-output-display quarto-figure quarto-figure-center quarto-float anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wind-mw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="874d59ce-b2d3-45bb-8271-32ce10207def" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("874d59ce-b2d3-45bb-8271-32ce10207def")) {                    Plotly.newPlot(                        "874d59ce-b2d3-45bb-8271-32ce10207def",                        [{"marker":{"color":"#e3e8ef"},"name":"Wind capacity","x":{"dtype":"i4","bdata":"4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAADqBwAA"},"y":{"dtype":"f8","bdata":"jv4cf8q7xkDeYfcUPzLKQPYnjBYWzM1ARektY91mzkCQ2Tt87pfOQOlvzU3WkNFARFb7wTgm1EBzw2SnfG\u002fWQFjdHzmxBdhA"},"type":"bar"},{"line":{"color":"#e8a33d","width":3},"mode":"lines+markers","name":"99th percentile miss","x":{"dtype":"i4","bdata":"4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAADqBwAA"},"y":{"dtype":"f8","bdata":"YBSuR+EwpEAQ16NwPWiqQFC4HoXrZ69AGIXrUbjhrEAE16NwvQqzQFiPwvWoKLNAsB6F61Els0CI61G4ntmzQGhmZmbmjLZA"},"type":"scatter"},{"line":{"color":"#3b6ea5","width":3},"mode":"lines+markers","name":"Mean miss","x":{"dtype":"i4","bdata":"4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAADqBwAA"},"y":{"dtype":"f8","bdata":"zkNsgcLchEA5GeSqYAGKQPiHxZhFvItARbbuIRAnikCAt8JhnCiUQB3gVJh8h5VAsodZQN7Qk0CL4pHwrcOVQBiq\u002f4lHGpZA"},"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#3b6ea5","#e8a33d","#1b4f72","#9bb7d4","#c0504d","#5a8f6b","#8c6bb1","#9aa5b1"],"font":{"color":"#1f2a37","family":"Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif","size":13},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left","bgcolor":"white","bordercolor":"#e6eaf0","font":{"family":"Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif","size":12}},"hovermode":"closest","legend":{"font":{"color":"#5b6878","size":12},"title":{"font":{"color":"#5b6878"}}},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#e6eaf0","linecolor":"#c9d1db","tickfont":{"color":"#5b6878"},"ticks":"","title":{"font":{"color":"#5b6878"},"standoff":15},"zerolinecolor":"#e6eaf0","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#e6eaf0","linecolor":"#c9d1db","tickfont":{"color":"#5b6878"},"ticks":"","title":{"font":{"color":"#5b6878"},"standoff":15},"zerolinecolor":"#e6eaf0","zerolinewidth":2}}},"legend":{"orientation":"h","y":-0.15},"margin":{"t":20},"yaxis":{"title":{"text":"MW"}}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('874d59ce-b2d3-45bb-8271-32ce10207def');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wind-mw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: NESO day-ahead wind forecast error by year: mean absolute error and the 99th percentile, MW, with transmission-connected wind capacity. 2018 starts in April; 2026 ends in mid-December.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Between 2019 and 2026 the mean miss grew by 70% and the 99th percentile by 71%. Half-hours with a miss of more than 1 GW went from 33% to 51%. The step up came in 2022 and has not reversed.</p>
+</section>
+<section id="but-not-relative-to-the-size-of-the-fleet" class="level3">
+<h3 class="anchored" data-anchor-id="but-not-relative-to-the-size-of-the-fleet">…but not relative to the size of the fleet</h3>
+<div id="cell-fig-wind-pct" class="cell" data-execution_count="7">
+<div id="fig-wind-pct" class="cell-output cell-output-display quarto-figure quarto-figure-center quarto-float anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wind-pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="99db1b40-637c-4d54-8d15-f9fd3fd34dc9" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("99db1b40-637c-4d54-8d15-f9fd3fd34dc9")) {                    Plotly.newPlot(                        "99db1b40-637c-4d54-8d15-f9fd3fd34dc9",                        [{"hovertemplate":"=%{x}\u003cbr\u003e% of capacity=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"NESO incentive forecast","line":{"color":"#3b6ea5","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"NESO incentive forecast","orientation":"v","showlegend":true,"x":{"dtype":"i4","bdata":"4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAADqBwAA"},"xaxis":"x","y":{"dtype":"f8","bdata":"D8jUGzbxFkDqHWHiXNEYQAtc6kYpRRdAbBO1xnqBFUDj6QthFXkgQFJzw3gSpB5AgArqQBmWGEA0HgjQjUAYQCayH+CVABdA"},"yaxis":"y","type":"scatter"},{"hovertemplate":"=%{x}\u003cbr\u003e% of capacity=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"WINDFOR, day before","line":{"color":"#e8a33d","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines+markers","name":"WINDFOR, day before","orientation":"v","showlegend":true,"x":{"dtype":"i4","bdata":"4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAADqBwAA"},"xaxis":"x","y":{"dtype":"f8","bdata":"5Pjg7rXVFUDa07ubQ7QVQCvAkBV0VhlAVbqCsBRmFED9VbwMyk4aQKNXxUanZB1AXazvs+a4HUBfDPZ6zBscQET5BWMaZRtA"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#3b6ea5","#e8a33d","#1b4f72","#9bb7d4","#c0504d","#5a8f6b","#8c6bb1","#9aa5b1"],"font":{"color":"#1f2a37","family":"Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif","size":13},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left","bgcolor":"white","bordercolor":"#e6eaf0","font":{"family":"Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif","size":12}},"hovermode":"closest","legend":{"font":{"color":"#5b6878","size":12},"title":{"font":{"color":"#5b6878"}}},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#e6eaf0","linecolor":"#c9d1db","tickfont":{"color":"#5b6878"},"ticks":"","title":{"font":{"color":"#5b6878"},"standoff":15},"zerolinecolor":"#e6eaf0","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#e6eaf0","linecolor":"#c9d1db","tickfont":{"color":"#5b6878"},"ticks":"","title":{"font":{"color":"#5b6878"},"standoff":15},"zerolinecolor":"#e6eaf0","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":""}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"% of capacity"},"rangemode":"tozero"},"legend":{"title":{"text":""},"tracegroupgap":0,"orientation":"h","y":-0.15},"margin":{"t":20}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('99db1b40-637c-4d54-8d15-f9fd3fd34dc9');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wind-pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Mean absolute day-ahead wind forecast error as a percentage of transmission-connected wind capacity: NESO’s incentive forecast (half-hourly) and the WINDFOR forecast published the morning before (hourly).
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Wind capacity grew by 83% over the same period, so bigger misses in MW are what you’d expect even if forecasting were no worse. As a share of capacity, NESO’s forecast error was 6.2% in 2019 and 5.8% in 2026. It peaked at 8.2% in 2022, a year when it was consistently too low.</p>
+<p>The WINDFOR series tells a slightly less comfortable story: about 5.6% of capacity in 2018–21 and 7.2% in 2023–26. The two series are not identical (WINDFOR runs several hundred MW higher), but both say the same thing about megawatts, and neither shows forecasting skill collapsing.</p>
+</section>
+<section id="over-forecasting-is-mostly-curtailment" class="level3">
+<h3 class="anchored" data-anchor-id="over-forecasting-is-mostly-curtailment">Over-forecasting is mostly curtailment</h3>
+<div id="cell-fig-bias" class="cell" data-execution_count="9">
+<div id="fig-bias" class="cell-output cell-output-display quarto-figure quarto-figure-center quarto-float anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="f6e17ae5-073c-49ed-97c8-2c7351813392" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("f6e17ae5-073c-49ed-97c8-2c7351813392")) {                    Plotly.newPlot(                        "f6e17ae5-073c-49ed-97c8-2c7351813392",                        [{"alignmentgroup":"True","hovertemplate":"=%{x}\u003cbr\u003e% of outturn=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"Against metered output","marker":{"color":"#e8a33d","pattern":{"shape":""}},"name":"Against metered output","offsetgroup":"Against metered output","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"i4","bdata":"4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAADqBwAA"},"xaxis":"x","y":{"dtype":"f8","bdata":"o9LG7Z7kH8Dsl5gSSfUhwNErO3ckNei\u002fPyzL7HNdE8B3fs8CkP0twN6dLCQvyw3Afe8eHVQFJUCNzI0ALU4mQFJaKWYhWSpA"},"yaxis":"y","type":"bar"},{"alignmentgroup":"True","hovertemplate":"=%{x}\u003cbr\u003e% of outturn=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"With curtailment added back","marker":{"color":"#3b6ea5","pattern":{"shape":""}},"name":"With curtailment added back","offsetgroup":"With curtailment added back","orientation":"v","showlegend":true,"textposition":"auto","x":{"dtype":"i4","bdata":"4gcAAOMHAADkBwAA5QcAAOYHAADnBwAA6AcAAOkHAADqBwAA"},"xaxis":"x","y":{"dtype":"f8","bdata":"j9+OXF4YMcD4vujweqouwOyOVk7MbiPA6jerKE6cJcC6KVmcYqM1wGPLPl6dCCbAznvcvPieFcAzWY+LM0UYwEwFyhutUxvA"},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#3b6ea5","#e8a33d","#1b4f72","#9bb7d4","#c0504d","#5a8f6b","#8c6bb1","#9aa5b1"],"font":{"color":"#1f2a37","family":"Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif","size":13},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left","bgcolor":"white","bordercolor":"#e6eaf0","font":{"family":"Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif","size":12}},"hovermode":"closest","legend":{"font":{"color":"#5b6878","size":12},"title":{"font":{"color":"#5b6878"}}},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#e6eaf0","linecolor":"#c9d1db","tickfont":{"color":"#5b6878"},"ticks":"","title":{"font":{"color":"#5b6878"},"standoff":15},"zerolinecolor":"#e6eaf0","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#e6eaf0","linecolor":"#c9d1db","tickfont":{"color":"#5b6878"},"ticks":"","title":{"font":{"color":"#5b6878"},"standoff":15},"zerolinecolor":"#e6eaf0","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":""}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"% of outturn"}},"legend":{"title":{"text":""},"tracegroupgap":0,"orientation":"h","y":-0.15},"barmode":"group","margin":{"t":20}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('f6e17ae5-073c-49ed-97c8-2c7351813392');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Day-ahead wind forecast bias by year, % of outturn: against metered output, and against metered output plus energy turned down for thermal constraints (an upper-bound estimate of curtailment).
+</figcaption>
+</figure>
+</div>
+</div>
+<p>Until 2023 the forecast was usually too low. From 2024 it has been too high, by 13% of metered output in 2026. Over the same years, curtailment grew from 3.5 TWh to 14.5 TWh. The day-to-day link between curtailment and over-forecasting tightened too: the correlation was 0.10 in 2019 and 0.73 in 2026.</p>
+<p>With the curtailed energy added back, the forecast was too low in every year: by 10–22% from 2019 to 2023, and 5–7% since 2024. Because the adjustment is an upper bound, the true bias lies between the two bars. So much of the “error” in recent years is wind that was forecast correctly and then switched off. That still matters to the control room, but it’s a network problem rather than a forecasting one.</p>
+</section>
+<section id="demand-getting-worse-mostly-in-the-middle-of-the-day" class="level3">
+<h3 class="anchored" data-anchor-id="demand-getting-worse-mostly-in-the-middle-of-the-day">Demand: getting worse, mostly in the middle of the day</h3>
+<div id="cell-fig-demand-tod" class="cell" data-execution_count="11">
+<div id="fig-demand-tod" class="cell-output cell-output-display quarto-figure quarto-figure-center quarto-float anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-demand-tod-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="5896cfe8-8c3d-4513-b198-f649f0f685b4" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("5896cfe8-8c3d-4513-b198-f649f0f685b4")) {                    Plotly.newPlot(                        "5896cfe8-8c3d-4513-b198-f649f0f685b4",                        [{"hovertemplate":"=%{x}\u003cbr\u003eMW=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"2022\u201323","line":{"color":"#5b6878","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines","name":"2022\u201323","orientation":"v","showlegend":true,"x":["00:00","00:30","01:00","01:30","02:00","02:30","03:00","03:30","04:00","04:30","05:00","05:30","06:00","06:30","07:00","07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30"],"xaxis":"x","y":{"dtype":"f8","bdata":"6QQ9rY0+d0Dk7+lsK8x2QB0Xmlj5SHdAqoZAtJuCd0BNmjRp0ix4QOX9LpFVLnhAQU9roxNMeEBKkyZNmix4QALRbqohCHhAdOfOnTv3d0AJ34rikWB5QAQHDhw4QHtAdR1uD1Knf0AFPa2NTvSBQNIJelobcYRA2+gEPa35hEDKYI7pn6CDQO7cuXPnaoNA2HzGWYBlhEBRoUKFCjmFQIQxK40e8YZAaC+hvYR+iEAJ34rikayJQJwF2HzGtYpAU3KxLyxdi0BhKbnYF4KLQNpNNQSiyYtAGcwx\u002fZOFi0Bk+ieDOcKKQCDaTTUEiopA586dO3fWiUA31RCIdjeJQHIWYPMZv4hAT9DT2ugwiEB37ty5c8uGQFivXr16MYVAhW9F8UhAhEAsJRf7wnaDQL9LZJX3x4JALcDmM85OgkABm884C6yCQGNfWEouvoJA+LtEVnmjgkDoaW10goqBQN25c+fOTYBA1+H2IHWlfkDyHu\u002fxHjl8QLdt27Zt\u002f3tA"},"yaxis":"y","type":"scatter"},{"hovertemplate":"=%{x}\u003cbr\u003eMW=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"2025\u201326","line":{"color":"#e8a33d","dash":"solid"},"marker":{"symbol":"circle"},"mode":"lines","name":"2025\u201326","orientation":"v","showlegend":true,"x":["00:00","00:30","01:00","01:30","02:00","02:30","03:00","03:30","04:00","04:30","05:00","05:30","06:00","06:30","07:00","07:30","08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00","21:30","22:00","22:30","23:00","23:30"],"xaxis":"x","y":{"dtype":"f8","bdata":"3wyt3YePe0D8cAsojHp6QOs0Oci8sHpArd2HW0DNekCgMKrT5Dh8QEXwSH8973pAAwqjOk0KfEA4Q2v34SJ7QFxAYVSnFXtAAYVRnSabeUBuAYVRnUJ7QENr9+EWGH1AQualRPAUgUAk\u002ffVcxZyCQBC3gMKoNIRA45uhtfs4hUBNDjIvJU6FQAh+4Ad+6IVAuyL9F5eGiECghphCEk+LQAKuDqU5bY5ASpCnBHkmkEDiXgWzpOiQQD62qbKH\u002f5BAP9PW+LsJkUBjYdDuj1qRQIsRjaJunZFAGLT7o+KBkUBTZQ\u002ffkzmRQEGB5Z31KpFA2hp\u002fN4\u002fgkEAXQEeLEV2QQFYTHoTNxo9AcHUozekJjkAEXB1Kc\u002fKKQPhk8rFNdYhAaqVWaqUOhkArmCXlgJiEQCblgMhwP4RAXB1Kc3oOg0C7Iv0XlyaCQBzWvmHt04BACkkc8+vngEBMIYljfpWBQBpiCkkc84FAHPPrpyEOgkDk3eYVK2h\u002fQPBEQGW2NIFA"},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#3b6ea5","#e8a33d","#1b4f72","#9bb7d4","#c0504d","#5a8f6b","#8c6bb1","#9aa5b1"],"font":{"color":"#1f2a37","family":"Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif","size":13},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left","bgcolor":"white","bordercolor":"#e6eaf0","font":{"family":"Inter, system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif","size":12}},"hovermode":"closest","legend":{"font":{"color":"#5b6878","size":12},"title":{"font":{"color":"#5b6878"}}},"margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#e6eaf0","linecolor":"#c9d1db","tickfont":{"color":"#5b6878"},"ticks":"","title":{"font":{"color":"#5b6878"},"standoff":15},"zerolinecolor":"#e6eaf0","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#e6eaf0","linecolor":"#c9d1db","tickfont":{"color":"#5b6878"},"ticks":"","title":{"font":{"color":"#5b6878"},"standoff":15},"zerolinecolor":"#e6eaf0","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":""},"tickvals":["00:00","03:00","06:00","09:00","12:00","15:00","18:00","21:00"]},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"MW"}},"legend":{"title":{"text":""},"tracegroupgap":0,"orientation":"h","y":-0.15},"margin":{"t":20}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('5896cfe8-8c3d-4513-b198-f649f0f685b4');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-demand-tod-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Mean absolute day-ahead demand forecast error by half-hour of the day (local time), 2022–23 against 2025–26, MW.
+</figcaption>
+</figure>
+</div>
+</div>
+<p>The demand forecast is less accurate than it was. Its mean error was 627 MW in 2022 and 754 MW in 2026, and its largest 1% of misses rose from 2.5 GW to 3.3 GW. Most of the change is in the last two years.</p>
+<p>Between 10:00 and 16:00, the mean error rose from 838 MW in 2022–23 to 1,080 MW in 2025–26 (+29%). At other times of day it went from 537 MW to 595 MW (+11%). In 2026 the error was larger outside winter (779 MW) than in winter (665 MW). That pattern fits rooftop and other small solar: NESO doesn’t see it directly, so it shows up as lower demand, and forecasting demand means forecasting the sunshine too.</p>
+</section>
+<section id="wind-and-demand-together" class="level3">
+<h3 class="anchored" data-anchor-id="wind-and-demand-together">Wind and demand together</h3>
+<div class="cell" data-execution_count="13">
+<div id="tbl-net" class="cell quarto-float anchored" data-execution_count="13">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-net-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Combined day-ahead miss (wind plus demand), MW. Short side: system shorter than planned; long side: longer than planned. 2021 starts in April.
+</figcaption>
+<div aria-describedby="tbl-net-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display">
+<div>
+<table class="dataframe table table-sm do-not-create-environment cell table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Mean miss</th>
+<th data-quarto-table-cell-role="th">99th percentile</th>
+<th data-quarto-table-cell-role="th">99th percentile, short</th>
+<th data-quarto-table-cell-role="th">99th percentile, long</th>
+<th data-quarto-table-cell-role="th">Share over 2 GW</th>
+<th data-quarto-table-cell-role="th">Wind–demand error correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2021</td>
+<td>1,019</td>
+<td>3,998</td>
+<td>2,807</td>
+<td>3,789</td>
+<td>12%</td>
+<td>-0.02</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2022</td>
+<td>1,474</td>
+<td>5,444</td>
+<td>2,648</td>
+<td>5,368</td>
+<td>28%</td>
+<td>0.01</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2023</td>
+<td>1,586</td>
+<td>5,727</td>
+<td>4,998</td>
+<td>4,851</td>
+<td>31%</td>
+<td>-0.13</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2024</td>
+<td>1,500</td>
+<td>5,575</td>
+<td>5,482</td>
+<td>3,526</td>
+<td>28%</td>
+<td>-0.12</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2025</td>
+<td>1,588</td>
+<td>5,616</td>
+<td>5,606</td>
+<td>3,566</td>
+<td>30%</td>
+<td>-0.08</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2026</td>
+<td>1,681</td>
+<td>6,527</td>
+<td>6,527</td>
+<td>3,033</td>
+<td>32%</td>
+<td>-0.06</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>The two errors are almost unrelated (the correlations are close to zero), so they rarely cancel out. The combined miss grew from a mean of 1,474 MW in 2022 to 1,681 MW in 2026, and its largest 1% from 5.4 GW to 6.5 GW.</p>
+<p>The short side is inflated by curtailment, which lowers metered wind without the country being short of power. On the quarter of days with the least curtailment (under 1,339 MWh), the 99th percentile short-side miss was 2.3 GW in 2022 and 4.2 GW in 2026, so the growth is real. Low-curtailment days are now rare, though: only 22 in 2026. The long side, which curtailment doesn’t affect, has not grown: its 99th percentile was 3.8 GW in 2021 (from April), 5.4 GW in 2022, a year when wind was heavily under-forecast, and 3.0 GW in 2026.</p>
+</section>
+<section id="winter-and-the-evening-peak" class="level3">
+<h3 class="anchored" data-anchor-id="winter-and-the-evening-peak">Winter and the evening peak</h3>
+<p>Wind forecast errors are not clearly worse when the system is under most pressure. Since 2024, the mean miss in winter (December to February) was 1,431 MW, against 1,335 MW for the rest of the year. The 99th percentile was 4.9 GW and 5.3 GW. At the evening peak (17:00 to 19:00), the mean miss was 1,337 MW, against 1,360 MW at other times. 2023 was the exception, with a much worse winter than summer.</p>
+</section>
+<section id="forecast-errors-and-constraint-costs" class="level3">
+<h3 class="anchored" data-anchor-id="forecast-errors-and-constraint-costs">Forecast errors and constraint costs</h3>
+<div class="cell" data-execution_count="16">
+<div id="tbl-costs" class="cell quarto-float anchored" data-execution_count="16">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-costs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Median daily thermal constraint cost (£ million), by how windy the day was (fifths of curtailment-adjusted wind output) and by the size of the day’s curtailment-adjusted wind forecast error (thirds within each wind band). April 2018 to early December 2026.
+</figcaption>
+<div aria-describedby="tbl-costs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display">
+<div>
+<table class="dataframe table table-sm do-not-create-environment cell table-striped small" data-quarto-postprocess="true">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Forecast error</th>
+<th data-quarto-table-cell-role="th">Smallest third</th>
+<th data-quarto-table-cell-role="th">Middle third</th>
+<th data-quarto-table-cell-role="th">Largest third</th>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Wind output</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Very low</td>
+<td>0.03</td>
+<td>0.09</td>
+<td>0.14</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Low</td>
+<td>0.22</td>
+<td>0.32</td>
+<td>0.58</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Middle</td>
+<td>0.89</td>
+<td>0.96</td>
+<td>1.95</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">High</td>
+<td>2.38</td>
+<td>2.45</td>
+<td>3.83</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Very high</td>
+<td>7.27</td>
+<td>8.68</td>
+<td>7.65</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>How much wind there is drives constraint costs: the rank correlation between daily wind output and thermal constraint cost is 0.71. Within each wind band, days with bigger forecast errors tended to cost more, except on the windiest days, but the link is weak. The rank correlations range from 0.01 to 0.19. Measuring the error against metered output instead would overstate the link on the windiest days (0.45 rather than 0.01), because curtailment then shows up as both “error” and cost. Forecast errors add to the cost of managing the network, but they aren’t the main driver of it.</p>
+</section>
+</section>
+<section id="checks" class="level2">
+<h2 class="anchored" data-anchor-id="checks">Checks</h2>
+<ul>
+<li><strong>NESO’s own error measures.</strong> Recomputing NESO’s demand errors reproduces its absolute error in 99.7% of half-hours and its percentage error (against TRIAD-corrected demand) in 100.0%.</li>
+<li><strong>Forecast vintage.</strong> In some years many NESO wind rows carry a forecast timestamp <em>after</em> the half-hour they forecast (34% in 2023, 39% in 2026). If those were later, intraday forecasts, their errors would be much smaller. They aren’t. In 2025–26 months with both kinds of row, NESO’s error was 0.85 times WINDFOR’s day-before error on normal rows and 0.84 times on late-stamped rows. The timestamps look like re-uploads of the original day-ahead forecasts.</li>
+<li><strong>A second series.</strong> WINDFOR, taken from publications made the morning before, gives the same picture of growing megawatt misses (mean 728 MW in 2019, 1,685 MW in 2026; 99th percentile 2.8 GW and 6.5 GW).</li>
+<li><strong>Capacity.</strong> NESO’s capacity figure was clearly wrong on 2 days (for example 1,136 MW on 5 March 2022). On those days it is replaced by the median of the surrounding four days.</li>
+<li><strong>Joins.</strong> Forecasts and outturns are matched on settlement date and period, which handles clock changes. 151,859 half-hours of wind and 100,145 of demand are included.</li>
+</ul>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li><strong>One forecast for each half-hour.</strong> NESO revises its forecasts during the day. This page looks only at the day-ahead forecast, which sets reserve requirements and much of the market’s position, and not at the intraday forecasts the control room works from closer to real time.</li>
+<li><strong>The curtailment adjustment is approximate.</strong> Thermal constraint volume is daily, not half-hourly, and not all of it is wind. Results that depend on it are labelled as such.</li>
+<li><strong>Small and embedded generation is invisible.</strong> Wind and solar connected to local networks are not metered by NESO. Their errors sit inside the demand forecast, and the demand series starts only in April 2021.</li>
+<li><strong>Association, not cause.</strong> Windy days drive both forecast error and constraint cost. Comparing days with similar wind reduces that problem but doesn’t remove it.</li>
+<li><strong>Only part of the claim.</strong> The engineers also raised software, modelling, system inertia and staffing. Forecast error is the part open data can test.</li>
+</ul>
+</section>
+<section id="reproducing-this-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="reproducing-this-analysis">Reproducing this analysis</h2>
+<p>The repository is at <a href="https://github.com/daviddbird/quarto-blog">github.com/daviddbird/quarto-blog</a>. From the repository root:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># NESO forecasts, Elexon metered wind (FUELHH) and wind forecasts (WINDFOR)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.forecast_errors.fetch</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># NESO constraint costs and volumes (shared with the grid constraints project)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.grid_constraints.fetch <span class="at">--skip-elexon</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Joins and definitions are in <code>src/forecast_errors/tidy.py</code>, exploration is in <code>notebooks/forecast-errors-explore.ipynb</code>, and <code>src/forecast_errors/probe.py</code> documents the API checks used to choose the sources.</p>
+</section>
+<section id="next-steps" class="level2">
+<h2 class="anchored" data-anchor-id="next-steps">Next steps</h2>
+<ul>
+<li><strong>Solar.</strong> Elexon’s day-ahead solar forecasts didn’t return consistently for recent years when tested. A complete source would make it possible to separate solar from demand error directly.</li>
+<li><strong>Intraday forecasts.</strong> WINDFOR keeps every publication, so the same comparison could be made at four hours ahead and one hour ahead, closer to what the control room acts on.</li>
+<li><strong>Half-hourly curtailment.</strong> Elexon’s accepted bids by wind unit would replace the daily estimate with a half-hourly one.</li>
+<li><strong>Reserve.</strong> Compare the growth in tail misses with NESO’s published reserve requirements.</li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  const viewSource = window.document.getElementById('quarto-view-source') ||
+                     window.document.getElementById('quarto-code-tools-source');
+  if (viewSource) {
+    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+    viewSource.addEventListener("click", function(e) {
+      if (sourceUrl) {
+        // rstudio viewer pane
+        if (/\bcapabilities=\b/.test(window.location)) {
+          window.open(sourceUrl);
+        } else {
+          window.location.href = sourceUrl;
+        }
+      } else {
+        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+        modal.show();
+      }
+      return false;
+    });
+  }
+  function toggleCodeHandler(show) {
+    return function(e) {
+      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+      for (let i=0; i<detailsSrc.length; i++) {
+        const details = detailsSrc[i].parentElement;
+        if (show) {
+          details.open = true;
+        } else {
+          details.removeAttribute("open");
+        }
+      }
+      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+      const fromCls = show ? "hidden" : "unhidden";
+      const toCls = show ? "unhidden" : "hidden";
+      for (let i=0; i<cellCodeDivs.length; i++) {
+        const codeDiv = cellCodeDivs[i];
+        if (codeDiv.classList.contains(fromCls)) {
+          codeDiv.classList.remove(fromCls);
+          codeDiv.classList.add(toCls);
+        } 
+      }
+      return false;
+    }
+  }
+  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+  if (hideAllCode) {
+    hideAllCode.addEventListener("click", toggleCodeHandler(false));
+  }
+  const showAllCode = window.document.getElementById("quarto-show-all-code");
+  if (showAllCode) {
+    showAllCode.addEventListener("click", toggleCodeHandler(true));
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/davidbird\.org");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Is Britain's grid getting harder to forecast?"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">description:</span><span class="co"> "NESO's control room engineers say the gap between forecast and actual supply and demand is widening. Eight years of open forecast and outturn data show that the misses have grown by about 70% in megawatts while wind forecasting skill has barely moved. The system is getting bigger and harder to run: curtailment explains most of the recent over-forecasting of wind, and hidden rooftop solar is making demand harder to predict."</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> "2026-12-17"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">image:</span><span class="co"> cover.svg</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="an">open-graph:</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">  image: cover.png</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="an">twitter-card:</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">  image: cover.png</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> [electricity, energy, forecasting, public data]</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="an">jupyter:</span><span class="co"> python3</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.graph_objects <span class="im">as</span> go</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> HTML, display</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>_SRC <span class="op">=</span> <span class="bu">next</span>(p <span class="cf">for</span> p <span class="kw">in</span> [Path.cwd(), <span class="op">*</span>Path.cwd().parents] <span class="cf">if</span> (p <span class="op">/</span> <span class="st">"src"</span> <span class="op">/</span> <span class="st">"site_style.py"</span>).exists()) <span class="op">/</span> <span class="st">"src"</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>sys.path[:<span class="dv">0</span>] <span class="op">=</span> [<span class="bu">str</span>(_SRC.parent), <span class="bu">str</span>(_SRC)]</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> site_style  <span class="co"># noqa: E402  sets the site's Plotly template</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> site_style <span class="im">import</span> AMBER, BLUE, INK, LIGHT_BLUE, MUTED  <span class="co"># noqa: E402</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> src.forecast_errors <span class="im">import</span> tidy  <span class="co"># noqa: E402</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>wind <span class="op">=</span> tidy.wind_hh()</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>wf <span class="op">=</span> tidy.windfor_hh()</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>demand <span class="op">=</span> tidy.demand_hh()</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>net <span class="op">=</span> tidy.net_hh()</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>day <span class="op">=</span> tidy.daily()</span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>FIRST, LAST <span class="op">=</span> <span class="dv">2019</span>, <span class="dv">2026</span>          <span class="co"># first full year of wind forecasts; latest (partial) year</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>DEM_FIRST <span class="op">=</span> <span class="dv">2022</span>                  <span class="co"># first full year of half-hourly demand forecasts</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>last_day <span class="op">=</span> pd.Timestamp(wind[<span class="st">"sdate"</span>].<span class="bu">max</span>())</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show(df, <span class="op">**</span>kwargs):</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    display(HTML(df.to_html(border<span class="op">=</span><span class="dv">0</span>, classes<span class="op">=</span><span class="st">"table table-sm"</span>, <span class="op">**</span>kwargs)))</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mw(x):</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>x<span class="sc">:,.0f}</span><span class="ss"> MW"</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gw(x):</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>x <span class="op">/</span> <span class="dv">1000</span><span class="sc">:,.1f}</span><span class="ss"> GW"</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> summarise(df, by, err<span class="op">=</span><span class="st">"err"</span>, abs_err<span class="op">=</span><span class="st">"abs_err"</span>):</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> df.groupby(by)</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pd.DataFrame({</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>        <span class="st">"halfhours"</span>: g.size(),</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>        <span class="st">"bias"</span>: g[err].mean(),</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>        <span class="st">"mae"</span>: g[abs_err].mean(),</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>        <span class="st">"p99"</span>: g[abs_err].quantile(<span class="fl">0.99</span>),</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>        <span class="st">"over_1gw"</span>: g[abs_err].<span class="bu">apply</span>(<span class="kw">lambda</span> x: (x <span class="op">&gt;</span> <span class="dv">1000</span>).mean()),</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>        <span class="st">"over_2gw"</span>: g[abs_err].<span class="bu">apply</span>(<span class="kw">lambda</span> x: (x <span class="op">&gt;</span> <span class="dv">2000</span>).mean()),</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Wind: NESO day-ahead incentive forecast -----------------------------------</span></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>w_year <span class="op">=</span> summarise(wind, <span class="st">"year"</span>).join(wind.groupby(<span class="st">"year"</span>)[<span class="st">"capacity"</span>].mean())</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>w_year[<span class="st">"mae_pct"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> w_year[<span class="st">"mae"</span>] <span class="op">/</span> w_year[<span class="st">"capacity"</span>]</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>w_year[<span class="st">"p99_pct"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> w_year[<span class="st">"p99"</span>] <span class="op">/</span> w_year[<span class="st">"capacity"</span>]</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>wa, wb <span class="op">=</span> w_year.loc[FIRST], w_year.loc[LAST]</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Wind: WINDFOR, clean day-ahead publication (hourly) -----------------------</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>wf_year <span class="op">=</span> summarise(wf, <span class="st">"year"</span>).join(wf.groupby(<span class="st">"year"</span>)[<span class="st">"capacity"</span>].mean())</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>wf_year[<span class="st">"mae_pct"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> wf_year[<span class="st">"mae"</span>] <span class="op">/</span> wf_year[<span class="st">"capacity"</span>]</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>wfa, wfb <span class="op">=</span> wf_year.loc[FIRST], wf_year.loc[LAST]</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a>wf_early <span class="op">=</span> wf_year.loc[<span class="dv">2018</span>:<span class="dv">2021</span>, <span class="st">"mae_pct"</span>].mean()</span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>wf_late <span class="op">=</span> wf_year.loc[<span class="dv">2023</span>:<span class="dv">2026</span>, <span class="st">"mae_pct"</span>].mean()</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Bias and curtailment (days with NESO constraint data) ---------------------</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>dc <span class="op">=</span> day.dropna(subset<span class="op">=</span>[<span class="st">"thermal_volume"</span>])</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>bias <span class="op">=</span> dc.groupby(<span class="st">"year"</span>).agg(forecast<span class="op">=</span>(<span class="st">"forecast_mwh"</span>, <span class="st">"sum"</span>), outturn<span class="op">=</span>(<span class="st">"outturn_mwh"</span>, <span class="st">"sum"</span>),</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>                              curtailed<span class="op">=</span>(<span class="st">"curtailed_mwh"</span>, <span class="st">"sum"</span>))</span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>bias[<span class="st">"raw"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> (bias[<span class="st">"forecast"</span>] <span class="op">-</span> bias[<span class="st">"outturn"</span>]) <span class="op">/</span> bias[<span class="st">"outturn"</span>]</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>bias[<span class="st">"adjusted"</span>] <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> (bias[<span class="st">"forecast"</span>] <span class="op">-</span> bias[<span class="st">"outturn"</span>] <span class="op">-</span> bias[<span class="st">"curtailed"</span>]) <span class="op">/</span> (bias[<span class="st">"outturn"</span>] <span class="op">+</span> bias[<span class="st">"curtailed"</span>])</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>corr_curt <span class="op">=</span> dc.groupby(<span class="st">"year"</span>)[[<span class="st">"curtailed_mwh"</span>, <span class="st">"err_mwh"</span>]].corr().unstack().iloc[:, <span class="dv">1</span>]</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>first_over <span class="op">=</span> <span class="bu">int</span>(bias.index[bias[<span class="st">"raw"</span>] <span class="op">&gt;</span> <span class="dv">0</span>].<span class="bu">min</span>())</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>last_constraint_day <span class="op">=</span> pd.Timestamp(dc[<span class="st">"sdate"</span>].<span class="bu">max</span>())</span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Demand ------------------------------------------------------------------</span></span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>d_year <span class="op">=</span> summarise(demand, <span class="st">"year"</span>)</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>d_year[<span class="st">"mape"</span>] <span class="op">=</span> (<span class="dv">100</span> <span class="op">*</span> demand[<span class="st">"abs_err"</span>] <span class="op">/</span> demand[<span class="st">"outturn_triad"</span>]).groupby(demand[<span class="st">"year"</span>]).mean()</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>da_, db_ <span class="op">=</span> d_year.loc[DEM_FIRST], d_year.loc[LAST]</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a>era <span class="op">=</span> demand[demand[<span class="st">"year"</span>].isin([<span class="dv">2022</span>, <span class="dv">2023</span>, <span class="dv">2025</span>, <span class="dv">2026</span>]) <span class="op">&amp;</span> (demand[<span class="st">"sp"</span>] <span class="op">&lt;=</span> <span class="dv">48</span>)].assign(</span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a>    era<span class="op">=</span><span class="kw">lambda</span> x: np.where(x[<span class="st">"year"</span>] <span class="op">&lt;=</span> <span class="dv">2023</span>, <span class="ss">f"</span><span class="sc">{</span>DEM_FIRST<span class="sc">}</span><span class="ss">–23"</span>, <span class="st">"2025–26"</span>))</span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>tod <span class="op">=</span> era.groupby([<span class="st">"era"</span>, <span class="st">"sp"</span>])[<span class="st">"abs_err"</span>].mean().reset_index()</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>midday <span class="op">=</span> era[<span class="st">"sp"</span>].between(<span class="dv">21</span>, <span class="dv">32</span>)          <span class="co"># 10:00 to 16:00 local</span></span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>mid_change <span class="op">=</span> era[midday].groupby(<span class="st">"era"</span>)[<span class="st">"abs_err"</span>].mean()</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a>oth_change <span class="op">=</span> era[<span class="op">~</span>midday].groupby(<span class="st">"era"</span>)[<span class="st">"abs_err"</span>].mean()</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>d_season <span class="op">=</span> demand[demand[<span class="st">"year"</span>] <span class="op">==</span> LAST].groupby(<span class="st">"winter"</span>)[<span class="st">"abs_err"</span>].mean()</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Net shortfall -------------------------------------------------------------</span></span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> net.merge(day[[<span class="st">"sdate"</span>, <span class="st">"curtailed_mwh"</span>]], on<span class="op">=</span><span class="st">"sdate"</span>, how<span class="op">=</span><span class="st">"left"</span>).assign(abs_short<span class="op">=</span><span class="kw">lambda</span> x: x[<span class="st">"shortfall"</span>].<span class="bu">abs</span>())</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>n_year <span class="op">=</span> summarise(n, <span class="st">"year"</span>, err<span class="op">=</span><span class="st">"shortfall"</span>, abs_err<span class="op">=</span><span class="st">"abs_short"</span>)</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>n_year[<span class="st">"short_p99"</span>] <span class="op">=</span> n.groupby(<span class="st">"year"</span>)[<span class="st">"shortfall"</span>].quantile(<span class="fl">0.99</span>)</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>n_year[<span class="st">"long_p99"</span>] <span class="op">=</span> <span class="op">-</span>n.groupby(<span class="st">"year"</span>)[<span class="st">"shortfall"</span>].quantile(<span class="fl">0.01</span>)</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>n_year[<span class="st">"corr"</span>] <span class="op">=</span> n.groupby(<span class="st">"year"</span>)[[<span class="st">"wind_err"</span>, <span class="st">"demand_err"</span>]].corr().unstack().iloc[:, <span class="dv">1</span>]</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>low_cut <span class="op">=</span> n[<span class="st">"curtailed_mwh"</span>].quantile(<span class="fl">0.25</span>)</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>low <span class="op">=</span> n[n[<span class="st">"curtailed_mwh"</span>] <span class="op">&lt;</span> low_cut]</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a>low_year <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a>    <span class="st">"days"</span>: low.groupby(<span class="st">"year"</span>)[<span class="st">"sdate"</span>].nunique(),</span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>    <span class="st">"short_p99"</span>: low.groupby(<span class="st">"year"</span>)[<span class="st">"shortfall"</span>].quantile(<span class="fl">0.99</span>),</span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>    <span class="st">"long_p99"</span>: <span class="op">-</span>low.groupby(<span class="st">"year"</span>)[<span class="st">"shortfall"</span>].quantile(<span class="fl">0.01</span>),</span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a>    <span class="st">"over_2gw"</span>: low.groupby(<span class="st">"year"</span>)[<span class="st">"abs_short"</span>].<span class="bu">apply</span>(<span class="kw">lambda</span> x: (x <span class="op">&gt;</span> <span class="dv">2000</span>).mean()),</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>na, nb <span class="op">=</span> n_year.loc[DEM_FIRST], n_year.loc[LAST]</span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Seasons and peak ------------------------------------------------------------</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>w_recent <span class="op">=</span> wind[wind[<span class="st">"year"</span>] <span class="op">&gt;=</span> <span class="dv">2024</span>]</span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>season <span class="op">=</span> w_recent.groupby(<span class="st">"winter"</span>)[<span class="st">"abs_err"</span>].agg([<span class="st">"mean"</span>, <span class="kw">lambda</span> x: x.quantile(<span class="fl">0.99</span>)])</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>season.columns <span class="op">=</span> [<span class="st">"mae"</span>, <span class="st">"p99"</span>]</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>pk <span class="op">=</span> w_recent.groupby(<span class="st">"peak"</span>)[<span class="st">"abs_err"</span>].mean()</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Constraint costs ------------------------------------------------------------</span></span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>dc <span class="op">=</span> dc.assign(adj_err_mw<span class="op">=</span>dc[<span class="st">"err_adj_mwh"</span>].<span class="bu">abs</span>() <span class="op">/</span> (dc[<span class="st">"periods"</span>] <span class="op">*</span> <span class="fl">0.5</span>))</span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>dc[<span class="st">"wind_band"</span>] <span class="op">=</span> pd.qcut(dc[<span class="st">"outturn_adj_mwh"</span>], <span class="dv">5</span>, labels<span class="op">=</span>[<span class="st">"Very low"</span>, <span class="st">"Low"</span>, <span class="st">"Middle"</span>, <span class="st">"High"</span>, <span class="st">"Very high"</span>])</span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>dc[<span class="st">"err_band"</span>] <span class="op">=</span> dc.groupby(<span class="st">"wind_band"</span>, observed<span class="op">=</span><span class="va">True</span>)[<span class="st">"adj_err_mw"</span>].transform(</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>    <span class="kw">lambda</span> x: pd.qcut(x, <span class="dv">3</span>, labels<span class="op">=</span>[<span class="st">"Smallest third"</span>, <span class="st">"Middle third"</span>, <span class="st">"Largest third"</span>]).astype(<span class="bu">str</span>))</span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>cost_tbl <span class="op">=</span> (dc.groupby([<span class="st">"wind_band"</span>, <span class="st">"err_band"</span>], observed<span class="op">=</span><span class="va">True</span>)[<span class="st">"thermal_cost"</span>].median() <span class="op">/</span> <span class="fl">1e6</span>).unstack()</span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a>cost_tbl <span class="op">=</span> cost_tbl[[<span class="st">"Smallest third"</span>, <span class="st">"Middle third"</span>, <span class="st">"Largest third"</span>]]</span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a>rank_corr <span class="op">=</span> dc.groupby(<span class="st">"wind_band"</span>, observed<span class="op">=</span><span class="va">True</span>).<span class="bu">apply</span>(</span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>    <span class="kw">lambda</span> x: x[<span class="st">"adj_err_mw"</span>].rank().corr(x[<span class="st">"thermal_cost"</span>].rank()))</span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>rank_corr_raw <span class="op">=</span> dc.groupby(<span class="st">"wind_band"</span>, observed<span class="op">=</span><span class="va">True</span>).<span class="bu">apply</span>(</span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>    <span class="kw">lambda</span> x: x[<span class="st">"wind_mae"</span>].rank().corr(x[<span class="st">"thermal_cost"</span>].rank()))</span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>wind_vs_cost <span class="op">=</span> dc[<span class="st">"outturn_adj_mwh"</span>].rank().corr(dc[<span class="st">"thermal_cost"</span>].rank())</span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a><span class="co"># --- Checks ------------------------------------------------------------------</span></span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a>ape_triad <span class="op">=</span> <span class="dv">100</span> <span class="op">*</span> (demand[<span class="st">"forecast"</span>] <span class="op">-</span> demand[<span class="st">"outturn_triad"</span>]).<span class="bu">abs</span>() <span class="op">/</span> demand[<span class="st">"outturn_triad"</span>]</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>ape_match <span class="op">=</span> ((ape_triad <span class="op">-</span> demand[<span class="st">"ape_neso"</span>]).<span class="bu">abs</span>() <span class="op">&lt;</span> <span class="fl">0.05</span>).mean()</span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a>abs_match <span class="op">=</span> (demand[<span class="st">"abs_err"</span>] <span class="op">==</span> demand[<span class="st">"abs_err_neso"</span>]).mean()</span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> wf.dropna(subset<span class="op">=</span>[<span class="st">"neso_forecast"</span>]).assign(</span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a>    neso_abs<span class="op">=</span><span class="kw">lambda</span> x: (x[<span class="st">"neso_forecast"</span>] <span class="op">-</span> x[<span class="st">"outturn"</span>]).<span class="bu">abs</span>(),</span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a>    month<span class="op">=</span><span class="kw">lambda</span> x: pd.to_datetime(x[<span class="st">"sdate"</span>]).dt.to_period(<span class="st">"M"</span>))</span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a>k <span class="op">=</span> k[k[<span class="st">"year"</span>].isin([<span class="dv">2025</span>, <span class="dv">2026</span>])]</span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a>mixed <span class="op">=</span> k.groupby(<span class="st">"month"</span>)[<span class="st">"neso_ts_late"</span>].transform(<span class="kw">lambda</span> s: <span class="dv">0</span> <span class="op">&lt;</span> s.mean() <span class="op">&lt;</span> <span class="dv">1</span>)</span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a>vint <span class="op">=</span> k[mixed].groupby(<span class="st">"neso_ts_late"</span>).agg(hours<span class="op">=</span>(<span class="st">"abs_err"</span>, <span class="st">"size"</span>), neso<span class="op">=</span>(<span class="st">"neso_abs"</span>, <span class="st">"mean"</span>), windfor<span class="op">=</span>(<span class="st">"abs_err"</span>, <span class="st">"mean"</span>))</span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>vint[<span class="st">"ratio"</span>] <span class="op">=</span> vint[<span class="st">"neso"</span>] <span class="op">/</span> vint[<span class="st">"windfor"</span>]</span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a>late_share <span class="op">=</span> (wind[<span class="st">"lead_hours"</span>] <span class="op">&lt;</span> <span class="dv">0</span>).groupby(wind[<span class="st">"year"</span>]).mean()</span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>n_fixed_days <span class="op">=</span> wind.loc[wind[<span class="st">"capacity_fixed"</span>], <span class="st">"sdate"</span>].nunique()</span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a><span class="co"># Load Plotly's JavaScript once, outside any figure, so it isn't counted as a subfigure</span></span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plotly.offline <span class="im">import</span> init_notebook_mode</span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a>init_notebook_mode(connected<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary</span></span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""</span></span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- NESO's day-ahead wind forecast missed by an average of **</span><span class="sc">{</span>mw(wb.mae)<span class="sc">}</span><span class="ss">** in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">, against </span><span class="sc">{</span>mw(wa.mae)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>FIRST<span class="sc">}</span><span class="ss">. The largest 1% of misses were above **</span><span class="sc">{</span>gw(wb.p99)<span class="sc">}</span><span class="ss">**, against </span><span class="sc">{</span>gw(wa.p99)<span class="sc">}</span><span class="ss">. Misses of more than 2 GW went from </span><span class="sc">{</span>wa<span class="sc">.</span>over_2gw<span class="sc">:.0%}</span><span class="ss"> of half-hours to </span><span class="sc">{</span>wb<span class="sc">.</span>over_2gw<span class="sc">:.0%}</span><span class="ss">.</span></span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- Most of that growth comes from the size of the wind fleet, which rose from </span><span class="sc">{</span>gw(wa.capacity)<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>gw(wb.capacity)<span class="sc">}</span><span class="ss">. Measured against capacity, the average miss was </span><span class="sc">{</span>wa<span class="sc">.</span>mae_pct<span class="sc">:.1f}</span><span class="ss">% in </span><span class="sc">{</span>FIRST<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>wb<span class="sc">.</span>mae_pct<span class="sc">:.1f}</span><span class="ss">% in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">. A second, cleaner day-ahead series published on Elexon's BMRS suggests a modest slip, from about </span><span class="sc">{</span>wf_early<span class="sc">:.1f}</span><span class="ss">% to </span><span class="sc">{</span>wf_late<span class="sc">:.1f}</span><span class="ss">%.</span></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- Since </span><span class="sc">{</span>first_over<span class="sc">}</span><span class="ss"> the wind forecast has been too *high* overall, by </span><span class="sc">{</span>bias<span class="sc">.</span>loc[LAST, <span class="st">'raw'</span>]<span class="sc">:.0f}</span><span class="ss">% in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">. That is mostly curtailment: wind farms paid to switch off behind network bottlenecks don't appear in metered output. Adding the curtailed volume back, the forecast has been too low in every year, by </span><span class="sc">{</span><span class="op">-</span>bias<span class="sc">.</span>loc[LAST, <span class="st">'adjusted'</span>]<span class="sc">:.0f}</span><span class="ss">% in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">.</span></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- Demand forecasts have got worse more recently: the mean error rose from </span><span class="sc">{</span>mw(da_.mae)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>DEM_FIRST<span class="sc">}</span><span class="ss"> to **</span><span class="sc">{</span>mw(db_.mae)<span class="sc">}</span><span class="ss">** in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">, and the absolute percentage error from </span><span class="sc">{</span>da_<span class="sc">.</span>mape<span class="sc">:.2f}</span><span class="ss">% to </span><span class="sc">{</span>db_<span class="sc">.</span>mape<span class="sc">:.2f}</span><span class="ss">%. The growth is mostly in the middle of the day, when rooftop solar is hidden inside demand.</span></span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- Taking wind and demand together, the largest 1% of combined misses grew from </span><span class="sc">{</span>gw(na.p99)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>DEM_FIRST<span class="sc">}</span><span class="ss"> to **</span><span class="sc">{</span>gw(nb.p99)<span class="sc">}</span><span class="ss">** in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">. The control room is covering bigger gaps.</span></span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a><span class="ss">- Days with bigger (curtailment-adjusted) wind forecast errors had somewhat higher constraint costs at the same level of wind, but the link is weak. How much wind there is matters far more.</span></span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a><span class="ss">- **What it adds up to.** Britain isn't suddenly getting worse at forecasting wind. The system it is forecasting is getting bigger and harder to run. A larger wind fleet means bigger misses in megawatts at the same skill. Network bottlenecks mean wind that was forecast correctly is switched off and shows up as error. Rooftop solar that NESO can't see makes demand harder to predict, and that is the one place forecasts have clearly got worse. The engineers are right that the gaps are widening. The causes are mostly structural.</span></span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>)</span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a><span class="fu">## The question</span></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>On 14 December 2026 The Times reported that control room engineers at the National Energy System Operator (NESO) had told its board the grid <span class="co">[</span><span class="ot">could become impossible to operate by the end of 2027</span><span class="co">](https://www.montelnews.com/news/uk-grid-risks-becoming-unmanageable-by-end-2027-engineers-warn/3528955)</span> without significant changes. One of their concerns was forecasting: the gap between what is forecast the day before and what actually happens is, they said, getting wider. The government said it had no record of the warning.</span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>Forecast error matters because the control room has to hold enough reserve, and take enough balancing actions, to cover whatever the day-ahead picture got wrong. This page tests the forecasting part of the claim with open data:</span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Are day-ahead forecast errors for wind and demand getting larger?</span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Is that because forecasting has got worse, or because there's more wind to forecast?</span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Are errors worse in winter or at the evening peak?</span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>How do they relate to the cost of managing network constraints?</span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a>It doesn't test the engineers' other concerns, such as software, system inertia or staffing. The <span class="co">[</span><span class="ot">previous project</span><span class="co">](../grid-constraints/)</span> looked at one day of those constraint costs at the Scottish border.</span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a><span class="fu">## Data</span></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a>All the data is open and was retrieved on 17 December 2026.</span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a><span class="fu">### Sources and licences</span></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**NESO Data Portal** (<span class="co">[</span><span class="ot">neso.energy/data-portal</span><span class="co">](https://www.neso.energy/data-portal)</span>), NESO Open Data Licence:</span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>*Historic day-ahead wind forecasts*: NESO's national day-ahead wind forecast for each half-hour from April 2018, with the transmission-connected wind capacity it covers.</span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>*Day-ahead half-hourly demand forecast performance*: the day-ahead national demand forecast for each half-hour from April 2021, with outturn and NESO's own error measures.</span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>*Constraint breakdown*: daily constraint costs and volumes, reused from the <span class="co">[</span><span class="ot">grid constraints project</span><span class="co">](../grid-constraints/)</span>.</span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Elexon Insights Solution API** (<span class="co">[</span><span class="ot">data.elexon.co.uk</span><span class="co">](https://developer.data.elexon.co.uk)</span>): metered wind generation by half-hour (FUELHH) and every publication of the national wind forecast (WINDFOR). Contains BMRS data © Elexon Limited copyright and database right.</span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a><span class="fu">### Definitions and data notes</span></span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""</span></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Error** is forecast minus outturn, so a positive error means the forecast was too high. The *mean absolute error* averages the size of the misses, ignoring direction. The *99th percentile* is the size of miss exceeded in only 1% of half-hours: these tail misses are what reserve has to cover.</span></span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Day-ahead.** NESO's wind forecast is its incentive forecast, made around 09:00 the day before. Its demand forecast is also published the morning before. WINDFOR is the wind forecast published on Elexon's BMRS. This page takes the latest publication made between 07:00 and 12:00 UTC on the day before, which gives an hourly series with a known publication time.</span></span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Wind outturn** is metered wind from Elexon (FUELHH), the same transmission-connected wind farms the forecast covers. Smaller wind farms connected to local networks aren't in either. They show up as lower demand instead.</span></span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Curtailment.** When the network can't carry the power, NESO pays generators to turn down, mostly Scottish wind. Metered output is then lower than the wind farms could have produced, so the forecast looks too high. NESO's daily *thermal constraint volume* is used as an estimate of the curtailed energy. It's an upper bound for wind, since some of that volume is other generation. NESO data on this was available up to </span><span class="sc">{</span>last_constraint_day<span class="sc">:</span><span class="op">%-</span>d <span class="op">%</span>B <span class="op">%</span>Y<span class="sc">}</span><span class="ss">.</span></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Demand** is national demand, as NESO defines it. In TRIAD season (November to February), some large users cut demand at expected peaks to avoid charges. NESO measures its error against demand with that avoidance added back, and this page does the same.</span></span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Combined miss** = (demand outturn − demand forecast) + (wind forecast − wind outturn). Positive means the system was shorter than planned the day before.</span></span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Years** are calendar years. Wind starts in April 2018 and demand in April 2021, and </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss"> runs to </span><span class="sc">{</span>last_day<span class="sc">:</span><span class="op">%-</span>d <span class="op">%</span>B<span class="sc">}</span><span class="ss">. Headline comparisons use </span><span class="sc">{</span>FIRST<span class="sc">}</span><span class="ss"> for wind and </span><span class="sc">{</span>DEM_FIRST<span class="sc">}</span><span class="ss"> for demand, the first full years.</span></span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>)</span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results</span></span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a><span class="fu">### Wind: much bigger misses in megawatts</span></span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-wind-mw</span></span>
+<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "NESO day-ahead wind forecast error by year: mean absolute error and the 99th percentile, MW, with transmission-connected wind capacity. 2018 starts in April; 2026 ends in mid-December."</span></span>
+<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> w_year.reset_index()</span>
+<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> go.Figure()</span>
+<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a>fig.add_bar(x<span class="op">=</span>y[<span class="st">"year"</span>], y<span class="op">=</span>y[<span class="st">"capacity"</span>], name<span class="op">=</span><span class="st">"Wind capacity"</span>, marker_color<span class="op">=</span><span class="st">"#e3e8ef"</span>)</span>
+<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a>fig.add_scatter(x<span class="op">=</span>y[<span class="st">"year"</span>], y<span class="op">=</span>y[<span class="st">"p99"</span>], name<span class="op">=</span><span class="st">"99th percentile miss"</span>, mode<span class="op">=</span><span class="st">"lines+markers"</span>, line<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span>AMBER, width<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a>fig.add_scatter(x<span class="op">=</span>y[<span class="st">"year"</span>], y<span class="op">=</span>y[<span class="st">"mae"</span>], name<span class="op">=</span><span class="st">"Mean miss"</span>, mode<span class="op">=</span><span class="st">"lines+markers"</span>, line<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span>BLUE, width<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a>fig.update_layout(yaxis_title<span class="op">=</span><span class="st">"MW"</span>, legend<span class="op">=</span><span class="bu">dict</span>(orientation<span class="op">=</span><span class="st">"h"</span>, y<span class="op">=-</span><span class="fl">0.15</span>), margin<span class="op">=</span><span class="bu">dict</span>(t<span class="op">=</span><span class="dv">20</span>))</span>
+<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a>fig.show()</span>
+<span id="cb2-239"><a href="#cb2-239" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-240"><a href="#cb2-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-243"><a href="#cb2-243" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-244"><a href="#cb2-244" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-245"><a href="#cb2-245" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""Between </span><span class="sc">{</span>FIRST<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss"> the mean miss grew by </span><span class="sc">{</span>wb<span class="sc">.</span>mae <span class="op">/</span> wa<span class="sc">.</span>mae <span class="op">-</span> <span class="dv">1</span><span class="sc">:.0%}</span><span class="ss"> and the 99th percentile by </span><span class="sc">{</span>wb<span class="sc">.</span>p99 <span class="op">/</span> wa<span class="sc">.</span>p99 <span class="op">-</span> <span class="dv">1</span><span class="sc">:.0%}</span><span class="ss">. Half-hours with a miss of more than 1 GW went from </span><span class="sc">{</span>wa<span class="sc">.</span>over_1gw<span class="sc">:.0%}</span><span class="ss"> to </span><span class="sc">{</span>wb<span class="sc">.</span>over_1gw<span class="sc">:.0%}</span><span class="ss">. The step up came in 2022 and has not reversed."""</span>)</span>
+<span id="cb2-246"><a href="#cb2-246" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-247"><a href="#cb2-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-248"><a href="#cb2-248" aria-hidden="true" tabindex="-1"></a><span class="fu">### ...but not relative to the size of the fleet</span></span>
+<span id="cb2-249"><a href="#cb2-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-252"><a href="#cb2-252" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-253"><a href="#cb2-253" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-wind-pct</span></span>
+<span id="cb2-254"><a href="#cb2-254" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Mean absolute day-ahead wind forecast error as a percentage of transmission-connected wind capacity: NESO's incentive forecast (half-hourly) and the WINDFOR forecast published the morning before (hourly)."</span></span>
+<span id="cb2-255"><a href="#cb2-255" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> pd.DataFrame({<span class="st">"NESO incentive forecast"</span>: w_year[<span class="st">"mae_pct"</span>], <span class="st">"WINDFOR, day before"</span>: wf_year[<span class="st">"mae_pct"</span>]}).reset_index()</span>
+<span id="cb2-256"><a href="#cb2-256" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.line(c, x<span class="op">=</span><span class="st">"year"</span>, y<span class="op">=</span>[<span class="st">"NESO incentive forecast"</span>, <span class="st">"WINDFOR, day before"</span>], markers<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb2-257"><a href="#cb2-257" aria-hidden="true" tabindex="-1"></a>              color_discrete_sequence<span class="op">=</span>[BLUE, AMBER], labels<span class="op">=</span>{<span class="st">"year"</span>: <span class="st">""</span>, <span class="st">"value"</span>: <span class="st">"</span><span class="sc">% o</span><span class="st">f capacity"</span>, <span class="st">"variable"</span>: <span class="st">""</span>})</span>
+<span id="cb2-258"><a href="#cb2-258" aria-hidden="true" tabindex="-1"></a>fig.update_yaxes(rangemode<span class="op">=</span><span class="st">"tozero"</span>)</span>
+<span id="cb2-259"><a href="#cb2-259" aria-hidden="true" tabindex="-1"></a>fig.update_layout(legend<span class="op">=</span><span class="bu">dict</span>(orientation<span class="op">=</span><span class="st">"h"</span>, y<span class="op">=-</span><span class="fl">0.15</span>), margin<span class="op">=</span><span class="bu">dict</span>(t<span class="op">=</span><span class="dv">20</span>))</span>
+<span id="cb2-260"><a href="#cb2-260" aria-hidden="true" tabindex="-1"></a>fig.show()</span>
+<span id="cb2-261"><a href="#cb2-261" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-262"><a href="#cb2-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-265"><a href="#cb2-265" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-266"><a href="#cb2-266" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-267"><a href="#cb2-267" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""Wind capacity grew by </span><span class="sc">{</span>wb<span class="sc">.</span>capacity <span class="op">/</span> wa<span class="sc">.</span>capacity <span class="op">-</span> <span class="dv">1</span><span class="sc">:.0%}</span><span class="ss"> over the same period, so bigger misses in MW are what you'd expect even if forecasting were no worse. As a share of capacity, NESO's forecast error was </span><span class="sc">{</span>wa<span class="sc">.</span>mae_pct<span class="sc">:.1f}</span><span class="ss">% in </span><span class="sc">{</span>FIRST<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>wb<span class="sc">.</span>mae_pct<span class="sc">:.1f}</span><span class="ss">% in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">. It peaked at </span><span class="sc">{</span>w_year[<span class="st">'mae_pct'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.1f}</span><span class="ss">% in </span><span class="sc">{</span><span class="bu">int</span>(w_year[<span class="st">'mae_pct'</span>].idxmax())<span class="sc">}</span><span class="ss">, a year when it was consistently too low.</span></span>
+<span id="cb2-268"><a href="#cb2-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-269"><a href="#cb2-269" aria-hidden="true" tabindex="-1"></a><span class="ss">The WINDFOR series tells a slightly less comfortable story: about </span><span class="sc">{</span>wf_early<span class="sc">:.1f}</span><span class="ss">% of capacity in 2018–21 and </span><span class="sc">{</span>wf_late<span class="sc">:.1f}</span><span class="ss">% in 2023–26. The two series are not identical (WINDFOR runs several hundred MW higher), but both say the same thing about megawatts, and neither shows forecasting skill collapsing."""</span>)</span>
+<span id="cb2-270"><a href="#cb2-270" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-271"><a href="#cb2-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-272"><a href="#cb2-272" aria-hidden="true" tabindex="-1"></a><span class="fu">### Over-forecasting is mostly curtailment</span></span>
+<span id="cb2-273"><a href="#cb2-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-276"><a href="#cb2-276" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-277"><a href="#cb2-277" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-bias</span></span>
+<span id="cb2-278"><a href="#cb2-278" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Day-ahead wind forecast bias by year, % of outturn: against metered output, and against metered output plus energy turned down for thermal constraints (an upper-bound estimate of curtailment)."</span></span>
+<span id="cb2-279"><a href="#cb2-279" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> bias[[<span class="st">"raw"</span>, <span class="st">"adjusted"</span>]].rename(columns<span class="op">=</span>{<span class="st">"raw"</span>: <span class="st">"Against metered output"</span>, <span class="st">"adjusted"</span>: <span class="st">"With curtailment added back"</span>}).reset_index()</span>
+<span id="cb2-280"><a href="#cb2-280" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.bar(b, x<span class="op">=</span><span class="st">"year"</span>, y<span class="op">=</span>[<span class="st">"Against metered output"</span>, <span class="st">"With curtailment added back"</span>], barmode<span class="op">=</span><span class="st">"group"</span>,</span>
+<span id="cb2-281"><a href="#cb2-281" aria-hidden="true" tabindex="-1"></a>             color_discrete_sequence<span class="op">=</span>[AMBER, BLUE], labels<span class="op">=</span>{<span class="st">"year"</span>: <span class="st">""</span>, <span class="st">"value"</span>: <span class="st">"</span><span class="sc">% o</span><span class="st">f outturn"</span>, <span class="st">"variable"</span>: <span class="st">""</span>})</span>
+<span id="cb2-282"><a href="#cb2-282" aria-hidden="true" tabindex="-1"></a>fig.update_layout(legend<span class="op">=</span><span class="bu">dict</span>(orientation<span class="op">=</span><span class="st">"h"</span>, y<span class="op">=-</span><span class="fl">0.15</span>), margin<span class="op">=</span><span class="bu">dict</span>(t<span class="op">=</span><span class="dv">20</span>))</span>
+<span id="cb2-283"><a href="#cb2-283" aria-hidden="true" tabindex="-1"></a>fig.show()</span>
+<span id="cb2-284"><a href="#cb2-284" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-285"><a href="#cb2-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-288"><a href="#cb2-288" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-289"><a href="#cb2-289" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-290"><a href="#cb2-290" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""Until </span><span class="sc">{</span>first_over <span class="op">-</span> <span class="dv">1</span><span class="sc">}</span><span class="ss"> the forecast was usually too low. From </span><span class="sc">{</span>first_over<span class="sc">}</span><span class="ss"> it has been too high, by </span><span class="sc">{</span>bias<span class="sc">.</span>loc[LAST, <span class="st">'raw'</span>]<span class="sc">:.0f}</span><span class="ss">% of metered output in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">. Over the same years, curtailment grew from </span><span class="sc">{</span>bias<span class="sc">.</span>loc[FIRST, <span class="st">'curtailed'</span>] <span class="op">/</span> <span class="fl">1e6</span><span class="sc">:.1f}</span><span class="ss"> TWh to </span><span class="sc">{</span>bias<span class="sc">.</span>loc[LAST, <span class="st">'curtailed'</span>] <span class="op">/</span> <span class="fl">1e6</span><span class="sc">:.1f}</span><span class="ss"> TWh. The day-to-day link between curtailment and over-forecasting tightened too: the correlation was </span><span class="sc">{</span>corr_curt<span class="sc">.</span>loc[FIRST]<span class="sc">:.2f}</span><span class="ss"> in </span><span class="sc">{</span>FIRST<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>corr_curt<span class="sc">.</span>loc[LAST]<span class="sc">:.2f}</span><span class="ss"> in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">.</span></span>
+<span id="cb2-291"><a href="#cb2-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-292"><a href="#cb2-292" aria-hidden="true" tabindex="-1"></a><span class="ss">With the curtailed energy added back, the forecast was too low in every year: by </span><span class="sc">{</span><span class="op">-</span>bias<span class="sc">.</span>loc[FIRST:<span class="dv">2023</span>, <span class="st">'adjusted'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.0f}</span><span class="ss">–</span><span class="sc">{</span><span class="op">-</span>bias<span class="sc">.</span>loc[FIRST:<span class="dv">2023</span>, <span class="st">'adjusted'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.0f}</span><span class="ss">% from </span><span class="sc">{</span>FIRST<span class="sc">}</span><span class="ss"> to 2023, and </span><span class="sc">{</span><span class="op">-</span>bias<span class="sc">.</span>loc[<span class="dv">2024</span>:, <span class="st">'adjusted'</span>]<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.0f}</span><span class="ss">–</span><span class="sc">{</span><span class="op">-</span>bias<span class="sc">.</span>loc[<span class="dv">2024</span>:, <span class="st">'adjusted'</span>]<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.0f}</span><span class="ss">% since 2024. Because the adjustment is an upper bound, the true bias lies between the two bars. So much of the "error" in recent years is wind that was forecast correctly and then switched off. That still matters to the control room, but it's a network problem rather than a forecasting one."""</span>)</span>
+<span id="cb2-293"><a href="#cb2-293" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-294"><a href="#cb2-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-295"><a href="#cb2-295" aria-hidden="true" tabindex="-1"></a><span class="fu">### Demand: getting worse, mostly in the middle of the day</span></span>
+<span id="cb2-296"><a href="#cb2-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-299"><a href="#cb2-299" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-300"><a href="#cb2-300" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-demand-tod</span></span>
+<span id="cb2-301"><a href="#cb2-301" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Mean absolute day-ahead demand forecast error by half-hour of the day (local time), 2022–23 against 2025–26, MW."</span></span>
+<span id="cb2-302"><a href="#cb2-302" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> tod.assign(time<span class="op">=</span><span class="kw">lambda</span> x: pd.to_datetime((x[<span class="st">"sp"</span>] <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">30</span>, unit<span class="op">=</span><span class="st">"m"</span>).dt.strftime(<span class="st">"%H:%M"</span>))</span>
+<span id="cb2-303"><a href="#cb2-303" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.line(t, x<span class="op">=</span><span class="st">"time"</span>, y<span class="op">=</span><span class="st">"abs_err"</span>, color<span class="op">=</span><span class="st">"era"</span>, color_discrete_sequence<span class="op">=</span>[MUTED, AMBER],</span>
+<span id="cb2-304"><a href="#cb2-304" aria-hidden="true" tabindex="-1"></a>              labels<span class="op">=</span>{<span class="st">"time"</span>: <span class="st">""</span>, <span class="st">"abs_err"</span>: <span class="st">"MW"</span>, <span class="st">"era"</span>: <span class="st">""</span>})</span>
+<span id="cb2-305"><a href="#cb2-305" aria-hidden="true" tabindex="-1"></a>fig.update_xaxes(tickvals<span class="op">=</span>[<span class="ss">f"</span><span class="sc">{</span>h<span class="sc">:02d}</span><span class="ss">:00"</span> <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">0</span>, <span class="dv">24</span>, <span class="dv">3</span>)])</span>
+<span id="cb2-306"><a href="#cb2-306" aria-hidden="true" tabindex="-1"></a>fig.update_layout(legend<span class="op">=</span><span class="bu">dict</span>(orientation<span class="op">=</span><span class="st">"h"</span>, y<span class="op">=-</span><span class="fl">0.15</span>), margin<span class="op">=</span><span class="bu">dict</span>(t<span class="op">=</span><span class="dv">20</span>))</span>
+<span id="cb2-307"><a href="#cb2-307" aria-hidden="true" tabindex="-1"></a>fig.show()</span>
+<span id="cb2-308"><a href="#cb2-308" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-309"><a href="#cb2-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-312"><a href="#cb2-312" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-313"><a href="#cb2-313" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-314"><a href="#cb2-314" aria-hidden="true" tabindex="-1"></a>ea, eb <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>DEM_FIRST<span class="sc">}</span><span class="ss">–23"</span>, <span class="st">"2025–26"</span></span>
+<span id="cb2-315"><a href="#cb2-315" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""The demand forecast is less accurate than it was. Its mean error was </span><span class="sc">{</span>mw(da_.mae)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>DEM_FIRST<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>mw(db_.mae)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">, and its largest 1% of misses rose from </span><span class="sc">{</span>gw(da_.p99)<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>gw(db_.p99)<span class="sc">}</span><span class="ss">. Most of the change is in the last two years.</span></span>
+<span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a><span class="ss">Between 10:00 and 16:00, the mean error rose from </span><span class="sc">{</span>mw(mid_change[ea])<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>ea<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>mw(mid_change[eb])<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>eb<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>mid_change[eb] <span class="op">/</span> mid_change[ea] <span class="op">-</span> <span class="dv">1</span><span class="sc">:+.0%}</span><span class="ss">). At other times of day it went from </span><span class="sc">{</span>mw(oth_change[ea])<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>mw(oth_change[eb])<span class="sc">}</span><span class="ss"> (</span><span class="sc">{</span>oth_change[eb] <span class="op">/</span> oth_change[ea] <span class="op">-</span> <span class="dv">1</span><span class="sc">:+.0%}</span><span class="ss">). In </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss"> the error was larger outside winter (</span><span class="sc">{</span>mw(d_season[<span class="va">False</span>])<span class="sc">}</span><span class="ss">) than in winter (</span><span class="sc">{</span>mw(d_season[<span class="va">True</span>])<span class="sc">}</span><span class="ss">). That pattern fits rooftop and other small solar: NESO doesn't see it directly, so it shows up as lower demand, and forecasting demand means forecasting the sunshine too."""</span>)</span>
+<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-319"><a href="#cb2-319" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-320"><a href="#cb2-320" aria-hidden="true" tabindex="-1"></a><span class="fu">### Wind and demand together</span></span>
+<span id="cb2-321"><a href="#cb2-321" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-324"><a href="#cb2-324" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-325"><a href="#cb2-325" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-net</span></span>
+<span id="cb2-326"><a href="#cb2-326" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Combined day-ahead miss (wind plus demand), MW. Short side: system shorter than planned; long side: longer than planned. 2021 starts in April."</span></span>
+<span id="cb2-327"><a href="#cb2-327" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> n_year[[<span class="st">"mae"</span>, <span class="st">"p99"</span>, <span class="st">"short_p99"</span>, <span class="st">"long_p99"</span>, <span class="st">"over_2gw"</span>, <span class="st">"corr"</span>]].copy()</span>
+<span id="cb2-328"><a href="#cb2-328" aria-hidden="true" tabindex="-1"></a>t.columns <span class="op">=</span> [<span class="st">"Mean miss"</span>, <span class="st">"99th percentile"</span>, <span class="st">"99th percentile, short"</span>, <span class="st">"99th percentile, long"</span>, <span class="st">"Share over 2 GW"</span>, <span class="st">"Wind–demand error correlation"</span>]</span>
+<span id="cb2-329"><a href="#cb2-329" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> col <span class="kw">in</span> t.columns[:<span class="dv">4</span>]:</span>
+<span id="cb2-330"><a href="#cb2-330" aria-hidden="true" tabindex="-1"></a>    t[col] <span class="op">=</span> t[col].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:,.0f}</span><span class="st">"</span>.<span class="bu">format</span>)</span>
+<span id="cb2-331"><a href="#cb2-331" aria-hidden="true" tabindex="-1"></a>t[<span class="st">"Share over 2 GW"</span>] <span class="op">=</span> t[<span class="st">"Share over 2 GW"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:.0%}</span><span class="st">"</span>.<span class="bu">format</span>)</span>
+<span id="cb2-332"><a href="#cb2-332" aria-hidden="true" tabindex="-1"></a>t[<span class="st">"Wind–demand error correlation"</span>] <span class="op">=</span> t[<span class="st">"Wind–demand error correlation"</span>].<span class="bu">map</span>(<span class="st">"</span><span class="sc">{:.2f}</span><span class="st">"</span>.<span class="bu">format</span>)</span>
+<span id="cb2-333"><a href="#cb2-333" aria-hidden="true" tabindex="-1"></a>t.index.name <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb2-334"><a href="#cb2-334" aria-hidden="true" tabindex="-1"></a>show(t)</span>
+<span id="cb2-335"><a href="#cb2-335" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-336"><a href="#cb2-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-339"><a href="#cb2-339" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-340"><a href="#cb2-340" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-341"><a href="#cb2-341" aria-hidden="true" tabindex="-1"></a>lo_first <span class="op">=</span> low_year.index.<span class="bu">min</span>()</span>
+<span id="cb2-342"><a href="#cb2-342" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""The two errors are almost unrelated (the correlations are close to zero), so they rarely cancel out. The combined miss grew from a mean of </span><span class="sc">{</span>mw(na.mae)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>DEM_FIRST<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>mw(nb.mae)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">, and its largest 1% from </span><span class="sc">{</span>gw(na.p99)<span class="sc">}</span><span class="ss"> to </span><span class="sc">{</span>gw(nb.p99)<span class="sc">}</span><span class="ss">.</span></span>
+<span id="cb2-343"><a href="#cb2-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-344"><a href="#cb2-344" aria-hidden="true" tabindex="-1"></a><span class="ss">The short side is inflated by curtailment, which lowers metered wind without the country being short of power. On the quarter of days with the least curtailment (under </span><span class="sc">{</span>low_cut<span class="sc">:,.0f}</span><span class="ss"> MWh), the 99th percentile short-side miss was </span><span class="sc">{</span>gw(low_year.loc[DEM_FIRST, <span class="st">'short_p99'</span>])<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>DEM_FIRST<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>gw(low_year.loc[LAST, <span class="st">'short_p99'</span>])<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">, so the growth is real. Low-curtailment days are now rare, though: only </span><span class="sc">{</span>low_year<span class="sc">.</span>loc[LAST, <span class="st">'days'</span>]<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">. The long side, which curtailment doesn't affect, has not grown: its 99th percentile was </span><span class="sc">{</span>gw(n_year.loc[<span class="dv">2021</span>, <span class="st">'long_p99'</span>])<span class="sc">}</span><span class="ss"> in 2021 (from April), </span><span class="sc">{</span>gw(na.long_p99)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>DEM_FIRST<span class="sc">}</span><span class="ss">, a year when wind was heavily under-forecast, and </span><span class="sc">{</span>gw(nb.long_p99)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">."""</span>)</span>
+<span id="cb2-345"><a href="#cb2-345" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-346"><a href="#cb2-346" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-347"><a href="#cb2-347" aria-hidden="true" tabindex="-1"></a><span class="fu">### Winter and the evening peak</span></span>
+<span id="cb2-348"><a href="#cb2-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-351"><a href="#cb2-351" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-352"><a href="#cb2-352" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-353"><a href="#cb2-353" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""Wind forecast errors are not clearly worse when the system is under most pressure. Since 2024, the mean miss in winter (December to February) was </span><span class="sc">{</span>mw(season.loc[<span class="va">True</span>, <span class="st">'mae'</span>])<span class="sc">}</span><span class="ss">, against </span><span class="sc">{</span>mw(season.loc[<span class="va">False</span>, <span class="st">'mae'</span>])<span class="sc">}</span><span class="ss"> for the rest of the year. The 99th percentile was </span><span class="sc">{</span>gw(season.loc[<span class="va">True</span>, <span class="st">'p99'</span>])<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>gw(season.loc[<span class="va">False</span>, <span class="st">'p99'</span>])<span class="sc">}</span><span class="ss">. At the evening peak (17:00 to 19:00), the mean miss was </span><span class="sc">{</span>mw(pk[<span class="va">True</span>])<span class="sc">}</span><span class="ss">, against </span><span class="sc">{</span>mw(pk[<span class="va">False</span>])<span class="sc">}</span><span class="ss"> at other times. 2023 was the exception, with a much worse winter than summer."""</span>)</span>
+<span id="cb2-354"><a href="#cb2-354" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-355"><a href="#cb2-355" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-356"><a href="#cb2-356" aria-hidden="true" tabindex="-1"></a><span class="fu">### Forecast errors and constraint costs</span></span>
+<span id="cb2-357"><a href="#cb2-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-360"><a href="#cb2-360" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-361"><a href="#cb2-361" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-costs</span></span>
+<span id="cb2-362"><a href="#cb2-362" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Median daily thermal constraint cost (£ million), by how windy the day was (fifths of curtailment-adjusted wind output) and by the size of the day's curtailment-adjusted wind forecast error (thirds within each wind band). April 2018 to early December 2026."</span></span>
+<span id="cb2-363"><a href="#cb2-363" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> cost_tbl.copy().<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb2-364"><a href="#cb2-364" aria-hidden="true" tabindex="-1"></a>t.index.name <span class="op">=</span> <span class="st">"Wind output"</span></span>
+<span id="cb2-365"><a href="#cb2-365" aria-hidden="true" tabindex="-1"></a>t.columns.name <span class="op">=</span> <span class="st">"Forecast error"</span></span>
+<span id="cb2-366"><a href="#cb2-366" aria-hidden="true" tabindex="-1"></a>show(t)</span>
+<span id="cb2-367"><a href="#cb2-367" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-368"><a href="#cb2-368" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-371"><a href="#cb2-371" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-372"><a href="#cb2-372" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-373"><a href="#cb2-373" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""How much wind there is drives constraint costs: the rank correlation between daily wind output and thermal constraint cost is </span><span class="sc">{</span>wind_vs_cost<span class="sc">:.2f}</span><span class="ss">. Within each wind band, days with bigger forecast errors tended to cost more, except on the windiest days, but the link is weak. The rank correlations range from </span><span class="sc">{</span>rank_corr<span class="sc">.</span><span class="bu">min</span>()<span class="sc">:.2f}</span><span class="ss"> to </span><span class="sc">{</span>rank_corr<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.2f}</span><span class="ss">. Measuring the error against metered output instead would overstate the link on the windiest days (</span><span class="sc">{</span>rank_corr_raw<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss"> rather than </span><span class="sc">{</span>rank_corr<span class="sc">.</span>iloc[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">), because curtailment then shows up as both "error" and cost. Forecast errors add to the cost of managing the network, but they aren't the main driver of it."""</span>)</span>
+<span id="cb2-374"><a href="#cb2-374" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-375"><a href="#cb2-375" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-376"><a href="#cb2-376" aria-hidden="true" tabindex="-1"></a><span class="fu">## Checks</span></span>
+<span id="cb2-377"><a href="#cb2-377" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-380"><a href="#cb2-380" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-381"><a href="#cb2-381" aria-hidden="true" tabindex="-1"></a><span class="co">#| output: asis</span></span>
+<span id="cb2-382"><a href="#cb2-382" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"""</span></span>
+<span id="cb2-383"><a href="#cb2-383" aria-hidden="true" tabindex="-1"></a><span class="ss">- **NESO's own error measures.** Recomputing NESO's demand errors reproduces its absolute error in </span><span class="sc">{</span>abs_match<span class="sc">:.1%}</span><span class="ss"> of half-hours and its percentage error (against TRIAD-corrected demand) in </span><span class="sc">{</span>ape_match<span class="sc">:.1%}</span><span class="ss">.</span></span>
+<span id="cb2-384"><a href="#cb2-384" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Forecast vintage.** In some years many NESO wind rows carry a forecast timestamp *after* the half-hour they forecast (</span><span class="sc">{</span>late_share<span class="sc">.</span>loc[<span class="dv">2023</span>]<span class="sc">:.0%}</span><span class="ss"> in 2023, </span><span class="sc">{</span>late_share<span class="sc">.</span>loc[<span class="dv">2026</span>]<span class="sc">:.0%}</span><span class="ss"> in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">). If those were later, intraday forecasts, their errors would be much smaller. They aren't. In 2025–26 months with both kinds of row, NESO's error was </span><span class="sc">{</span>vint<span class="sc">.</span>loc[<span class="va">False</span>, <span class="st">'ratio'</span>]<span class="sc">:.2f}</span><span class="ss"> times WINDFOR's day-before error on normal rows and </span><span class="sc">{</span>vint<span class="sc">.</span>loc[<span class="va">True</span>, <span class="st">'ratio'</span>]<span class="sc">:.2f}</span><span class="ss"> times on late-stamped rows. The timestamps look like re-uploads of the original day-ahead forecasts.</span></span>
+<span id="cb2-385"><a href="#cb2-385" aria-hidden="true" tabindex="-1"></a><span class="ss">- **A second series.** WINDFOR, taken from publications made the morning before, gives the same picture of growing megawatt misses (mean </span><span class="sc">{</span>mw(wfa.mae)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>FIRST<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>mw(wfb.mae)<span class="sc">}</span><span class="ss"> in </span><span class="sc">{</span>LAST<span class="sc">}</span><span class="ss">; 99th percentile </span><span class="sc">{</span>gw(wfa.p99)<span class="sc">}</span><span class="ss"> and </span><span class="sc">{</span>gw(wfb.p99)<span class="sc">}</span><span class="ss">).</span></span>
+<span id="cb2-386"><a href="#cb2-386" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Capacity.** NESO's capacity figure was clearly wrong on </span><span class="sc">{</span>n_fixed_days<span class="sc">}</span><span class="ss"> days (for example 1,136 MW on 5 March 2022). On those days it is replaced by the median of the surrounding four days.</span></span>
+<span id="cb2-387"><a href="#cb2-387" aria-hidden="true" tabindex="-1"></a><span class="ss">- **Joins.** Forecasts and outturns are matched on settlement date and period, which handles clock changes. </span><span class="sc">{</span><span class="bu">len</span>(wind)<span class="sc">:,}</span><span class="ss"> half-hours of wind and </span><span class="sc">{</span><span class="bu">len</span>(demand)<span class="sc">:,}</span><span class="ss"> of demand are included.</span></span>
+<span id="cb2-388"><a href="#cb2-388" aria-hidden="true" tabindex="-1"></a><span class="ss">"""</span>)</span>
+<span id="cb2-389"><a href="#cb2-389" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-390"><a href="#cb2-390" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-391"><a href="#cb2-391" aria-hidden="true" tabindex="-1"></a><span class="fu">## Limitations</span></span>
+<span id="cb2-392"><a href="#cb2-392" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-393"><a href="#cb2-393" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**One forecast for each half-hour.** NESO revises its forecasts during the day. This page looks only at the day-ahead forecast, which sets reserve requirements and much of the market's position, and not at the intraday forecasts the control room works from closer to real time.</span>
+<span id="cb2-394"><a href="#cb2-394" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**The curtailment adjustment is approximate.** Thermal constraint volume is daily, not half-hourly, and not all of it is wind. Results that depend on it are labelled as such.</span>
+<span id="cb2-395"><a href="#cb2-395" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Small and embedded generation is invisible.** Wind and solar connected to local networks are not metered by NESO. Their errors sit inside the demand forecast, and the demand series starts only in April 2021.</span>
+<span id="cb2-396"><a href="#cb2-396" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Association, not cause.** Windy days drive both forecast error and constraint cost. Comparing days with similar wind reduces that problem but doesn't remove it.</span>
+<span id="cb2-397"><a href="#cb2-397" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Only part of the claim.** The engineers also raised software, modelling, system inertia and staffing. Forecast error is the part open data can test.</span>
+<span id="cb2-398"><a href="#cb2-398" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-399"><a href="#cb2-399" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproducing this analysis</span></span>
+<span id="cb2-400"><a href="#cb2-400" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-401"><a href="#cb2-401" aria-hidden="true" tabindex="-1"></a>The repository is at <span class="co">[</span><span class="ot">github.com/daviddbird/quarto-blog</span><span class="co">](https://github.com/daviddbird/quarto-blog)</span>. From the repository root:</span>
+<span id="cb2-402"><a href="#cb2-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-403"><a href="#cb2-403" aria-hidden="true" tabindex="-1"></a><span class="in">```bash</span></span>
+<span id="cb2-404"><a href="#cb2-404" aria-hidden="true" tabindex="-1"></a><span class="co"># NESO forecasts, Elexon metered wind (FUELHH) and wind forecasts (WINDFOR)</span></span>
+<span id="cb2-405"><a href="#cb2-405" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.forecast_errors.fetch</span>
+<span id="cb2-406"><a href="#cb2-406" aria-hidden="true" tabindex="-1"></a><span class="co"># NESO constraint costs and volumes (shared with the grid constraints project)</span></span>
+<span id="cb2-407"><a href="#cb2-407" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> src.grid_constraints.fetch <span class="at">--skip-elexon</span></span>
+<span id="cb2-408"><a href="#cb2-408" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-409"><a href="#cb2-409" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-410"><a href="#cb2-410" aria-hidden="true" tabindex="-1"></a>Joins and definitions are in <span class="in">`src/forecast_errors/tidy.py`</span>, exploration is in <span class="in">`notebooks/forecast-errors-explore.ipynb`</span>, and <span class="in">`src/forecast_errors/probe.py`</span> documents the API checks used to choose the sources.</span>
+<span id="cb2-411"><a href="#cb2-411" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-412"><a href="#cb2-412" aria-hidden="true" tabindex="-1"></a><span class="fu">## Next steps</span></span>
+<span id="cb2-413"><a href="#cb2-413" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-414"><a href="#cb2-414" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Solar.** Elexon's day-ahead solar forecasts didn't return consistently for recent years when tested. A complete source would make it possible to separate solar from demand error directly.</span>
+<span id="cb2-415"><a href="#cb2-415" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Intraday forecasts.** WINDFOR keeps every publication, so the same comparison could be made at four hours ahead and one hour ahead, closer to what the control room acts on.</span>
+<span id="cb2-416"><a href="#cb2-416" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Half-hourly curtailment.** Elexon's accepted bids by wind unit would replace the daily estimate with a half-hourly one.</span>
+<span id="cb2-417"><a href="#cb2-417" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Reserve.** Compare the growth in tail misses with NESO's published reserve requirements.</span>
+</code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 David Bird · Public data, open method</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/daviddbird">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://uk.linkedin.com/in/daviddbird">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
