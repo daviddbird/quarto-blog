@@ -1,39 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://davidbird.org/projects/forecast-errors/index.html</loc>
-    <lastmod>2026-12-18T08:44:52.151Z</lastmod>
+    <loc>https://davidbird.org/projects/interconnectors-dunkelflaute/index.html</loc>
+    <lastmod>2026-12-19T17:03:39.021Z</lastmod>
   </url>
   <url>
-    <loc>https://davidbird.org/projects/plastic-exports/index.html</loc>
-    <lastmod>2026-12-17T08:51:06.261Z</lastmod>
-  </url>
-  <url>
-    <loc>https://davidbird.org/projects/party-funding/index.html</loc>
-    <lastmod>2026-12-17T08:51:06.260Z</lastmod>
-  </url>
-  <url>
-    <loc>https://davidbird.org/projects/index.html</loc>
-    <lastmod>2026-12-16T17:56:11.593Z</lastmod>
-  </url>
-  <url>
-    <loc>https://davidbird.org/about.html</loc>
-    <lastmod>2026-12-06T13:34:01.663Z</lastmod>
-  </url>
-  <url>
-    <loc>https://davidbird.org/index.html</loc>
+    <loc>https://davidbird.org/projects/grid-constraints/index.html</loc>
     <lastmod>2026-12-17T08:51:06.259Z</lastmod>
-  </url>
-  <url>
-    <loc>https://davidbird.org/projects/party-funding-companies/index.html</loc>
-    <lastmod>2026-12-17T08:51:06.260Z</lastmod>
   </url>
   <url>
     <loc>https://davidbird.org/projects/waste-operators/index.html</loc>
     <lastmod>2026-12-17T08:51:06.262Z</lastmod>
   </url>
   <url>
-    <loc>https://davidbird.org/projects/grid-constraints/index.html</loc>
+    <loc>https://davidbird.org/projects/party-funding-companies/index.html</loc>
+    <lastmod>2026-12-17T08:51:06.260Z</lastmod>
+  </url>
+  <url>
+    <loc>https://davidbird.org/index.html</loc>
     <lastmod>2026-12-17T08:51:06.259Z</lastmod>
+  </url>
+  <url>
+    <loc>https://davidbird.org/about.html</loc>
+    <lastmod>2026-12-06T13:34:01.663Z</lastmod>
+  </url>
+  <url>
+    <loc>https://davidbird.org/projects/index.html</loc>
+    <lastmod>2026-12-16T17:56:11.593Z</lastmod>
+  </url>
+  <url>
+    <loc>https://davidbird.org/projects/party-funding/index.html</loc>
+    <lastmod>2026-12-17T08:51:06.260Z</lastmod>
+  </url>
+  <url>
+    <loc>https://davidbird.org/projects/plastic-exports/index.html</loc>
+    <lastmod>2026-12-17T08:51:06.261Z</lastmod>
+  </url>
+  <url>
+    <loc>https://davidbird.org/projects/forecast-errors/index.html</loc>
+    <lastmod>2026-12-18T09:09:47.051Z</lastmod>
   </url>
 </urlset>

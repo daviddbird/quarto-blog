@@ -1,0 +1,498 @@
+---
+title: "When the wind drops: Britain's interconnectors in the winter of 2026"
+description: "Half-hourly Elexon data for November and December 2026: when Britain exported power to the Continent, what was running at home, how much came from Norway as its reservoirs fell, and how the figures compare with published claims."
+date: "2026-12-19"
+image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
+categories: [electricity, energy, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import sys
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+from IPython.display import HTML, display
+
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path.insert(0, str(_SRC))
+import site_style  # noqa: E402  sets the site's Plotly template
+from site_style import AMBER, BLUE, INK, LIGHT_BLUE, MUTED  # noqa: E402
+
+ROOT = next(
+    p for p in [Path.cwd(), *Path.cwd().parents]
+    if (p / "data" / "interim" / "interconnectors").exists()
+)
+D = ROOT / "data" / "interim" / "interconnectors"
+TAG = "20261101_20261218"
+START, END = "2026-11-01", "2026-12-18"
+TAG_2025 = "20250101_20251231"
+# The two still spells in GB wind in the window (daily mean wind mostly below 6 GW)
+SPELLS = {"6 to 10 Nov": ("2026-11-06", "2026-11-10"), "3 to 7 Dec": ("2026-12-03", "2026-12-07")}
+con = duckdb.connect()
+
+
+def q(sql):
+    return con.sql(sql).df()
+
+
+def show(df, **kwargs):
+    display(HTML(df.to_html(index=False, border=0, classes="table table-sm", **kwargs)))
+
+
+def gwh(mw_halfhours):
+    """Sum of half-hourly MW values to GWh."""
+    return mw_halfhours.sum() / 2000
+
+
+LINKS = {
+    "INTFR": ("IFA", "France"), "INTIFA2": ("IFA2", "France"), "INTELEC": ("ElecLink", "France"),
+    "INTNEM": ("Nemo Link", "Belgium"), "INTNED": ("BritNed", "Netherlands"),
+    "INTNSL": ("North Sea Link", "Norway"), "INTVKL": ("Viking Link", "Denmark"),
+    "INTEW": ("East-West", "Ireland"), "INTGRNL": ("Greenlink", "Ireland"),
+    "INTIRL": ("Moyle", "Northern Ireland"),
+}
+CONTINENT = ["France", "Belgium", "Netherlands", "Norway", "Denmark"]
+COUNTRY_COLOURS = {
+    "France": BLUE, "Norway": AMBER, "Netherlands": "#c0504d",
+    "Belgium": "#8c6bb1", "Denmark": "#5a8f6b",
+    "Ireland": "#9aa5b1", "Northern Ireland": "#5b6878",
+}
+COUNTRY_ORDER = list(COUNTRY_COLOURS)
+
+
+def load_fuel(tag):
+    """FUELHH for a period, with half-hours where every domestic fuel reads zero removed:
+    those are missing data, not real zeros."""
+    f = q(f"SELECT settlementDate, settlementPeriod, startTime, fuelType, generation FROM '{D}/fuelhh_{tag}.parquet'")
+    f["settlementDate"] = pd.to_datetime(f["settlementDate"])
+    dom = f[~f["fuelType"].str.startswith("INT")].groupby(["settlementDate", "settlementPeriod"])["generation"].sum()
+    gaps = dom[dom == 0].reset_index()[["settlementDate", "settlementPeriod"]]
+    f = f.merge(gaps.assign(gap=True), how="left", on=["settlementDate", "settlementPeriod"])
+    return f[f["gap"].isna()].drop(columns="gap"), gaps
+
+
+def by_halfhour(f):
+    h = f.pivot_table(index=["settlementDate", "settlementPeriod", "startTime"],
+                      columns="fuelType", values="generation").reset_index()
+    h.columns.name = None
+    for country in COUNTRY_ORDER:
+        h[country] = h[[k for k, (_, c) in LINKS.items() if c == country]].sum(axis=1)
+    h["continent"] = h[CONTINENT].sum(axis=1)
+    h["ireland_ni"] = h[["Ireland", "Northern Ireland"]].sum(axis=1)
+    h["gas"] = h["CCGT"] + h["OCGT"]
+    return h
+
+
+# --- November and December 2026 ---------------------------------------------------
+fuel, gaps = load_fuel(TAG)
+hh = by_halfhour(fuel)
+mid = q(f"""SELECT settlementDate, settlementPeriod, price FROM '{D}/mid_{TAG}.parquet'
+            WHERE dataProvider = 'APXMIDP' AND settlementDate BETWEEN '{START}' AND '{END}'""")
+indo = q(f"""SELECT settlementDate, settlementPeriod, demand FROM '{D}/indo_{TAG}.parquet'
+             WHERE settlementDate BETWEEN '{START}' AND '{END}'
+             QUALIFY row_number() OVER (PARTITION BY settlementDate, settlementPeriod ORDER BY publishTime DESC) = 1""")
+for x in (mid, indo):
+    x["settlementDate"] = pd.to_datetime(x["settlementDate"])
+hh = (hh.merge(mid, how="left", on=["settlementDate", "settlementPeriod"])
+        .merge(indo, how="left", on=["settlementDate", "settlementPeriod"]))
+hh["exporting"] = hh["continent"] < 0
+hh["spell"] = "Rest of the period"
+for name, (a, b) in SPELLS.items():
+    hh.loc[hh["settlementDate"].between(a, b), "spell"] = name
+n_hh = len(hh)
+
+ic = fuel[fuel["fuelType"].isin(LINKS)].copy()
+ic["link"] = ic["fuelType"].map(lambda k: LINKS[k][0])
+ic["country"] = ic["fuelType"].map(lambda k: LINKS[k][1])
+ic["imp"] = ic["generation"].clip(lower=0) / 2000
+ic["exp"] = -ic["generation"].clip(upper=0) / 2000
+ic["net"] = ic["generation"] / 2000
+by_country = ic.groupby("country")[["imp", "exp", "net"]].sum()
+net_continent = gwh(hh["continent"])
+net_ireland = gwh(hh["ireland_ni"])
+norway_share = by_country.loc["Norway", "imp"] / by_country["imp"].sum()
+gross_imp_cont = by_country.loc[CONTINENT, "imp"].sum()
+
+daily = hh.groupby("settlementDate").agg(
+    **{c: (c, gwh) for c in COUNTRY_ORDER},
+    wind=("WIND", "mean"), gas=("gas", "mean"),
+).reset_index()
+
+spells = hh.groupby("spell").agg(
+    wind=("WIND", "mean"), gas=("gas", "mean"), demand=("demand", "mean"), price=("price", "mean"),
+    continent=("continent", gwh), exporting=("exporting", "mean"), nsl=("INTNSL", gwh),
+)
+s_nov, s_dec, s_rest = (spells.loc[k] for k in ["6 to 10 Nov", "3 to 7 Dec", "Rest of the period"])
+dec_exp = hh[(hh["spell"] == "3 to 7 Dec") & hh["exporting"]]
+
+cmp = hh.groupby("exporting")[["WIND", "gas", "NUCLEAR", "demand", "price", "INTNSL"]].median()
+exp_med, imp_med = cmp.loc[True], cmp.loc[False]
+n_exp = int(hh["exporting"].sum())
+
+# Saturday wind (Porter: "2.3 GW on Saturday")
+sat_wind = hh[hh["settlementDate"].dt.dayofweek == 5].groupby("settlementDate")["WIND"].min()
+sat_5dec = sat_wind.loc["2026-12-05"]
+min_wind = hh.loc[hh["WIND"].idxmin()]
+
+# --- North Sea Link ---------------------------------------------------------------
+NSL_CAP = 1400
+# Weeks run Sunday to Saturday, so the first starts on Sunday 1 November
+nsl = hh.assign(week=hh["settlementDate"].dt.to_period("W-SAT").dt.start_time).groupby("week").agg(
+    net=("INTNSL", gwh), at_cap=("INTNSL", lambda s: (s >= NSL_CAP - 50).mean()),
+    to_norway=("INTNSL", lambda s: (s < 0).mean()), days=("settlementDate", "nunique"),
+).reset_index()
+nsl_first, nsl_last = nsl.iloc[0], nsl.iloc[-1]  # first week (1 Nov) and the latest, partial week
+
+# --- Norwegian reservoirs (NVE) -------------------------------------------------------
+res = q(f"""SELECT r.omrType, r.omrnr, CAST(r.dato_Id AS DATE) AS date, r.iso_aar, r.iso_uke,
+                   r.fyllingsgrad, r.fylling_TWh, r.kapasitet_TWh,
+                   m.medianFyllingsGrad AS median, m.minFyllingsgrad AS min20, m.maxFyllingsgrad AS max20,
+                   m.medianFylling_TWH AS median_twh
+            FROM '{D}/nve_reservoirs.parquet' r
+            LEFT JOIN '{D}/nve_reservoirs_minmaxmedian.parquet' m USING (omrType, omrnr, iso_uke)""")
+res["date"] = pd.to_datetime(res["date"])
+no2 = res[(res["omrType"] == "EL") & (res["omrnr"] == 2)].sort_values("date")
+norway = res[res["omrType"] == "NO"].sort_values("date")
+no2_2026 = no2[no2["iso_aar"] == 2026]
+no2_w48 = no2_2026[no2_2026["iso_uke"] == 48].iloc[0]
+nor_w48 = norway[(norway["iso_aar"] == 2026) & (norway["iso_uke"] == 48)].iloc[0]
+no2_latest = no2_2026.iloc[-1]
+w48_rank = no2[no2["iso_uke"] == 48].sort_values("fyllingsgrad")
+w48_next = w48_rank.iloc[1]
+w48_next_years = " and ".join(str(int(y)) for y in sorted(
+    w48_rank.loc[(w48_rank["fyllingsgrad"] - w48_next.fyllingsgrad).abs() < 0.0005, "iso_aar"]))
+first_year = int(no2["iso_aar"].min())
+autumn = no2_2026[no2_2026["iso_uke"] >= 40]
+below = autumn["fyllingsgrad"] < autumn["min20"]
+n_below, n_autumn = int(below.sum()), len(autumn)
+# first week of the unbroken run below the 20-year minimum that continues to the latest week
+run_start = int(autumn.loc[below[::-1].cumprod()[::-1].astype(bool), "iso_uke"].min())
+
+# --- 2025 for context ------------------------------------------------------------------
+fuel25, gaps25 = load_fuel(TAG_2025)
+ic25 = fuel25[fuel25["fuelType"].isin(LINKS)].copy()
+ic25["country"] = ic25["fuelType"].map(lambda k: LINKS[k][1])
+y25 = ic25.groupby("country")["generation"].agg(
+    imp=lambda s: s.clip(lower=0).sum() / 2e6, exp=lambda s: -s.clip(upper=0).sum() / 2e6,
+    net=lambda s: s.sum() / 2e6)
+net25 = y25["net"].sum()
+net25_cont = y25.loc[CONTINENT, "net"].sum()
+```
+
+```{python}
+# Load plotly.js once, in its own cell. Otherwise the loader script becomes a
+# second output of the first chart cell and Quarto splits that figure in two.
+from plotly.offline import init_notebook_mode
+init_notebook_mode(connected=True)
+```
+
+## Summary
+
+```{python}
+#| output: asis
+print(f"""
+- From 1 November to 18 December 2026, Great Britain was a net **importer** from the Continent, taking in {net_continent:,.0f} GWh more than it sent. Over the same period it was a net exporter to Ireland and Northern Ireland, by {-net_ireland:,.0f} GWh.
+- Britain had two still spells. In the first, **{list(SPELLS)[0]}**, GB wind averaged {s_nov.wind / 1000:,.1f} GW and Britain kept importing from the Continent ({s_nov.continent:,.0f} GWh net). In the second, **{list(SPELLS)[1]}**, wind was higher at {s_dec.wind / 1000:,.1f} GW, but Britain was a net *exporter* to the Continent ({-s_dec.continent:,.0f} GWh), exporting in {s_dec.exporting:.0%} of half-hours. The second spell coincided with the continental dunkelflaute.
+- During that second spell, gas generation averaged {s_dec.gas / 1000:,.1f} GW, against {s_rest.gas / 1000:,.1f} GW outside the two spells. In every half-hour of the spell when Britain was exporting, gas was producing at least {dec_exp['gas'].min() / 1000:,.1f} GW. The data shows the two happening together; it can't show which plant the exported power came from.
+- Over the whole period, Britain exported to the Continent more often when its own wind was **high** than when it was low: median wind was {exp_med.WIND / 1000:,.1f} GW in exporting half-hours and {imp_med.WIND / 1000:,.1f} GW in importing ones.
+- **Norway** was the largest single source of imports, at {norway_share:.0%} of gross imports, through the North Sea Link. In the week of {nsl_first.week:%-d %B} the link was importing at full capacity in {nsl_first.at_cap:.0%} of half-hours; by the week of {nsl_last.week:%-d %B} that had fallen to {nsl_last.at_cap:.0%}, and power flowed *to* Norway in {nsl_last.to_norway:.0%} of half-hours.
+- Over the same weeks, reservoirs in south-west Norway (NO2, the area the link connects to) fell from {no2_2026[no2_2026['iso_uke'] == 44].iloc[0].fyllingsgrad:.0%} to {no2_latest.fyllingsgrad:.0%} full. At the end of November they were the lowest for that week since NVE's records began in {first_year}.
+""")
+```
+
+## The question
+
+In early December 2026, a large area of high pressure settled over Europe. Wind and solar output fell across the Continent, and day-ahead electricity prices rose sharply. Kathryn Porter's Watt-Logic article [*European dunkelflaute sees industry closing as the wind drops*](https://watt-logic.com/2026/12/06/european-dunkelflaute-sees-industry-closing-as-the-wind-drops/) (6 December 2026) described the effects on industry, and said that Britain was exporting gas-fired electricity to the Continent. It also reported very low reservoir levels in southern Norway.
+
+Tim Gregory's Substack piece [*Who keeps Europe's lights on?*](https://drtimgregory.substack.com/p/who-keeps-europes-lights-on) looks at the other direction: over 2025, Britain imported almost 30 TWh more electricity than it exported. A reader of my [B6 grid constraints page](../grid-constraints/index.qmd) also asked where imports fit into the picture of a constrained grid.
+
+This page uses open data to ask three things:
+
+1. When the wind drops, does Britain export to the Continent, and what is running at home when it does?
+2. How much did Britain rely on Norway, and did that change as Norway's reservoirs fell?
+3. Do the specific figures in those two articles match the data?
+
+It reports what the data shows and doesn't take a position on energy policy.
+
+## Data
+
+All the data is open and was retrieved in December 2026.
+
+### Sources and licences
+
+- **Elexon Insights Solution API** ([data.elexon.co.uk](https://developer.data.elexon.co.uk)): half-hourly generation by fuel type, including each interconnector (FUELHH), the market index price (MID) and demand outturn (INDO). Contains BMRS data © Elexon Limited copyright and database right.
+- **NVE reservoir statistics** ([nve.no](https://www.nve.no/energi/analyser-og-statistikk/om-magasinstatistikken/)): weekly reservoir filling for Norway and its five bidding zones since 1995, with the minimum, median and maximum for each week over the past 20 years. NVE publishes its data under the Norwegian Licence for Open Government Data (NLOD). Contains data under the Norwegian licence for Open Government data (NLOD) distributed by NVE.
+
+### Definitions and data notes
+
+```{python}
+#| output: asis
+g = gaps.iloc[0]
+print(f"""
+- **Period.** 1 November to 18 December 2026 ({n_hh:,} half-hours), and calendar year 2025 for context. December is incomplete; the page will be updated in January.
+- **Interconnector flows.** Elexon's FUELHH data reports each interconnector as a fuel type. Positive values are imports into Great Britain; negative values are exports. Energy is the sum of half-hourly MW values multiplied by half an hour.
+- **Countries.** France has three links (IFA, IFA2 and ElecLink), Ireland two (East-West and Greenlink). "The Continent" means France, Belgium, the Netherlands, Norway and Denmark. Ireland and Northern Ireland are reported separately: they are not part of the continental market, and Britain exported to them almost all the time.
+- **Exporting half-hours.** A half-hour counts as exporting when the net flow on the continental links was out of Britain.
+- **Wind.** FUELHH covers wind farms metered on the transmission network. Smaller wind farms connected to local distribution networks are not included, so total wind output was higher than shown here.
+- **Gas.** Combined-cycle (CCGT) plus open-cycle (OCGT) gas turbines.
+- **Missing data.** In {len(gaps)} half-hours on {g.settlementDate:%-d %B} every domestic fuel type reads zero while the interconnectors look normal. These are gaps in the data, so those half-hours are left out. The 2025 data has {len(gaps25)} similar half-hours, also left out.
+- **Prices.** The GB price is Elexon's market index price from the APX data provider, in £/MWh. Continental prices are not shown (see [Next steps](#next-steps)).
+- **Reservoirs.** NVE reports how full each area's reservoirs are, as a share of their capacity, at the end of each ISO week. The 20-year minimum and median come from NVE.
+""")
+```
+
+## Results
+
+### Daily flows by country
+
+```{python}
+#| label: fig-daily
+#| fig-cap: "Daily net interconnector flow by country, GWh (positive = import into Great Britain). Shaded: the two still spells in GB wind."
+long = daily.melt(id_vars="settlementDate", value_vars=COUNTRY_ORDER, var_name="country", value_name="GWh")
+fig = px.bar(long, x="settlementDate", y="GWh", color="country",
+             color_discrete_map=COUNTRY_COLOURS, category_orders={"country": COUNTRY_ORDER},
+             labels={"settlementDate": "", "country": ""})
+for name, (a, b) in SPELLS.items():
+    fig.add_vrect(x0=pd.Timestamp(a) - pd.Timedelta(hours=12), x1=pd.Timestamp(b) + pd.Timedelta(hours=12),
+                  fillcolor="#e6eaf0", opacity=0.6, line_width=0, layer="below",
+                  annotation_text=name, annotation_position="top left",
+                  annotation_font=dict(size=11, color=MUTED))
+fig.update_layout(barmode="relative", legend=dict(orientation="h", y=-0.15), margin=dict(t=30))
+fig.show()
+```
+
+```{python}
+#| output: asis
+bc = by_country
+print(f"""Over the whole period, Britain imported {gross_imp_cont:,.0f} GWh from the Continent and exported {bc.loc[CONTINENT, 'exp'].sum():,.0f} GWh to it. France supplied the most in total across its three links ({bc.loc['France', 'net']:,.0f} GWh net), and Norway the most through a single link ({bc.loc['Norway', 'net']:,.0f} GWh net). Flows to Ireland and Northern Ireland ran almost entirely one way, out of Britain.""")
+```
+
+### Wind and gas at home
+
+```{python}
+#| label: fig-windgas
+#| fig-cap: "Daily mean output from transmission-connected wind and from gas in Great Britain, GW."
+d = daily.assign(Wind=daily["wind"] / 1000, Gas=daily["gas"] / 1000)
+fig = px.line(d, x="settlementDate", y=["Wind", "Gas"],
+              color_discrete_map={"Wind": BLUE, "Gas": AMBER},
+              labels={"settlementDate": "", "value": "GW", "variable": ""})
+for name, (a, b) in SPELLS.items():
+    fig.add_vrect(x0=pd.Timestamp(a) - pd.Timedelta(hours=12), x1=pd.Timestamp(b) + pd.Timedelta(hours=12),
+                  fillcolor="#e6eaf0", opacity=0.6, line_width=0, layer="below")
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+Gas output rose whenever wind fell, in both spells. What differed between the two was the direction of the interconnector flows.
+
+```{python}
+#| label: tbl-spells
+#| tbl-cap: "The two still spells compared with the rest of the period. Wind, gas and demand are half-hourly means; the GB price is the mean market index price."
+t = spells.loc[["6 to 10 Nov", "3 to 7 Dec", "Rest of the period"]].reset_index()
+show(pd.DataFrame({
+    "Period": t["spell"],
+    "Wind (GW)": (t["wind"] / 1000).map("{:,.1f}".format),
+    "Gas (GW)": (t["gas"] / 1000).map("{:,.1f}".format),
+    "Demand (GW)": (t["demand"] / 1000).map("{:,.1f}".format),
+    "GB price (£/MWh)": t["price"].map("{:,.0f}".format),
+    "Net flow, Continent (GWh)": t["continent"].map("{:+,.0f}".format),
+    "Half-hours exporting": t["exporting"].map("{:.0%}".format),
+    "North Sea Link (GWh)": t["nsl"].map("{:+,.0f}".format),
+}))
+```
+
+```{python}
+#| output: asis
+print(f"""In the November spell, wind in Britain was very low ({s_nov.wind / 1000:,.1f} GW on average) and Britain imported from the Continent on balance. In the December spell, wind in Britain was low but not as low ({s_dec.wind / 1000:,.1f} GW), and Britain exported on balance while gas ran at {s_dec.gas / 1000:,.1f} GW. What differed was the weather on the other side of the links: the December spell was the one that hit the Continent. A low-wind spell in Britain doesn't by itself decide which way the interconnectors flow. Flows follow the price difference between the two ends of each link, which this page shows only for the GB end.""")
+```
+
+### Exporting and importing half-hours
+
+```{python}
+#| label: fig-scatter
+#| fig-cap: "Each half-hour from 1 November to 18 December 2026: GB wind against the net flow on the continental links (positive = import), coloured by gas output."
+fig = px.scatter(hh, x="WIND", y="continent", color="gas", opacity=0.6,
+                 color_continuous_scale=["#1b4f72", LIGHT_BLUE, AMBER],
+                 labels={"WIND": "GB wind (MW)", "continent": "Net flow, Continent (MW)", "gas": "Gas (MW)"})
+fig.add_hline(y=0, line_dash="dot", line_color=MUTED)
+fig.update_layout(margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| label: tbl-exporting
+#| tbl-cap: "Median values in half-hours when Britain was importing from or exporting to the Continent, 1 November to 18 December 2026."
+rows = [("GB wind (MW)", "WIND"), ("Gas (MW)", "gas"), ("Nuclear (MW)", "NUCLEAR"),
+        ("Demand (MW)", "demand"), ("GB price (£/MWh)", "price"), ("North Sea Link (MW)", "INTNSL")]
+show(pd.DataFrame({
+    "Median": [r[0] for r in rows],
+    f"Importing ({n_hh - n_exp:,} half-hours)": [f"{imp_med[c]:,.0f}" for _, c in rows],
+    f"Exporting ({n_exp:,} half-hours)": [f"{exp_med[c]:,.0f}" for _, c in rows],
+}))
+```
+
+```{python}
+#| output: asis
+print(f"""Across the whole period, the half-hours when Britain exported to the Continent had *more* wind at home, not less, and lower demand. Gas was also higher in exporting half-hours, largely because of the December spell. The North Sea Link stands out. When Britain imported from the Continent, the median flow from Norway was {imp_med.INTNSL:,.0f} MW, close to the link's {NSL_CAP:,} MW capacity. When Britain exported, it was {exp_med.INTNSL:,.0f} MW. Power from Norway was not, in general, flowing straight through Britain to the Continent.""")
+```
+
+### Norway: the North Sea Link and the reservoirs
+
+```{python}
+#| label: fig-nsl
+#| fig-cap: "North Sea Link, weekly net flow, GWh (positive = import into Great Britain). Weeks run Sunday to Saturday and are labelled by their first day; the last week is partial (13 to 18 December)."
+nsl["label"] = nsl["week"].dt.strftime("%-d %b")
+fig = px.bar(nsl, x="label", y="net", color_discrete_sequence=[AMBER],
+             labels={"label": "Week starting", "net": "GWh"})
+fig.update_xaxes(type="category")
+fig.update_layout(margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| label: fig-reservoirs
+#| fig-cap: "Reservoir filling in south-west Norway (NO2), 2026, against NVE's 20-year range and median for each week."
+r = no2_2026.sort_values("date")
+fig = go.Figure()
+fig.add_trace(go.Scatter(x=r["date"], y=r["max20"], line=dict(width=0), showlegend=False, hoverinfo="skip"))
+fig.add_trace(go.Scatter(x=r["date"], y=r["min20"], fill="tonexty", fillcolor="rgba(155,183,212,0.3)",
+                         line=dict(width=0), name="20-year range"))
+fig.add_trace(go.Scatter(x=r["date"], y=r["median"], name="20-year median", line=dict(color=BLUE, dash="dot")))
+fig.add_trace(go.Scatter(x=r["date"], y=r["fyllingsgrad"], name="2026", line=dict(color=AMBER, width=3)))
+fig.update_yaxes(tickformat=".0%", range=[0, 1])
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+wk = no2_2026[no2_2026["iso_uke"] == 44].iloc[0]
+print(f"""North Sea Link connects Blyth in Northumberland with Kvilldal in NO2. In early November it brought power into Britain almost continuously, at full capacity in {nsl_first.at_cap:.0%} of half-hours in the week of {nsl_first.week:%-d %B}. As the weeks went on, the link ran at full import less often, and by mid-December the flow was more often towards Norway than from it.
+
+Over the same weeks NO2's reservoirs fell from {wk.fyllingsgrad:.1%} full (week {int(wk.iso_uke)}) to {no2_latest.fyllingsgrad:.1%} (week {int(no2_latest.iso_uke)}). They were below the lowest level of the previous 20 years in {n_below} of the {n_autumn} weeks since the start of October, and in every week from week {run_start} onwards. The two trends run together, but this page doesn't show that one caused the other: flows on the link follow the price difference between NO2 and Britain, which depends on reservoir levels, but also on wind, demand and prices elsewhere in the Nordic market.""")
+```
+
+### 2025 for context
+
+```{python}
+#| label: tbl-2025
+#| tbl-cap: "Interconnector flows by country, calendar year 2025, TWh (Elexon FUELHH). Positive net = net import into Great Britain."
+t = y25.reindex(COUNTRY_ORDER).reset_index()
+show(pd.DataFrame({
+    "Country": t["country"],
+    "Imports": t["imp"].map("{:,.1f}".format),
+    "Exports": t["exp"].map("{:,.1f}".format),
+    "Net": t["net"].map("{:+,.1f}".format),
+}))
+```
+
+```{python}
+#| output: asis
+print(f"""Across all its interconnectors, Britain imported a net {net25:,.1f} TWh in 2025: {net25_cont:,.1f} TWh net from the Continent, less {net25_cont - net25:,.1f} TWh net exported to Ireland and Northern Ireland. That agrees with Tim Gregory's "almost 30 TWh", which comes from a different source (Our World in Data). France ({y25.loc['France', 'net']:,.1f} TWh) and Norway ({y25.loc['Norway', 'net']:,.1f} TWh) supplied most of it. Over the year Britain imported more than it exported on every continental link, though on BritNed, to the Netherlands, the two were close ({y25.loc['Netherlands', 'imp']:,.1f} TWh in, {y25.loc['Netherlands', 'exp']:,.1f} TWh out). Gregory's figure is for the United Kingdom; this page covers Great Britain, so Northern Ireland's own links with Ireland are not included.""")
+```
+
+### Where the links land, relative to B6
+
+B6 is the boundary between the Scottish and English transmission networks, where the grid most often runs out of room to carry power south (see the [grid constraints page](../grid-constraints/index.qmd)).
+
+```{python}
+#| label: tbl-landing
+#| tbl-cap: "GB connection points of each interconnector and which side of the B6 boundary they are on."
+LANDING = [
+    ("IFA", "France", "Sellindge, Kent", "South"),
+    ("IFA2", "France", "Chilling, Hampshire", "South"),
+    ("ElecLink", "France", "Folkestone, Kent", "South"),
+    ("Nemo Link", "Belgium", "Richborough, Kent", "South"),
+    ("BritNed", "Netherlands", "Isle of Grain, Kent", "South"),
+    ("Viking Link", "Denmark", "Bicker Fen, Lincolnshire", "South"),
+    ("North Sea Link", "Norway", "Blyth, Northumberland", "South"),
+    ("East-West", "Ireland", "Connah's Quay, Flintshire", "South"),
+    ("Greenlink", "Ireland", "Pembroke, Pembrokeshire", "South"),
+    ("Moyle", "Northern Ireland", "Auchencrosh, South Ayrshire", "North"),
+]
+show(pd.DataFrame(LANDING, columns=["Link", "Country", "GB connection", "Side of B6"]))
+```
+
+```{python}
+#| output: asis
+moyle = by_country.loc["Northern Ireland"]
+print(f"""Every link to the Continent connects south of B6, most of them in the South East. Imports therefore arrive on the side of the boundary where most demand is, and don't need to cross B6. Only Moyle, to Northern Ireland, connects in Scotland. In November and December it exported {moyle.exp:,.0f} GWh and imported {moyle.imp:,.0f} GWh. Power exported through Moyle can come from Scottish generators that would otherwise be sending power south across B6. This is a simple geographical point: a full answer would need NESO's network model.""")
+```
+
+## Checking the published figures
+
+```{python}
+#| label: tbl-checks
+#| tbl-cap: "Figures from the two articles, checked against the data on this page."
+no2_deficit = no2_w48.median_twh - no2_w48.fylling_TWh
+checks = pd.DataFrame([
+    {"Claim": "GB wind fell to 2.3 GW on Saturday (Porter)",
+     "Data": f"Lowest half-hour on Saturday 5 December: {sat_5dec:,.0f} MW (transmission-connected wind)",
+     "Verdict": "Matches"},
+    {"Claim": "Britain was exporting to the Continent (Porter)",
+     "Data": f"{list(SPELLS)[1]}: net export of {-s_dec.continent:,.0f} GWh, exporting in {s_dec.exporting:.0%} of half-hours",
+     "Verdict": "Matches"},
+    {"Claim": "The exports were gas-fired (Porter)",
+     "Data": f"Gas at {dec_exp['gas'].min() / 1000:,.1f} GW or more in every exporting half-hour of the spell; mean {s_dec.gas / 1000:,.1f} GW",
+     "Verdict": "Consistent, but the data can't attribute exports to a fuel"},
+    {"Claim": "NO2 47.9% full at the end of November, against a median of 79% (Porter)",
+     "Data": f"Week {int(no2_w48.iso_uke)}: {no2_w48.fyllingsgrad:.1%}, 20-year median {no2_w48['median']:.1%}",
+     "Verdict": "Matches"},
+    {"Claim": "Lowest for the time of year since records began in 1995 (Porter)",
+     "Data": f"Lowest week-{int(no2_w48.iso_uke)} level since {first_year}; next lowest {w48_next.fyllingsgrad:.1%} ({w48_next_years})",
+     "Verdict": "Matches"},
+    {"Claim": "NO2 holds 16.3 TWh, about 10.6 TWh below normal (Porter)",
+     "Data": f"{no2_w48.fylling_TWh:,.1f} TWh; {no2_deficit:,.1f} TWh below the 20-year median",
+     "Verdict": "Matches"},
+    {"Claim": "All of Norway 62.8% full, against a median of 77.1% (Porter)",
+     "Data": f"Week {int(nor_w48.iso_uke)}: {nor_w48.fyllingsgrad:.1%}, 20-year median {nor_w48['median']:.1%}",
+     "Verdict": "Matches (median differs by 0.1 points)"},
+    {"Claim": "Britain imported almost 30 TWh net in 2025 (Gregory)",
+     "Data": f"{net25:,.1f} TWh net across all GB links",
+     "Verdict": "Matches (GB rather than UK)"},
+])
+show(checks)
+```
+
+The figures check out. The one claim the data can only partly test is that the exports were gas-fired. Gas was running at high output whenever Britain exported during the December spell, but electricity on a grid can't be traced from a particular power station to a particular interconnector.
+
+## Limitations
+
+- **One side of the price difference.** Interconnector flows are set by the difference between prices at each end. This page shows GB prices only, so it describes when Britain exported, not why.
+- **Transmission-connected wind only.** Embedded wind is missing from FUELHH, so the wind figures understate total wind output.
+- **Seven weeks.** November and December 2026 included two unusual still spells and a very dry autumn in southern Norway. The patterns here may not hold in other winters.
+- **Data revisions.** FUELHH values are operational metering and can differ slightly from final settlement data.
+- **B6 is simplified.** The side of B6 is based on each link's connection point, not on NESO's network model.
+
+## Reproducing this analysis
+
+The repository is at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog). From the repository root:
+
+```bash
+# FUELHH, MID and INDO for 1 November to 18 December 2026
+python -m src.interconnectors.fetch
+# FUELHH for 2025
+python -m src.interconnectors.fetch --start 2025-01-01 --end 2025-12-31 --fuelhh-only
+# NVE reservoir statistics
+python -m src.interconnectors.fetch --nve-only
+```
+
+Exploration is in `notebooks/interconnectors-explore.ipynb`.
+
+## Next steps
+
+- **Continental prices.** Adding day-ahead prices for France, Belgium, the Netherlands, Germany, Norway (NO2) and Denmark (DK1) from the ENTSO-E Transparency Platform would show the price difference behind each flow. Those prices are not on ENTSO-E's list of data free for re-use, so they would inform the analysis rather than be republished here.
+- **Full December.** Rerun with data to 31 December once it is published.
+- **Embedded wind.** Add NESO's estimates of embedded wind, so the wind figures cover all wind farms.

@@ -237,6 +237,38 @@ def forecast_errors() -> str:
     return svg("\n".join(parts), "A dashed forecast line with a widening band of misses around it and a few large misses outside")
 
 
+def interconnectors() -> str:
+    """Britain (the dark mark) linked to the Continent (blues, right) and Ireland
+    (pale, left), with Norway as a reservoir running low (amber, top right)."""
+    gx, gy, gr = 540, 410, 60
+    parts = []
+    # Ireland: pale links out to the west
+    for x, y, r in [(150, 330, 24), (120, 480, 20), (230, 600, 16)]:
+        c = (x + gx) / 2
+        parts.append(f'<path d="M{gx} {gy} Q{c:.0f} {(y + gy) / 2 - 30:.0f} {x} {y}" fill="none" '
+                     f'stroke="{PALE}" stroke-width="9" stroke-linecap="round"/>')
+        parts.append(circle(x, y, r, PALE))
+    # the Continent: blue links of different weights
+    for x, y, r, w in [(1010, 360, 34, 16), (1080, 480, 26, 11), (990, 585, 30, 13), (840, 640, 20, 8)]:
+        c = (x + gx) / 2
+        parts.append(f'<path d="M{gx} {gy} Q{c:.0f} {(y + gy) / 2 + 40:.0f} {x} {y}" fill="none" '
+                     f'stroke="{BLUE}" stroke-width="{w}" stroke-linecap="round"/>')
+        parts.append(circle(x, y, r, BLUE))
+    # Norway: a reservoir, filled well below its usual level
+    tx, ty, tw, th = 860, 60, 230, 190
+    level = 0.42
+    water_y = ty + th * (1 - level)
+    parts.append(f'<path d="M{tx + 20} {ty + th} Q{(tx + gx) / 2:.0f} {ty + th - 20} {gx + 30} {gy - 52}" '
+                 f'fill="none" stroke="{AMBER}" stroke-width="14" stroke-linecap="round"/>')
+    parts.append(f'<rect x="{tx}" y="{water_y:.0f}" width="{tw}" height="{ty + th - water_y:.0f}" rx="10" fill="{AMBER}"/>')
+    parts.append(f'<path d="M{tx} {ty + th * 0.2:.0f} L{tx + tw} {ty + th * 0.2:.0f}" stroke="{LIGHT}" '
+                 f'stroke-width="5" stroke-dasharray="16 12" stroke-linecap="round"/>')
+    parts.append(f'<rect x="{tx}" y="{ty}" width="{tw}" height="{th}" rx="14" fill="none" '
+                 f'stroke="{LIGHT}" stroke-width="8"/>')
+    parts.append(circle(gx, gy, gr, INK))
+    return svg("\n".join(parts), "Britain linked to the Continent and Ireland, with a half-empty Norwegian reservoir")
+
+
 COVERS = {
     "plastic-exports": plastic_exports,
     "waste-operators": waste_operators,
@@ -244,6 +276,7 @@ COVERS = {
     "party-funding-companies": party_funding_companies,
     "grid-constraints": grid_constraints,
     "forecast-errors": forecast_errors,
+    "interconnectors-dunkelflaute": interconnectors,
 }
 
 if __name__ == "__main__":
