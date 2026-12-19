@@ -139,6 +139,13 @@ eu_non_oecd = con.sql("""
 s = share  # shorthand for inline figures
 ```
 
+```{python}
+# Load plotly.js once, in its own cell. Otherwise the loader script becomes a
+# second output of the first chart cell and Quarto splits that figure in two.
+from plotly.offline import init_notebook_mode
+init_notebook_mode(connected=True)
+```
+
 ## Summary
 
 ```{python}
