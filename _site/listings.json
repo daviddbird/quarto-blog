@@ -1,7 +1,8 @@
 [
   {
-    "listing": "/projects/index.html",
+    "listing": "/index.html",
     "items": [
+      "/projects/interconnectors-dunkelflaute/index.html",
       "/projects/forecast-errors/index.html",
       "/projects/grid-constraints/index.html",
       "/projects/plastic-exports/index.html",
@@ -11,8 +12,9 @@
     ]
   },
   {
-    "listing": "/index.html",
+    "listing": "/projects/index.html",
     "items": [
+      "/projects/interconnectors-dunkelflaute/index.html",
       "/projects/forecast-errors/index.html",
       "/projects/grid-constraints/index.html",
       "/projects/plastic-exports/index.html",
