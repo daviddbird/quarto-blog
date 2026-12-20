@@ -301,6 +301,33 @@ def grid_queue() -> str:
             parts.append(circle(x, y, r - 1.5, "none", f'stroke="{col}" stroke-width="3.5"'))
     return svg("\n".join(parts), "A long winding queue of hollow rings behind one connection point, only the front few solid")
 
+
+def b6_winter() -> str:
+    """A winter of days as a row of stacked bars standing on a dashed boundary: mostly
+    blue (wind) and pale (other); on about one day in five, gas (amber) leads."""
+    rng = random.Random(26)
+    parts = []
+    y_at = lambda x: 575 - (x - 60) * 0.06  # noqa: E731  gently sloping, like B6
+    n, x0, x1 = 38, 90, 1110
+    step = (x1 - x0) / (n - 1)
+    bw = step * 0.62
+    for i in range(n):
+        x = x0 + i * step
+        base = y_at(x) - 22
+        gas_day = rng.random() < 0.2
+        total = rng.choice([60, 90, 120, 160, 220, 300, 380]) if not gas_day else rng.choice([70, 100, 140])
+        if gas_day:
+            segs = [(total * 0.55, AMBER), (total * 0.25, BLUE), (total * 0.2, PALE)]
+        else:
+            segs = [(total * 0.75, BLUE), (total * 0.1, LIGHT), (total * 0.15, PALE)]
+        y = base
+        for h, col in segs:
+            parts.append(f'<rect x="{x - bw / 2:.1f}" y="{y - h:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{col}"/>')
+            y -= h
+    parts.append(f'<path d="M40 {y_at(40):.0f} L1160 {y_at(1160):.0f}" stroke="{INK}" stroke-width="7" '
+                 f'stroke-dasharray="26 16" stroke-linecap="round"/>')
+    return svg("\n".join(parts), "A winter of days as stacked bars above a dashed boundary, mostly blue with some amber")
+
 COVERS = {
     "plastic-exports": plastic_exports,
     "waste-operators": waste_operators,
@@ -310,6 +337,7 @@ COVERS = {
     "forecast-errors": forecast_errors,
     "interconnectors-dunkelflaute": interconnectors,
     "grid-queue": grid_queue,
+    "b6-winter": b6_winter,
 }
 
 if __name__ == "__main__":
