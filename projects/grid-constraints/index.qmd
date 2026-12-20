@@ -2,6 +2,7 @@
 title: "Britain's power bottleneck: one winter Monday at the Scottish border"
 description: "Open data from Elexon and NESO on 7 December 2026: Scottish power stations turned down because the grid couldn't carry their output south, replacement power from England and Wales costing up to £890/MWh, and what the bottleneck costs over a year."
 date: "2026-12-16"
+date-modified: "2026-12-20"
 image: cover.svg
 open-graph:
   image: cover.png
@@ -102,8 +103,17 @@ indo = indo[indo["settlementDate"].astype(str) == DAY].sort_values("settlementPe
 peak = indo.loc[indo["demand"].idxmax()]
 
 # --- Accepted bids and offers by unit -------------------------------------------
-vols = q(f"SELECT * FROM '{D}/disptav_{TAG}.parquet'")
-vols = vols[vols["dataType"] == "Original"]
+vols_all = q(f"SELECT * FROM '{D}/disptav_{TAG}.parquet'")
+# Elexon reports each unit's accepted volume in four dataType rows. "Original" alone leaves
+# out much of it (corrected 20 Dec 2026, see the note at the top): use the larger of
+# "Original" and "Tagged" for each unit, half-hour and side, which is consistent with the
+# cashflows. The bid-offer pair detail for the price chart still comes from "Original".
+vols = vols_all[vols_all["dataType"] == "Original"]
+_t = (vols_all[vols_all["dataType"].isin(["Original", "Tagged"])]
+      .pivot_table(index=["bmUnit", "settlementPeriod", "side"], columns="dataType",
+                   values="totalVolumeAccepted", aggfunc="sum", fill_value=0))
+_t["vol"] = _t["Original"].where(_t["Original"].abs() >= _t["Tagged"].abs(), _t["Tagged"])
+unit_vols = _t["vol"].reset_index()
 cash = q(f"SELECT * FROM '{D}/ebocf_{TAG}.parquet'")
 units = q(f"SELECT * FROM '{D}/bmunits.parquet'").drop_duplicates("elexonBmUnit")
 psd = q(f"SELECT * FROM '{D}/psd_bmu_locations.parquet'")
@@ -120,7 +130,7 @@ psd = pd.concat([psd[~psd["bmUnit"].isin(MANUAL["bmUnit"])], MANUAL], ignore_ind
 boalf = q(f"SELECT * FROM '{D}/boalf_{TAG}.parquet'")
 so_units = set(boalf.loc[boalf["soFlag"] == True, "bmUnit"])  # noqa: E712
 
-v = vols.groupby(["bmUnit", "side"])["totalVolumeAccepted"].sum().unstack(fill_value=0)
+v = unit_vols.groupby(["bmUnit", "side"])["vol"].sum().unstack(fill_value=0)
 c = cash.groupby(["bmUnit", "side"])["totalCashflow"].sum().unstack(fill_value=0)
 day = (v.rename(columns={"bid": "down_mwh", "offer": "up_mwh"})
         .join(c.rename(columns={"bid": "bid_gbp", "offer": "offer_gbp"}), how="outer")
@@ -227,6 +237,12 @@ first_fy, last_full_fy = annual.index[0], annual.index[-2]
 from plotly.offline import init_notebook_mode
 init_notebook_mode(connected=True)
 ```
+
+::: {.callout-note}
+## Correction, 20 December 2026
+
+An earlier version of this page understated the volumes turned down. Elexon reports each unit's accepted volume in four rows, and the page used only one of them ("Original"), which leaves out part of the volume. With the full volumes, turn-down north of B6 on 7 December was 24,980 MWh, not 22,640 MWh: Peterhead 16,430 MWh (previously 15,610), wind 5,150 MWh (4,440) and hydro 1,450 MWh (640). Payments, prices, the turn-up in England and Wales and the checks against the Sky News explainer are unchanged. The [winter follow-up](../b6-winter/index.qmd#checking-the-figures) explains the fix and checks the full volumes against NESO's own figures.
+:::
 
 ## Summary
 
@@ -474,5 +490,5 @@ Exploration is in `notebooks/grid-constraints-explore.ipynb`.
 ## Next steps
 
 - **Forecasting.** NESO's engineers say the gap between forecast and actual supply and demand is getting wider. Elexon publishes wind and demand forecasts alongside outturns, so that claim can be tested directly.
-- **More days.** Run the same analysis for a whole winter, to see how typical 7 December was and how often the Scottish units paid rather than were paid.
+- **More days.** Done for winter 2025-26: see [Who gets turned down north of B6?](../b6-winter/index.qmd), which looks at how typical 7 December was and how often the Scottish units paid rather than were paid.
 - **Better locations.** Hand-label the larger units the Power Station Dictionary misses.
