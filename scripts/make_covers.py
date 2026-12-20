@@ -269,6 +269,38 @@ def interconnectors() -> str:
     return svg("\n".join(parts), "Britain linked to the Continent and Ireland, with a half-empty Norwegian reservoir")
 
 
+def grid_queue() -> str:
+    """A long queue winding back from one connection point (the dark bar). Almost
+    every place is a hollow ring, a position held; only the front few are solid,
+    and amber marks the tiny part actually being built."""
+    parts = []
+    gx, gy = 150, 337
+    parts.append(f'<rect x="{gx - 18}" y="{gy - 88}" width="36" height="176" rx="10" fill="{INK}"/>')
+    # a winding path, sampled at even spacing so the places don't overlap
+    dense = []
+    for i in range(4001):
+        t = i / 4000
+        x = gx + 70 + t * 960
+        y = gy + math.sin(t * math.pi * 3.4) * (40 + 210 * t)
+        dense.append((x, y))
+    pts, acc, spacing = [dense[0]], 0.0, 34
+    for (x0, y0), (x1, y1) in zip(dense, dense[1:]):
+        acc += math.hypot(x1 - x0, y1 - y0)
+        if acc >= spacing:
+            pts.append((x1, y1))
+            acc = 0.0
+    n = len(pts)
+    for i, (x, y) in enumerate(pts):
+        r = 14 - 6 * i / n
+        if i < 2:
+            parts.append(circle(x, y, r + 2, AMBER))
+        elif i < 5:
+            parts.append(circle(x, y, r, BLUE))
+        else:
+            col = LIGHT if i < 16 else PALE
+            parts.append(circle(x, y, r - 1.5, "none", f'stroke="{col}" stroke-width="3.5"'))
+    return svg("\n".join(parts), "A long winding queue of hollow rings behind one connection point, only the front few solid")
+
 COVERS = {
     "plastic-exports": plastic_exports,
     "waste-operators": waste_operators,
@@ -277,6 +309,7 @@ COVERS = {
     "grid-constraints": grid_constraints,
     "forecast-errors": forecast_errors,
     "interconnectors-dunkelflaute": interconnectors,
+    "grid-queue": grid_queue,
 }
 
 if __name__ == "__main__":

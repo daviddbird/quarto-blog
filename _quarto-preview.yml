@@ -1,0 +1,4 @@
+# Used with: quarto preview --profile preview
+# Shows draft pages while previewing; the main config keeps them gone on render.
+website:
+  draft-mode: visible

@@ -1,0 +1,263 @@
+---
+title: "Britain's grid queue: far from the demand, and mostly not yet built"
+description: "Open data from NESO and Ofgem, December 2026: almost 600 GW of generation is queued to connect to Britain's transmission grid, four-fifths of it still at the scoping stage, and the data centres asking for power are mostly queued in England, while much of the new wind is in Scotland."
+date: "2026-12-20"
+image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
+categories: [electricity, energy, data centres, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import sys
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import plotly.express as px
+from IPython.display import HTML, display
+
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path.insert(0, str(_SRC))
+sys.path.insert(0, str(_SRC.parent))
+import site_style  # noqa: E402  sets the site's Plotly template
+from site_style import AMBER, BLUE, LIGHT_BLUE, MUTED  # noqa: E402
+from src.grid_queue import ofgem  # noqa: E402
+
+ROOT = _SRC.parent
+D = ROOT / "data" / "interim" / "grid_queue"
+SOURCE_FILE = (D / "tec_source.txt").read_text().strip()
+p = duckdb.sql(f"SELECT * FROM '{D / 'tec_projects.parquet'}'").df()
+q = p[p["queue_gw"] > 0].copy()
+
+
+def show(df, **kwargs):
+    display(HTML(df.to_html(index=False, border=0, classes="table table-sm", **kwargs)))
+
+
+AREAS = {"NGET": "England and Wales", "SPT": "South Scotland", "SHET": "North Scotland"}
+
+# --- Headline figures --------------------------------------------------------------
+queue_gw = q["queue_gw"].sum()
+n_queue = len(q)
+by_status = q.groupby("status")["queue_gw"].sum()
+scoping_gw = by_status.get("Scoping", 0)
+building_gw = by_status.get("Under Construction/Commissioning", 0)
+by_gate = q.groupby("gate")["queue_gw"].sum()
+no_date_gw = q.loc[q["connect_year"].isna(), "queue_gw"].sum()
+
+# --- Where the demand is queued vs where the generation is queued ------------------
+gen = (q[q["host_to"].isin(AREAS)].groupby("host_to")
+       .agg(gen_gw=("queue_gw", "sum"),
+            wind_gw=("queue_gw", lambda s: s[q.loc[s.index, "is_wind"]].sum()))
+       .reset_index())
+areas = ofgem.TRANSMISSION_BY_TO.merge(gen, on="host_to")
+areas["area"] = areas["host_to"].map(AREAS)
+for c in ["dc_gw", "gen_gw", "wind_gw"]:
+    areas[c + "_share"] = areas[c] / areas[c].sum()
+scot = areas[areas["host_to"].isin(["SPT", "SHET"])]
+```
+
+```{python}
+# Load plotly.js once, in its own cell. Otherwise the loader script becomes a
+# second output of the first chart cell and Quarto splits that figure in two.
+from plotly.offline import init_notebook_mode
+init_notebook_mode(connected=True)
+```
+
+```{python}
+#| output: asis
+print(f"""Britain's queue for grid connections has become a story in its own right. In December 2026 Ofgem counted
+{ofgem.TOTAL_GW} GW of data centre demand waiting to connect, across {ofgem.TOTAL_PROJECTS} projects, with only
+{ofgem.BY_2030_GW} GW due to connect by 2030. Of the {ofgem.TRANSMISSION_GW} GW queued for the transmission
+network, just {ofgem.TRANSMISSION_UNDER_CONSTRUCTION_GW} GW was reported to have reached construction
+commencement (developers self-reported their stage to NESO in March 2026). On 18 December
+the Government asked NESO and the network companies to stop issuing the next round of connection offers (Gate 2
+Phase 2) while it reconsiders the process.
+
+A queue entry is not a power station or a data centre. This page uses NESO's register of projects holding
+transmission contracts to ask two questions: how far along is the generation queue, and is it in the same
+place as the demand that wants to connect?
+
+**In short:**
+
+- **{queue_gw:,.0f} GW** of generation and storage is still to connect to the transmission grid, across {n_queue:,} projects.
+  Of that, **{scoping_gw:,.0f} GW ({scoping_gw / queue_gw:.0%}) is at the scoping stage**, and {building_gw:,.1f} GW is under construction.
+- Data centres and new generation are queued in different places. England and Wales hold
+  **{areas.loc[areas.host_to == 'NGET', 'dc_gw_share'].iloc[0]:.0%} of transmission-connected data centre demand**,
+  while Scotland holds **{scot['wind_gw_share'].sum():.0%} of the queued wind** but only {scot['dc_gw_share'].sum():.0%} of the data centre demand.
+- "The queue" depends on what you count: {by_gate.get('Gate 1', 0):,.0f} GW is tagged Gate 1, {by_gate.get('Gate 2', 0):,.0f} GW Gate 2,
+  and {by_gate.get('no gate yet', 0):,.0f} GW has no gate recorded yet.
+""")
+```
+
+## Where the queue is
+
+Ofgem's figures cover data centres connecting to both the transmission and distribution networks.
+Only the transmission figures can be set against NESO's register, which covers transmission
+contracts only, so the comparison below uses those: `{python} f"{ofgem.TRANSMISSION_GW}"` GW of the `{python} f"{ofgem.TOTAL_GW}"` GW.
+
+```{python}
+#| label: fig-map
+#| fig-cap: "Each transmission area's share of Great Britain's transmission queue: data centre demand (Ofgem, December 2026), and generation, storage and wind still to connect (NESO TEC register). The dashed line is a rough guide to the B6 boundary between Scotland and England. Boundaries: NESO DNO licence areas, approximate."
+import json
+
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
+
+geo = json.loads((D / "dno_areas.geojson").read_text())
+lic = pd.DataFrame([{"id": f["id"], "host_to": f["properties"]["host_to"]} for f in geo["features"]])
+PANELS = [("dc_gw", "Data centre demand"), ("gen_gw", "Generation and storage"), ("wind_gw", "Wind")]
+LABEL_AT = {"NGET": (-1.6, 52.6), "SPT": (-3.9, 55.55), "SHET": (-4.4, 57.3)}
+B6_LINE = [(-3.6, 54.56), (-3.05, 54.98), (-2.0, 55.78), (-1.2, 56.39)]
+
+fig = make_subplots(rows=1, cols=3, specs=[[{"type": "geo"}] * 3],
+                    subplot_titles=[t for _, t in PANELS], horizontal_spacing=0.01)
+for i, (col, _) in enumerate(PANELS, start=1):
+    share = areas.set_index("host_to")[col + "_share"]
+    gw = areas.set_index("host_to")[col]
+    z = lic["host_to"].map(share)
+    fig.add_trace(go.Choropleth(
+        geojson=geo, locations=lic["id"], z=z, featureidkey="id",
+        zmin=0, zmax=1, colorscale=[[0, "#eef3f9"], [1, BLUE]], showscale=False,
+        marker_line_color="rgba(255,255,255,0.35)", marker_line_width=0.4,
+        customdata=lic["host_to"].map(AREAS),
+        hovertemplate="%{customdata}: %{z:.0%}<extra></extra>"), row=1, col=i)
+    fig.add_trace(go.Scattergeo(
+        lon=[LABEL_AT[t][0] for t in AREAS], lat=[LABEL_AT[t][1] for t in AREAS], mode="text",
+        text=[f"<b>{share[t]:.0%}</b><br>{gw[t]:,.0f} GW" if gw[t] >= 10 else f"<b>{share[t]:.0%}</b><br>{gw[t]:,.1f} GW"
+              for t in AREAS],
+        textfont=dict(size=11, color=["white" if share[t] > 0.55 else "#1f2a37" for t in AREAS]),
+        hoverinfo="skip", showlegend=False), row=1, col=i)
+    fig.add_trace(go.Scattergeo(
+        lon=[p[0] for p in B6_LINE], lat=[p[1] for p in B6_LINE], mode="lines",
+        line=dict(color=AMBER, width=2, dash="dash"), hoverinfo="skip", showlegend=False), row=1, col=i)
+fig.update_geos(visible=False, projection_type="mercator",
+                lonaxis_range=[-7.8, 2.0], lataxis_range=[49.9, 59.0])
+fig.update_layout(height=560, margin=dict(l=0, r=0, t=40, b=0))
+fig.show()
+```
+
+```{python}
+t = areas[["area", "dc_gw", "gen_gw", "wind_gw"]].rename(columns={
+    "area": "Area", "dc_gw": "Data centre demand (GW)",
+    "gen_gw": "Generation and storage to connect (GW)", "wind_gw": "of which wind (GW)"})
+show(t.round(1))
+```
+
+```{python}
+#| output: asis
+print(f"""Scotland has {scot['gen_gw'].sum():,.0f} GW of generation and storage queued, {scot['wind_gw'].sum():,.0f} GW of it wind,
+against {scot['dc_gw'].sum():,.1f} GW of queued data centre demand. Most of the demand is queued south of the bottleneck
+that already limits how much Scottish power can reach England: on windy days Scottish wind farms are paid to turn
+down because the grid can't carry their output south (see [the B6 post](../grid-constraints/)).
+That points to a possible mismatch worth investigating, not to where new data centres should go. This is a
+comparison of queues across three very large areas: it can't show which substations have spare capacity, or whether
+any particular data centre could connect in Scotland, and it says nothing about what will be built.""")
+```
+
+## How far along it is
+
+```{python}
+#| label: fig-status
+#| fig-cap: "Generation and storage still to connect to the transmission grid, by project stage, GW."
+s = by_status[by_status > 0].reset_index()
+s.columns = ["Stage", "GW"]
+fig = px.bar(s, x="GW", y="Stage", orientation="h", labels={"Stage": ""}, color_discrete_sequence=[BLUE])
+fig.update_layout(margin=dict(t=20), yaxis=dict(categoryorder="array", categoryarray=list(s["Stage"])))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""Only {building_gw:,.1f} GW, {building_gw / queue_gw:.1%} of the queue, is under construction. The same
+pattern Ofgem found for data centres holds on the generation side: most of the queue is at an early stage.
+Early-stage projects aren't fake, and many will go ahead, but the register can't say which ones. Some will be
+resized, moved or dropped, so the queue's total is an upper bound on what will connect, not a forecast.""")
+```
+
+## What counts as "the queue"
+
+```{python}
+#| label: fig-gates
+#| fig-cap: "Generation and storage still to connect, by gate and connection year in the register, GW."
+g = q.copy()
+g["year_band"] = g["year_band"].replace({"nan": "no date"})
+g = g.groupby(["gate", "year_band"])["queue_gw"].sum().reset_index()
+fig = px.bar(g, x="gate", y="queue_gw", color="year_band",
+             category_orders={"gate": ["Gate 2", "Gate 1", "no gate yet"],
+                              "year_band": ["by 2030", "2031-35", "2036 or later", "no date"]},
+             color_discrete_map={"by 2030": BLUE, "2031-35": LIGHT_BLUE, "2036 or later": AMBER, "no date": "#9aa5b1"},
+             labels={"gate": "", "queue_gw": "GW", "year_band": ""})
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""Under connections reform, Gate 2 projects are those judged ready and needed, and get firm dates; Gate 1
+projects don't. In the register, {by_gate.get('Gate 2', 0):,.0f} GW is tagged Gate 2 and {by_gate.get('Gate 1', 0):,.0f} GW
+Gate 1, while {by_gate.get('no gate yet', 0):,.0f} GW has no gate recorded. NESO fills in the gate only once a project's
+reformed agreement has been countersigned, so these are projects whose status under reform isn't settled in the register.
+Headline totals for "the queue" can differ by hundreds of gigawatts depending on which of these are counted.""")
+```
+
+## Limitations
+
+- **Different sources, different dates.** Ofgem's data centre figures are its own reconstruction from
+  NESO and network company data, published 7 December 2026. The TEC register used here is `{python} SOURCE_FILE`.
+- **Area level only.** The map compares three transmission areas, each covering a large part of Britain. It can't
+  show spare capacity at individual substations, or whether a given site could connect.
+- **Stage is not outcome.** A project at scoping may still be built; the register records how far along projects
+  are, not which will go ahead.
+- **Transmission only.** The TEC register doesn't cover distribution-connected projects, so
+  `{python} f"{ofgem.DISTRIBUTION_GW}"` GW of data centre demand is left out of the comparison.
+- **Staged projects.** Each project is counted once at its largest contracted capacity; where early stages are
+  already built, only the remainder counts as queue.
+- **Gate field.** NESO added the gate column in November 2025 and fills it in only once a reformed agreement
+  has been countersigned, so a blank gate means "not yet countersigned", not "outside the reformed queue".
+- **Possible double counting.** NESO notes that capacity across stages and technology types is presented in
+  aggregate, which may produce duplicate entries. Taking each project's largest capacity once removes repeats
+  within a project, but not any that appear under different project IDs.
+- **Ofgem figures typed in.** Ofgem published no data file, so its figures are copied from the PDF.
+
+## Data and reproducing this analysis
+
+- NESO, [GIS Boundaries for GB DNO Licence Areas](https://www.neso.energy/data-portal/gis-boundaries-gb-dno-license-areas), 20240503, NESO Open Data Licence.
+- NESO, [Transmission Entry Capacity (TEC) register](https://www.neso.energy/data-portal/transmission-entry-capacity-tec-register), NESO Open Data Licence.
+- Ofgem, [Demand Connections: Data Centre Queue Analysis](https://www.ofgem.gov.uk/sites/default/files/2026-12/Queue-analysis-publication.pdf), 7 December 2026, Open Government Licence.
+
+From the repository root:
+
+```bash
+python -m src.grid_queue.fetch   # latest TEC register from NESO
+python -m src.grid_queue.build   # one row per project, data/interim/grid_queue/
+# save NESO's DNO licence area GeoJSON (20240503) in data/raw/grid-queue/ by hand, then:
+python -m src.grid_queue.boundaries   # map boundaries, converted to longitude/latitude
+```
+
+## Related work
+
+Piclo's [Distributed and flexible](https://distributed-and-flexible.piclo.com/) white paper and interactive model
+(December 2026) look at the same queue from the distribution side: substation capacity, where data centre demand
+could connect, and how flexibility could let it connect sooner. It uses Ofgem's queue analysis and distribution
+operators' open data rather than the TEC register, so it complements this page rather than repeating it. Piclo runs
+a flexibility marketplace, and the paper argues for one.
+
+## Next steps
+
+- **Generation by substation.** Place the queued generation at its connection substation instead of by area. Many of
+  the largest entries are new "connection nodes" with no public location, so this means matching names to
+  substation datasets by hand for the biggest sites.
+- **Track the queue over time.** NESO updates the register twice a week. Saving a copy each month would show how the
+  Phase 2 pause and Ofgem's proposed data centre reforms change the queue.
+- **The distribution queue.** Ofgem's 17.5 GW of distribution-connected data centre demand is left out here. Distribution
+  operators publish their own queue and capacity data, which could bring it into the comparison.
+- **Denmark.** Compare Britain's approach with Denmark's mix of a national grid and local energy systems.
