@@ -273,18 +273,11 @@
     "text": "Reproducing this analysis\nRun the concentration pipeline first, then load the Companies House file and run the validation. From the repository root:\n# Download the Free Company Data Product (one CSV) into data/raw/companies_house/&lt;snapshot date&gt;/\n# then convert it to Parquet and write a manifest\npython src/companies_house/load.py\n\n# Validate company donors against it and write company_donors.parquet\npython src/party_funding/companies.py"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "\nI turn messy, real-world data into decisions people can act on.\n",
+    "objectID": "projects/index.html",
+    "href": "projects/index.html",
+    "title": "Projects",
     "section": "",
-    "text": "I’m a data analyst based in Edinburgh. These projects use public UK data and show the method as well as the result.\n\nSee all projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 16, 2026\n\n\n\n\n\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "index.html#recent-projects",
-    "href": "index.html#recent-projects",
-    "title": "\nI turn messy, real-world data into decisions people can act on.\n",
-    "section": "",
-    "text": "Dec 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 16, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "Britain’s grid queue: far from the demand, and mostly not yet built\n\n\n\nelectricity\n\n\nenergy\n\n\ndata centres\n\n\npublic data\n\n\n\nOpen data from NESO and Ofgem, December 2026: almost 600 GW of generation is queued to connect to Britain’s transmission grid, four-fifths of it still at the scoping stage…\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhen the wind drops: Britain’s interconnectors in the winter of 2026\n\n\n\nelectricity\n\n\nenergy\n\n\npublic data\n\n\n\nHalf-hourly Elexon data for November and December 2026: when Britain exported power to the Continent, what was running at home, how much came from Norway as its reservoirs…\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIs Britain’s grid getting harder to forecast?\n\n\n\nelectricity\n\n\nenergy\n\n\nforecasting\n\n\npublic data\n\n\n\nNESO’s control room engineers say the gap between forecast and actual supply and demand is widening. Eight years of open forecast and outturn data show that the misses have…\n\n\n\nDec 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBritain’s power bottleneck: one winter Monday at the Scottish border\n\n\n\nelectricity\n\n\nenergy\n\n\npublic data\n\n\n\nOpen data from Elexon and NESO on 7 December 2026: Scottish power stations turned down because the grid couldn’t carry their output south, replacement power from England and…\n\n\n\nDec 16, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhere does the UK’s plastic waste go?\n\n\n\ntrade data\n\n\nplastic waste\n\n\n\nFifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China’s import ban to Türkiye, and what the EU’s 2026…\n\n\n\nDec 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWho really handles England’s waste?\n\n\n\nCompanies House\n\n\nentity matching\n\n\n\nLinking waste site operators to Companies House legal entities and parent groups, and what that does to the picture of who handles England’s waste.\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCompany donors to UK political parties, checked against Companies House\n\n\n\npolitical funding\n\n\nCompanies House\n\n\n\nHow many company donors can be tied to a real company, how many registration numbers on the register are wrong, and what the companies that give look like.\n\n\n\nDec 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDonor concentration in UK political party funding\n\n\n\npolitical funding\n\n\nentity resolution\n\n\n\nHow much of each party’s reported donation income comes from its largest donors, and how sensitive is that to what we count as a donor?\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -294,11 +287,74 @@
     "text": "I’m a data analyst based in Edinburgh. I enjoy the part of analysis that comes before the charts: working out what the question really is, getting messy data into a trustworthy shape, and explaining the result so people can act on it. I work mostly in SQL and Python, with R, Power BI and Microsoft Fabric where the job calls for them.\nI started in GIS at Esri UK, where I spent seven years supporting projects, before retraining in data analysis at CodeClan in 2019. I then worked as a data scientist at Topolytics working on a digital waste tracking POC, and as a business intelligence analyst at the University of Edinburgh’s School of Engineering working on their Work Allocation Management (WAM) system and helping to improve reporting within the School. Since October 2025 I’ve been a data analyst at Hyble, working on data pipelines and reporting in Microsoft Fabric and Power BI, integrating HubSpot and UserPilot data. I also use Claude to work faster and more carefully, and I’ve built tools for my team’s commercial staff.\nThis site is where I work through problems in public. Every project uses open data, shows the method as well as the result, and links to the code.\nContact me on LinkedIn"
   },
   {
-    "objectID": "projects/index.html",
-    "href": "projects/index.html",
-    "title": "Projects",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "\nI turn messy, real-world data into decisions people can act on.\n",
     "section": "",
-    "text": "When the wind drops: Britain’s interconnectors in the winter of 2026\n\n\n\nelectricity\n\n\nenergy\n\n\npublic data\n\n\n\nHalf-hourly Elexon data for November and December 2026: when Britain exported power to the Continent, what was running at home, how much came from Norway as its reservoirs…\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nIs Britain’s grid getting harder to forecast?\n\n\n\nelectricity\n\n\nenergy\n\n\nforecasting\n\n\npublic data\n\n\n\nNESO’s control room engineers say the gap between forecast and actual supply and demand is widening. Eight years of open forecast and outturn data show that the misses have…\n\n\n\nDec 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBritain’s power bottleneck: one winter Monday at the Scottish border\n\n\n\nelectricity\n\n\nenergy\n\n\npublic data\n\n\n\nOpen data from Elexon and NESO on 7 December 2026: Scottish power stations turned down because the grid couldn’t carry their output south, replacement power from England and…\n\n\n\nDec 16, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhere does the UK’s plastic waste go?\n\n\n\ntrade data\n\n\nplastic waste\n\n\n\nFifteen years of HMRC trade data on UK plastic waste exports: how each new restriction has redirected the flow, from China’s import ban to Türkiye, and what the EU’s 2026…\n\n\n\nDec 12, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWho really handles England’s waste?\n\n\n\nCompanies House\n\n\nentity matching\n\n\n\nLinking waste site operators to Companies House legal entities and parent groups, and what that does to the picture of who handles England’s waste.\n\n\n\nDec 11, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCompany donors to UK political parties, checked against Companies House\n\n\n\npolitical funding\n\n\nCompanies House\n\n\n\nHow many company donors can be tied to a real company, how many registration numbers on the register are wrong, and what the companies that give look like.\n\n\n\nDec 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDonor concentration in UK political party funding\n\n\n\npolitical funding\n\n\nentity resolution\n\n\n\nHow much of each party’s reported donation income comes from its largest donors, and how sensitive is that to what we count as a donor?\n\n\n\nDec 5, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "I’m a data analyst based in Edinburgh. These projects use public UK data and show the method as well as the result.\n\nSee all projects\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 17, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html#recent-projects",
+    "href": "index.html#recent-projects",
+    "title": "\nI turn messy, real-world data into decisions people can act on.\n",
+    "section": "",
+    "text": "Dec 20, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 19, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDec 17, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/grid-queue/index.html",
+    "href": "projects/grid-queue/index.html",
+    "title": "Britain’s grid queue: far from the demand, and mostly not yet built",
+    "section": "",
+    "text": "Britain’s queue for grid connections has become a story in its own right. In December 2026 Ofgem counted 75.8 GW of data centre demand waiting to connect, across 373 projects, with only 8.2 GW due to connect by 2030. Of the 58.3 GW queued for the transmission network, just 1.7 GW was reported to have reached construction commencement (developers self-reported their stage to NESO in March 2026). On 18 December the Government asked NESO and the network companies to stop issuing the next round of connection offers (Gate 2 Phase 2) while it reconsiders the process.\nA queue entry is not a power station or a data centre. This page uses NESO’s register of projects holding transmission contracts to ask two questions: how far along is the generation queue, and is it in the same place as the demand that wants to connect?\nIn short:"
+  },
+  {
+    "objectID": "projects/grid-queue/index.html#where-the-queue-is",
+    "href": "projects/grid-queue/index.html#where-the-queue-is",
+    "title": "Britain’s grid queue: far from the demand, and mostly not yet built",
+    "section": "Where the queue is",
+    "text": "Where the queue is\nOfgem’s figures cover data centres connecting to both the transmission and distribution networks. Only the transmission figures can be set against NESO’s register, which covers transmission contracts only, so the comparison below uses those: 58.3 GW of the 75.8 GW.\n\n\n\n\n                            \n                                            \n\n\nFigure 1: Each transmission area’s share of Great Britain’s transmission queue: data centre demand (Ofgem, December 2026), and generation, storage and wind still to connect (NESO TEC register). The dashed line is a rough guide to the B6 boundary between Scotland and England. Boundaries: NESO DNO licence areas, approximate.\n\n\n\n\n\n\n\n\n\n\nArea\nData centre demand (GW)\nGeneration and storage to connect (GW)\nof which wind (GW)\n\n\n\n\nEngland and Wales\n50.0\n441.0\n97.6\n\n\nSouth Scotland\n7.1\n71.1\n24.8\n\n\nNorth Scotland\n1.2\n80.2\n42.2\n\n\n\n\n\n\nScotland has 151 GW of generation and storage queued, 67 GW of it wind, against 8.3 GW of queued data centre demand. Most of the demand is queued south of the bottleneck that already limits how much Scottish power can reach England: on windy days Scottish wind farms are paid to turn down because the grid can’t carry their output south (see the B6 post). That points to a possible mismatch worth investigating, not to where new data centres should go. This is a comparison of queues across three very large areas: it can’t show which substations have spare capacity, or whether any particular data centre could connect in Scotland, and it says nothing about what will be built."
+  },
+  {
+    "objectID": "projects/grid-queue/index.html#how-far-along-it-is",
+    "href": "projects/grid-queue/index.html#how-far-along-it-is",
+    "title": "Britain’s grid queue: far from the demand, and mostly not yet built",
+    "section": "How far along it is",
+    "text": "How far along it is\n\n\n\n\n                            \n                                            \n\n\nFigure 2: Generation and storage still to connect to the transmission grid, by project stage, GW.\n\n\n\n\nOnly 7.7 GW, 1.3% of the queue, is under construction. The same pattern Ofgem found for data centres holds on the generation side: most of the queue is at an early stage. Early-stage projects aren’t fake, and many will go ahead, but the register can’t say which ones. Some will be resized, moved or dropped, so the queue’s total is an upper bound on what will connect, not a forecast."
+  },
+  {
+    "objectID": "projects/grid-queue/index.html#what-counts-as-the-queue",
+    "href": "projects/grid-queue/index.html#what-counts-as-the-queue",
+    "title": "Britain’s grid queue: far from the demand, and mostly not yet built",
+    "section": "What counts as “the queue”",
+    "text": "What counts as “the queue”\n\n\n\n\n                            \n                                            \n\n\nFigure 3: Generation and storage still to connect, by gate and connection year in the register, GW.\n\n\n\n\nUnder connections reform, Gate 2 projects are those judged ready and needed, and get firm dates; Gate 1 projects don’t. In the register, 27 GW is tagged Gate 2 and 347 GW Gate 1, while 219 GW has no gate recorded. NESO fills in the gate only once a project’s reformed agreement has been countersigned, so these are projects whose status under reform isn’t settled in the register. Headline totals for “the queue” can differ by hundreds of gigawatts depending on which of these are counted."
+  },
+  {
+    "objectID": "projects/grid-queue/index.html#limitations",
+    "href": "projects/grid-queue/index.html#limitations",
+    "title": "Britain’s grid queue: far from the demand, and mostly not yet built",
+    "section": "Limitations",
+    "text": "Limitations\n\nDifferent sources, different dates. Ofgem’s data centre figures are its own reconstruction from NESO and network company data, published 7 December 2026. The TEC register used here is tec-register-2026-12-20.csv.\nArea level only. The map compares three transmission areas, each covering a large part of Britain. It can’t show spare capacity at individual substations, or whether a given site could connect.\nStage is not outcome. A project at scoping may still be built; the register records how far along projects are, not which will go ahead.\nTransmission only. The TEC register doesn’t cover distribution-connected projects, so 17.5 GW of data centre demand is left out of the comparison.\nStaged projects. Each project is counted once at its largest contracted capacity; where early stages are already built, only the remainder counts as queue.\nGate field. NESO added the gate column in November 2025 and fills it in only once a reformed agreement has been countersigned, so a blank gate means “not yet countersigned”, not “outside the reformed queue”.\nPossible double counting. NESO notes that capacity across stages and technology types is presented in aggregate, which may produce duplicate entries. Taking each project’s largest capacity once removes repeats within a project, but not any that appear under different project IDs.\nOfgem figures typed in. Ofgem published no data file, so its figures are copied from the PDF."
+  },
+  {
+    "objectID": "projects/grid-queue/index.html#data-and-reproducing-this-analysis",
+    "href": "projects/grid-queue/index.html#data-and-reproducing-this-analysis",
+    "title": "Britain’s grid queue: far from the demand, and mostly not yet built",
+    "section": "Data and reproducing this analysis",
+    "text": "Data and reproducing this analysis\n\nNESO, GIS Boundaries for GB DNO Licence Areas, 20240503, NESO Open Data Licence.\nNESO, Transmission Entry Capacity (TEC) register, NESO Open Data Licence.\nOfgem, Demand Connections: Data Centre Queue Analysis, 7 December 2026, Open Government Licence.\n\nFrom the repository root:\npython -m src.grid_queue.fetch   # latest TEC register from NESO\npython -m src.grid_queue.build   # one row per project, data/interim/grid_queue/\n# save NESO's DNO licence area GeoJSON (20240503) in data/raw/grid-queue/ by hand, then:\npython -m src.grid_queue.boundaries   # map boundaries, converted to longitude/latitude"
+  },
+  {
+    "objectID": "projects/grid-queue/index.html#related-work",
+    "href": "projects/grid-queue/index.html#related-work",
+    "title": "Britain’s grid queue: far from the demand, and mostly not yet built",
+    "section": "Related work",
+    "text": "Related work\nPiclo’s Distributed and flexible white paper and interactive model (December 2026) look at the same queue from the distribution side: substation capacity, where data centre demand could connect, and how flexibility could let it connect sooner. It uses Ofgem’s queue analysis and distribution operators’ open data rather than the TEC register, so it complements this page rather than repeating it. Piclo runs a flexibility marketplace, and the paper argues for one."
+  },
+  {
+    "objectID": "projects/grid-queue/index.html#next-steps",
+    "href": "projects/grid-queue/index.html#next-steps",
+    "title": "Britain’s grid queue: far from the demand, and mostly not yet built",
+    "section": "Next steps",
+    "text": "Next steps\n\nGeneration by substation. Place the queued generation at its connection substation instead of by area. Many of the largest entries are new “connection nodes” with no public location, so this means matching names to substation datasets by hand for the biggest sites.\nTrack the queue over time. NESO updates the register twice a week. Saving a copy each month would show how the Phase 2 pause and Ofgem’s proposed data centre reforms change the queue.\nThe distribution queue. Ofgem’s 17.5 GW of distribution-connected data centre demand is left out here. Distribution operators publish their own queue and capacity data, which could bring it into the comparison.\nDenmark. Compare Britain’s approach with Denmark’s mix of a national grid and local energy systems."
   },
   {
     "objectID": "projects/party-funding/index.html",
