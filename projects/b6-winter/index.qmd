@@ -1,0 +1,396 @@
+---
+title: "Who gets turned down north of B6? A winter at Britain's power bottleneck"
+description: "Open data from Elexon and NESO for 1 November 2025 to 31 March 2026: which Scottish power stations were turned down because the grid couldn't carry their output south, how often gas rather than wind, and who paid whom."
+date: "2026-12-20"
+image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
+categories: [electricity, energy, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import sys
+from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+from IPython.display import HTML, display
+
+ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "b6_winter").exists())
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
+import site_style  # noqa: E402  sets the site's Plotly template
+from site_style import AMBER, BLUE, MUTED  # noqa: E402
+from src.b6_winter import tidy as T  # noqa: E402
+
+WINTER = 2025
+START, END = f"{WINTER}-11-01", f"{WINTER + 1}-03-31"
+CORE = (f"{WINTER}-12-01", f"{WINTER + 1}-02-28")
+WINTER_NAME = f"{WINTER}-{str(WINTER + 1)[2:]}"
+CHECK_DAY = "2026-12-07"
+
+# Fixed colours per fuel, as in notebooks/b6-winter-explore.ipynb
+FUEL_COLOURS = {"Gas": AMBER, "Wind": BLUE, "Pumped storage": "#1b4f72", "Hydro": "#5a8f6b",
+                "Battery": "#8c6bb1", "Other": "#9aa5b1"}
+LEADER_COLOURS = {"Gas > wind": AMBER, "Wind >= gas": BLUE, "Other fuels led": "#9aa5b1"}
+PAY_COLOURS = {"Unit paid NESO": AMBER, "NESO paid unit": BLUE}
+
+
+def show(df, **kwargs):
+    display(HTML(df.to_html(index=False, border=0, classes="table table-sm", **kwargs)))
+
+
+def mwh(x):
+    return f"{round(x, -2):,.0f} MWh"
+
+
+def gbp_m(x):
+    sign = "−" if x < 0 else ""
+    return f"{sign}£{abs(x) / 1e6:,.2f}m"
+
+
+def pct(x):
+    return f"{x:.0%}"
+
+
+# --- Tables -------------------------------------------------------------------
+up = T.unit_periods(START, END)
+nd = T.north_daily(up)
+hh = T.halfhourly_context(START, END)
+ctx = T.context_daily(hh)
+wide = T.north_wide(nd, START, END)
+days = wide.merge(ctx, on="settlementDate", how="left")
+n_days = len(days)
+core_mask = days["settlementDate"].between(*CORE)
+n_core = int(core_mask.sum())
+
+# Location coverage (all accepted turn-down in GB)
+down = up[up["down_mwh"] > 0]
+located = 1 - down.loc[down["region"] == "Not located", "down_mwh"].sum() / down["down_mwh"].sum()
+n_manual = len(T.MANUAL)
+
+# Totals by fuel, north of B6
+def fuel_totals(df):
+    t = df.groupby("fuel")[["down_mwh", "down_so_mwh", "unit_paid_mwh", "neso_paid_mwh",
+                            "unit_paid_gbp", "neso_paid_gbp"]].sum().reindex(T.FUEL_ORDER).dropna(how="all")
+    t["share"] = t["down_mwh"] / t["down_mwh"].sum()
+    t["so_share"] = t["down_so_mwh"] / t["down_mwh"]
+    t["unit_paid_share"] = t["unit_paid_mwh"] / t["down_mwh"]
+    return t
+
+
+tot = fuel_totals(nd)
+tot_core = fuel_totals(nd[nd["settlementDate"].between(*CORE)])
+north_total = tot["down_mwh"].sum()
+gas, wind = tot.loc["Gas"], tot.loc["Wind"]
+
+plants = (up[(up["region"] == "North of B6") & (up["down_mwh"] > 0)]
+          .groupby(["plant", "fuel"], as_index=False)
+          .agg(down_mwh=("down_mwh", "sum"), bid_gbp=("bid_gbp", "sum"),
+               days=("settlementDate", "nunique"))
+          .sort_values("down_mwh", ascending=False))
+top_plant = plants.iloc[0]
+gas_plants = plants[plants["fuel"] == "Gas"]
+
+# Which fuel led each day
+lead = days["leader"].value_counts()
+lead_core = days.loc[core_mask, "leader"].value_counts()
+gas_led, wind_led = int(lead.get("Gas > wind", 0)), int(lead.get("Wind >= gas", 0))
+other_led, no_turndown = int(lead.get("Other fuels led", 0)), int(lead.get("No turn-down", 0))
+gas_led_core = int(lead_core.get("Gas > wind", 0))
+days["month"] = days["settlementDate"].dt.to_period("M").dt.to_timestamp()
+by_month = days.groupby(["month", "leader"]).size().rename("days").reset_index()
+month_gas = (days.assign(g=days["leader"].eq("Gas > wind"), w=days["leader"].eq("Wind >= gas"))
+                 .groupby("month")[["g", "w"]].sum())
+gas_months = month_gas[month_gas["g"] > month_gas["w"]].index
+days_with_gas = int((days["Gas"] > 0).sum())
+
+# Who paid whom: wind by price band
+wind_days = nd[(nd["fuel"] == "Wind") & (nd["down_mwh"] > 0)].merge(ctx, on="settlementDate", how="left")
+BANDS = [-10000, 70, 100, 10000]
+BAND_LABELS = ["Under £70", "£70 to £100", "£100 and over"]
+wind_days["band"] = pd.cut(wind_days["apx_price"], BANDS, labels=BAND_LABELS)
+band = (wind_days.groupby("band", observed=False)
+        .agg(days=("settlementDate", "nunique"), unit_paid=("unit_paid_mwh", "sum"),
+             neso_paid=("neso_paid_mwh", "sum")))
+band["unit_paid_share"] = band["unit_paid"] / (band["unit_paid"] + band["neso_paid"])
+wind_unit_paid_days = int((wind_days["unit_paid_mwh"] > wind_days["neso_paid_mwh"]).sum())
+n_wind_days = len(wind_days)
+
+# Context: wind, price, B6 and cost
+by_leader = days[days["leader"].isin(["Gas > wind", "Wind >= gas"])].groupby("leader").agg(
+    wind_gwh=("wind_gwh", "median"), apx_price=("apx_price", "median"),
+    b6_over=("b6_share_over_limit", "mean"), total=("total", "median"))
+thermal_total = days["thermal_gbp"].sum()
+thermal_days = int(days["thermal_gbp"].notna().sum())
+b6_over_share = (hh["b6_flow_mw"] > hh["b6_limit_mw"])[hh["b6_limit_mw"].notna()].mean()
+rho = days[["total", "Gas", "Wind", "wind_gwh", "apx_price", "b6_share_over_limit", "thermal_gbp"]].corr(method="spearman")
+biggest = days.nlargest(5, "total")
+gas_biggest = days.nlargest(5, "Gas")
+
+# Check: 7 December 2026, the day on the grid constraints page
+chk_up = T.unit_periods(CHECK_DAY, CHECK_DAY)
+chk_fuel = T.north_daily(chk_up).set_index("fuel")["down_mwh"]
+chk_plant = chk_up.assign(net=chk_up["bid_gbp"] + chk_up["offer_gbp"]).groupby("plant")["net"].sum()
+
+every_day = (f"Some was turned down on every one of the {n_days} days." if no_turndown == 0
+             else f"Some was turned down on {n_days - no_turndown} of the {n_days} days.")
+only_gas = ("Peterhead was the only gas plant turned down north of B6" if len(gas_plants) == 1
+            else f"{len(gas_plants)} gas plants were turned down north of B6, led by {gas_plants.iloc[0]['plant']}")
+wind_paid_days = wind_days[wind_days["unit_paid_mwh"] > wind_days["neso_paid_mwh"]]
+best_gas_month = month_gas["g"].idxmax()
+if len(gas_months):
+    gas_month_txt = "Gas led on more days than wind in " + " and ".join(f"{m:%B}" for m in gas_months) + "."
+else:
+    gas_month_txt = (f"Wind led on more days than gas in every month; gas came closest in "
+                     f"{best_gas_month:%B}, leading on {int(month_gas.loc[best_gas_month, 'g'])} days.")
+so_north = nd.groupby("settlementDate")["down_so_mwh"].sum()
+neso_vol = T.thermal_costs().set_index("settlementDate")["thermal_mwh"]
+vol_check = pd.DataFrame({"ours": so_north, "neso": -neso_vol}).dropna()
+vol_check = vol_check[vol_check.index.to_series().between(START, END)]
+vol_ratio = vol_check["ours"].sum() / vol_check["neso"].sum()
+vol_corr = vol_check["ours"].corr(vol_check["neso"])
+chk_published = {"Gas": 15614, "Wind": 4442, "Pumped storage": 1941, "Hydro": 643}
+chk_pub_total = sum(chk_published.values())
+chk_new_total = sum(chk_fuel.get(f, 0) for f in chk_published)
+gas_who = "all of it Peterhead, in Aberdeenshire" if len(gas_plants) == 1 else "mostly " + gas_plants.iloc[0]["plant"]
+wind_paid_high = int((wind_paid_days["apx_price"] >= 100).sum())
+```
+
+```{python}
+# Load plotly.js once, in its own cell. Otherwise the loader script becomes a
+# second output of the first chart cell and Quarto splits that figure in two.
+from plotly.offline import init_notebook_mode
+init_notebook_mode(connected=True)
+```
+
+## Summary
+
+```{python}
+#| output: asis
+print(f"""
+- Over the winter of {WINTER_NAME} (1 November to 31 March), the grid operator turned down **{mwh(north_total)}** of generation north of the B6 boundary between Scotland and England. {every_day}
+- **Wind** was the largest part, at {pct(wind.share)}. **Gas** ({gas_who}) was {pct(gas.share)}. Hydro, pumped storage and batteries made up most of the rest.
+- Gas was turned down more than wind on **{gas_led} of the {n_days} days** ({pct(gas_led / n_days)}), and on {gas_led_core} of the {n_core} days from December to February. Wind led on {wind_led} days. So a day like 7 December 2026, when Peterhead was the biggest unit turned down, came round about one day in {round(n_days / gas_led)}.
+- Who paid whom followed the wholesale price. Gas, hydro and batteries almost always **paid NESO** to be turned down. Wind was usually **paid by NESO**: for {pct(1 - wind.unit_paid_share)} of its turn-down. But on days when the wholesale price averaged £100/MWh or more, wind paid NESO for {pct(band.loc['£100 and over', 'unit_paid_share'])} of its turn-down.
+- The biggest days were windy ones. The days when gas led were calmer and pricier, with a median wholesale price of £{by_leader.loc['Gas > wind', 'apx_price']:,.0f}/MWh against £{by_leader.loc['Wind >= gas', 'apx_price']:,.0f}/MWh on days led by wind.
+""")
+```
+
+## The question
+
+Scotland can generate more electricity than it uses, and the transmission network can only carry so much of it south. The main pinch point is the **B6** boundary between Scotland and England. When the market's plans would push more power across it than it can safely carry, the National Energy System Operator (NESO) turns generators down north of the boundary and turns others up south of it.
+
+My [page on 7 December 2026](../grid-constraints/index.qmd) found something that surprised me: the biggest unit turned down north of B6 that day wasn't a wind farm but Peterhead, a gas plant, and the Scottish units *paid* NESO to be turned down rather than being paid. A LinkedIn commenter asked the obvious follow-up: across a whole winter, how often is B6 met by turning down gas rather than wind? And how often does the money flow each way?
+
+```{python}
+#| output: asis
+print(f"This page answers both for the winter of {WINTER_NAME}, and will be re-run for {WINTER + 1}-{str(WINTER + 2)[2:]} once that winter is over.")
+```
+
+## Data
+
+All the data is open and was retrieved in December 2026.
+
+### Sources and licences
+
+- **Elexon Insights Solution API** ([data.elexon.co.uk](https://developer.data.elexon.co.uk)): bid-offer acceptances (BOALF), indicative accepted volumes (DISPTAV) and cashflows (EBOCF) by unit and half-hour, generation by fuel type (FUELHH), the market index price (MID) and the BM unit register, one request per day for each of the 151 days. Contains BMRS data © Elexon Limited copyright and database right.
+- **NESO Data Portal** ([neso.energy/data-portal](https://www.neso.energy/data-portal)): day-ahead constraint flows and limits, and constraint breakdown costs. Published under the NESO Open Data Licence.
+- **Power Station Dictionary** ([OSUKED](https://github.com/OSUKED/Power-Station-Dictionary)): links BM unit IDs to power station names and locations. MIT licence. Last updated May 2024, so newer units are added by hand (see below).
+
+### Definitions and data notes
+
+```{python}
+#| output: asis
+print(f"""
+- **Winter.** The energy industry's winter, 1 November {WINTER} to 31 March {WINTER + 1}. December to February is shown as a sub-view where it differs.
+- **B6.** NESO's day-ahead constraint group **{T.B6_GROUP}** (Scottish export), as on the 7 December page.
+- **North or south of B6.** Units are placed by the Power Station Dictionary's coordinates and a straight line from the Solway Firth to Berwick. {n_manual} newer units are placed by hand, including Seagreen, Viking, Moray West and several large batteries. Embedded units without coordinates are placed by their grid supply point group: the two Scottish groups are north of B6, the rest south. Together these place {pct(located)} of all accepted turn-down in Great Britain; most of the rest is batteries in England.
+- **Turned down.** Accepted bids in the Balancing Mechanism, from Elexon's indicative volumes (before final settlement). Elexon reports each unit's accepted volume in four rows used for its imbalance price calculation. The row labelled "Original", which the 7 December page used, leaves out much of the accepted volume; this page uses the larger of the "Original" and "Tagged" rows, which is consistent with the cashflows (see the checks below).
+- **Who paid whom.** From the sign of Elexon's indicative cashflow for each unit and half-hour. A unit with a positive bid price pays NESO when it is turned down: it is buying back power it had already sold. A unit with a negative bid price, typical for wind farms, is paid by NESO.
+- **Which fuel led.** A day counts as "gas > wind" when more gas than wind was turned down north of B6 that day, and "wind ≥ gas" when wind was turned down and at least as much as gas.
+- **Not every action is about B6.** Elexon flags actions taken for system reasons (the *SO flag*). For gas and wind north of B6, {pct(gas.so_share)} and {pct(wind.so_share)} of turn-down was in half-hours with a flagged action. For batteries it was lower, {pct(tot.loc['Battery', 'so_share'])}: some battery actions are ordinary balancing, not B6. All turn-down is counted here, as on the 7 December page.
+- **Context.** Wind output is all transmission-metered wind in Great Britain (FUELHH), not Scotland alone. The wholesale price is the APX market index, weighted by volume. B6 flows are NESO's day-ahead figures, which since April 2024 show the flow the market planned before constraint actions.
+""")
+```
+
+## Results
+
+### Who gets turned down
+
+```{python}
+#| label: fig-daily
+#| fig-cap: "MWh turned down north of B6 each day: gas, wind, and all other fuels together (hydro, pumped storage, batteries and other). @tbl-fuel splits the other fuels."
+GROUP3 = {"Gas": "Gas", "Wind": "Wind"}
+d3 = (nd.assign(group=nd["fuel"].map(GROUP3).fillna("Other fuels"))
+        .groupby(["settlementDate", "group"], as_index=False)["down_mwh"].sum())
+fig = px.bar(d3, x="settlementDate", y="down_mwh", color="group",
+             category_orders={"group": ["Gas", "Wind", "Other fuels"]},
+             color_discrete_map={"Gas": AMBER, "Wind": BLUE, "Other fuels": "#9aa5b1"},
+             labels={"settlementDate": "", "down_mwh": "MWh turned down", "group": ""})
+fig.add_vrect(x0=CORE[0], x1=CORE[1], fillcolor=MUTED, opacity=0.08, line_width=0,
+              annotation_text="December to February", annotation_position="top left",
+              annotation_font=dict(color=MUTED, size=12))
+fig.update_traces(marker_line_width=0)
+fig.update_layout(bargap=0.05, height=460, legend=dict(orientation="h", y=-0.12), margin=dict(t=30))
+fig.show()
+```
+
+```{python}
+#| label: tbl-fuel
+#| tbl-cap: "Turned down north of B6 by fuel: share of MWh over the whole winter and December to February, and share in half-hours with a system-flagged action."
+t = pd.DataFrame({
+    "Fuel": tot.index,
+    "Turned down (MWh)": tot["down_mwh"].map("{:,.0f}".format).values,
+    "Share, whole winter": tot["share"].map(pct).values,
+    "Share, Dec to Feb": tot_core["share"].reindex(tot.index).map(pct).values,
+    "System-flagged": tot["so_share"].map(pct).values,
+})
+show(t)
+```
+
+```{python}
+#| output: asis
+top5 = plants.head(5)
+names = ", ".join(f"{r.plant} ({r.fuel.lower()}, {mwh(r.down_mwh)})" for r in top5.itertuples())
+print(f"""The five units turned down most were {names}. {only_gas}, on {int(gas_plants['days'].max())} days. From December to February the mix was much the same as over the whole winter: wind {pct(tot_core.loc['Wind', 'share'])} and gas {pct(tot_core.loc['Gas', 'share'])}.""")
+```
+
+### How often does gas lead?
+
+```{python}
+#| label: fig-leader
+#| fig-cap: "Days in each month by which fuel was turned down most north of B6: gas more than wind, wind at least as much as gas, or neither (hydro, pumped storage and batteries only)."
+fig = px.bar(by_month[by_month["leader"] != "No turn-down"], x="month", y="days", color="leader",
+             category_orders={"leader": list(LEADER_COLOURS)}, color_discrete_map=LEADER_COLOURS,
+             labels={"month": "", "days": "Days", "leader": ""})
+fig.update_xaxes(tickformat="%b %Y", dtick="M1")
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+print(f"""Gas was turned down north of B6 on {days_with_gas} of the {n_days} days and led on {gas_led}. Wind led on {wind_led} days. On the other {other_led}, neither gas nor wind was turned down, only hydro, pumped storage and batteries. {gas_month_txt} By volume the gap is wider: over the winter, {wind.down_mwh / gas.down_mwh:.1f} times as much wind was turned down as gas, because the windy days were much bigger.""")
+```
+
+### Who paid whom
+
+```{python}
+#| label: fig-pay
+#| fig-cap: "Share of each fuel's turn-down north of B6 by who paid whom, by MWh."
+p = tot[["unit_paid_mwh", "neso_paid_mwh"]].rename(
+    columns={"unit_paid_mwh": "Unit paid NESO", "neso_paid_mwh": "NESO paid unit"})
+p = p.div(p.sum(axis=1), axis=0).reset_index().melt(id_vars="fuel", var_name="direction", value_name="share")
+fig = px.bar(p, y="fuel", x="share", color="direction", orientation="h",
+             category_orders={"fuel": T.FUEL_ORDER, "direction": list(PAY_COLOURS)},
+             color_discrete_map=PAY_COLOURS, labels={"fuel": "", "share": "", "direction": ""})
+fig.update_xaxes(tickformat=".0%", range=[0, 1])
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20), height=360)
+fig.show()
+```
+
+```{python}
+#| label: tbl-wind-price
+#| tbl-cap: "Wind turned down north of B6, by the day's average wholesale price: the share of MWh where the wind farm paid NESO."
+w = band.reset_index()
+show(pd.DataFrame({
+    "Wholesale price (day average)": w["band"].astype(str),
+    "Days with wind turned down": w["days"],
+    "Wind farm paid NESO": w["unit_paid_share"].map(lambda x: "–" if pd.isna(x) else pct(x)),
+}))
+```
+
+```{python}
+#| output: asis
+print(f"""Gas, hydro and batteries almost always paid NESO when they were turned down, at average prices of £{gas.unit_paid_gbp / gas.unit_paid_mwh:,.0f}/MWh for gas, £{tot.loc['Hydro', 'unit_paid_gbp'] / tot.loc['Hydro', 'unit_paid_mwh']:,.0f} for hydro and £{tot.loc['Battery', 'unit_paid_gbp'] / tot.loc['Battery', 'unit_paid_mwh']:,.0f} for batteries. Pumped storage paid NESO for {pct(tot.loc['Pumped storage', 'unit_paid_share'])} of its turn-down. Wind was paid by NESO for {pct(1 - wind.unit_paid_share)} of its turn-down, at an average of £{wind.neso_paid_gbp / wind.neso_paid_mwh:,.0f}/MWh. Wind farms paid NESO on balance on {wind_unit_paid_days} of the {n_wind_days} days when wind was turned down; on {wind_paid_high} of those the wholesale price averaged £100/MWh or more, as it did on 7 December 2026.""")
+```
+
+### Wind, price and the boundary
+
+```{python}
+#| label: fig-context
+#| fig-cap: "Each day of the winter: wind output in Great Britain against the average wholesale price, sized by MWh turned down north of B6 and coloured by which fuel was turned down most."
+d = days[days["leader"] != "No turn-down"].copy()
+d["Turned down (MWh)"] = d["total"].round()
+fig = px.scatter(d, x="wind_gwh", y="apx_price", size="Turned down (MWh)", color="leader",
+                 category_orders={"leader": list(LEADER_COLOURS)}, color_discrete_map=LEADER_COLOURS,
+                 hover_name=d["settlementDate"].dt.strftime("%-d %b %Y"),
+                 hover_data={"leader": False, "wind_gwh": ":.0f", "apx_price": ":.0f"},
+                 labels={"wind_gwh": "Wind output, GWh per day", "apx_price": "Wholesale price, £/MWh", "leader": ""})
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20))
+fig.show()
+```
+
+```{python}
+#| output: asis
+bd = ", ".join(f"{r.settlementDate:%-d %b}" for r in biggest.itertuples())
+print(f"""The days with the most turn-down north of B6 ({bd}) were windy and mostly led by wind. Days led by gas had a median wind output of {by_leader.loc['Gas > wind', 'wind_gwh']:,.0f} GWh, against {by_leader.loc['Wind >= gas', 'wind_gwh']:,.0f} GWh on days led by wind, and a higher median wholesale price (£{by_leader.loc['Gas > wind', 'apx_price']:,.0f} against £{by_leader.loc['Wind >= gas', 'apx_price']:,.0f}/MWh). The market's planned flow across B6 was above its limit in {pct(b6_over_share)} of half-hours over the winter.
+
+NESO's thermal constraint costs, which cover every boundary in Great Britain and not only B6, came to **£{thermal_total / 1e6:,.0f}m** over the {thermal_days} days. Day to day, they tracked wind output (rank correlation {rho.loc['thermal_gbp', 'wind_gwh']:.2f}) and B6 being over its limit ({rho.loc['thermal_gbp', 'b6_share_over_limit']:.2f}) much more than gas turn-down ({rho.loc['thermal_gbp', 'Gas']:.2f}). That fits the 7 December picture: when Peterhead is turned down it pays NESO, so the cost of those days sits in the replacement power bought further south.""")
+```
+
+## Checking the figures
+
+### Against NESO's constraint volumes
+
+NESO publishes the volume of its thermal constraint actions each day, for all boundaries in Great Britain. Turn-down north of B6 in half-hours with a system-flagged action should come close to it, since B6 is the main thermal constraint and most constraint actions are bids in Scotland.
+
+```{python}
+#| output: asis
+print(f"""Over the winter, system-flagged turn-down north of B6 on this page came to {mwh(vol_check['ours'].sum())}, and NESO's thermal constraint volume to {mwh(vol_check['neso'].sum())}: a ratio of {vol_ratio:.3f}. Day by day, the two have a correlation of {vol_corr:.2f}.""")
+```
+
+### Against the 7 December page
+
+Run on 7 December 2026, this page's code should give the same payments as the 7 December page. The volumes differ, because that page used only the "Original" volume rows.
+
+```{python}
+#| label: tbl-check
+#| tbl-cap: "7 December 2026: turn-down north of B6 by fuel, and the two payments checked on the 7 December page, from that page and from this page's code."
+rows = [(f"{f} turned down", f"{v:,} MWh", f"{chk_fuel.get(f, 0):,.0f} MWh") for f, v in chk_published.items()]
+rows += [("Battery turned down", "not placed", f"{chk_fuel.get('Battery', 0):,.0f} MWh"),
+         ("Peterhead, net payment", "−£2.82m", gbp_m(chk_plant.get("Peterhead", 0))),
+         ("Moray East, net payment", "−£0.56m", gbp_m(chk_plant.get("Moray East", 0)))]
+show(pd.DataFrame(rows, columns=["Figure", "7 December page", "This page"]))
+```
+
+```{python}
+#| output: asis
+print(f"""The payments match. With the full volumes, gas, wind, pumped storage and hydro turned down north of B6 on 7 December come to {chk_new_total:,.0f} MWh rather than {chk_pub_total:,} MWh ({chk_new_total / chk_pub_total - 1:+.0%}). Peterhead was still the largest unit turned down, and that page's main findings stand.""")
+```
+
+## Limitations
+
+- **One winter.** A single winter, until the next one is complete (its data is ready from about early April).
+- **B6 is approximate.** The constraint group and the line used to place stations either side of it are simplifications of NESO's network model.
+- **Not every action is about B6.** All turn-down north of B6 is counted. Most gas and wind turn-down was system-flagged, but many battery actions weren't, so the battery figures in particular include ordinary balancing.
+- **Indicative data.** Elexon's volumes and cashflows are indicative and can be revised at settlement.
+- **Missing locations.** A few per cent of accepted turn-down can't be placed, mostly English batteries. Any Scottish units among them would make the Scottish totals slightly low.
+- **Context measures are national.** Wind output is for Great Britain and NESO's thermal constraint costs cover every boundary, not only B6.
+
+## Reproducing this analysis
+
+The repository is at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog). From the repository root:
+
+```bash
+# One winter of Elexon data, day by day (about 25 minutes), plus the NESO datasets
+python -m src.b6_winter.fetch --winter 2025 --neso
+# 7 December 2026, for the check against the earlier page
+python -m src.b6_winter.fetch --start 2026-12-07
+```
+
+The tables are built in `src/b6_winter/tidy.py`, including the hand-placed units. Exploration is in `notebooks/b6-winter-explore.ipynb`.
+
+## Next steps
+
+- **Winter 2026-27.** Re-run once the winter is over and compare the two.
+- **Half-hours.** The daily view hides what happens within a day: gas and wind can be turned down at different times on the same day.
+- **System-flagged actions only.** Repeat the comparison using only flagged actions, which would mainly change the battery figures.
