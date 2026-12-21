@@ -39,7 +39,8 @@ _template.layout.update(
     colorway=COLORWAY,
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
-    hoverlabel=dict(font=dict(family=FONT, size=12), bgcolor="white", bordercolor=GRID),
+    # Set the text colour: without it Plotly uses the border colour, which was too faint to read
+    hoverlabel=dict(font=dict(family=FONT, size=13, color=INK), bgcolor="white", bordercolor=MUTED),
     legend=dict(font=dict(size=12, color=MUTED), title=dict(font=dict(color=MUTED))),
     xaxis=dict(gridcolor=GRID, zerolinecolor=GRID, linecolor="#c9d1db",
                tickfont=dict(color=MUTED), title=dict(font=dict(color=MUTED))),

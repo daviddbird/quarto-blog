@@ -7,3 +7,5 @@ rapidfuzz
 # splink   # uncomment if you go the probabilistic route
 pyxlsb
 requests
+odfpy   # reads .ods tables (classroom-to-career)
+openpyxl   # reads .xlsx tables (classroom-to-career)

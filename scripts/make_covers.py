@@ -328,6 +328,31 @@ def b6_winter() -> str:
                  f'stroke-dasharray="26 16" stroke-linecap="round"/>')
     return svg("\n".join(parts), "A winter of days as stacked bars above a dashed boundary, mostly blue with some amber")
 
+def classroom_to_career() -> str:
+    """An exam clock (dark) with an extra quarter in amber, beside rows of desks: most
+    pale, some blue, a few amber."""
+    rng = random.Random(4)
+    cx, cy, r = 330, 337, 190
+    parts = [circle(cx, cy, r, "none", f'stroke="{INK}" stroke-width="26"')]
+    # the extra quarter: a wedge from 12 to 3 o'clock, reaching beyond the clock face
+    R = r + 62
+    parts.append(f'<path d="M{cx} {cy} L{cx} {cy - R} A{R} {R} 0 0 1 {cx + R} {cy} Z" fill="{AMBER}"/>')
+    parts.append(f'<path d="M{cx} {cy} L{cx} {cy - r + 48}" stroke="{INK}" stroke-width="16" stroke-linecap="round"/>')
+    parts.append(f'<path d="M{cx} {cy} L{cx + 92} {cy}" stroke="{INK}" stroke-width="16" stroke-linecap="round"/>')
+    parts.append(circle(cx, cy, 18, INK))
+    # desks: a table top with a seat behind it
+    cols, rows, w, h, gx, gy = 5, 5, 62, 34, 30, 62
+    x0, y0 = 690, 112
+    amber = {(1, 3), (3, 1), (4, 4)}
+    for i in range(rows):
+        for j in range(cols):
+            x, y = x0 + j * (w + gx), y0 + i * (h + gy)
+            col = AMBER if (i, j) in amber else rng.choices([PALE, LIGHT, BLUE], weights=[5, 3, 2])[0]
+            parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" fill="{col}"/>')
+            parts.append(circle(x + w / 2, y + h + 17, 10, col))
+    return svg("\n".join(parts), "An exam clock with an extra quarter marked in amber, beside rows of desks")
+
+
 COVERS = {
     "plastic-exports": plastic_exports,
     "waste-operators": waste_operators,
@@ -338,6 +363,7 @@ COVERS = {
     "interconnectors-dunkelflaute": interconnectors,
     "grid-queue": grid_queue,
     "b6-winter": b6_winter,
+    "classroom-to-career": classroom_to_career,
 }
 
 if __name__ == "__main__":
