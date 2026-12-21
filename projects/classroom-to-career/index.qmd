@@ -1,0 +1,712 @@
+---
+title: "From classroom to career: who gets extra support?"
+description: "Some people need extra help with reading, writing or learning, at school, in exams and at work. Official figures show that recorded need depends heavily on where you live, that support in exams is growing much faster than the number of students, and that approvals for support at work have almost doubled, but have grown much more slowly for dyslexia."
+date: "2026-12-21"
+image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
+categories: [education, work, accessibility, maps, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import json
+import sys
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import HTML, display
+from plotly.subplots import make_subplots
+
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path[:0] = [str(_SRC.parent), str(_SRC)]
+import site_style  # noqa: E402  sets the site's Plotly template
+from site_style import AMBER, BLUE, INK, LIGHT_BLUE, MUTED  # noqa: E402
+from src.classroom_to_career import tidy  # noqa: E402
+
+df = tidy.load()
+NEW, OLD = "2025-26", "2024-25"             # the two Ofqual releases
+FIRST, SETTLED, LATEST = "2021/22", "2024/25", "2025/26"
+ANY, TIME, READER, SCRIBE = "Any arrangement", "25% extra time", "Computer reader or reader", "Scribe or speech recognition"
+IND, STATE, FE = "Independent school", "State-funded secondary", "Further education establishment"
+LABEL = {IND: "Independent schools", STATE: "State-funded secondaries", FE: "Further education colleges"}
+
+
+def show(d, **kwargs):
+    display(HTML(d.to_html(border=0, classes="table table-sm", index=False, **kwargs)))
+
+
+ALT = {}   # chart label -> description for screen readers, added to the charts at the end of the page
+
+
+def details(title, d):
+    """A closed-by-default table, so nobody needs colour, hovering or a mouse to get the numbers."""
+    display(HTML(f"<details class='chart-data'><summary>{title}</summary>"
+                 + d.to_html(border=0, classes="table table-sm", index=False) + "</details>"))
+
+
+def row(arr, year, centre="All centres", release=NEW):
+    q = df[(df["release"] == release) & (df["year"] == year) & (df["centre"] == centre) & (df["arrangement"] == arr)]
+    assert len(q) == 1, (arr, year, centre, release)
+    return q.iloc[0]
+
+
+def rng(r):
+    return f"{r.pct_lo:.1f}% to {r.pct_hi:.1f}%"
+
+
+def growth(arr):
+    """Growth in student numbers, FIRST to SETTLED, on the lower and the upper bound."""
+    a, b = row(arr, FIRST), row(arr, SETTLED)
+    return sorted([100 * (b.n_lo / a.n_lo - 1), 100 * (b.n_hi / a.n_hi - 1)])
+
+
+def grng(arr):
+    lo, hi = (f"{x:.0f}" for x in growth(arr))
+    return f"{lo}%" if lo == hi else f"{lo}% to {hi}%"
+
+
+def rgba(h, a):
+    return f"rgba({int(h[1:3], 16)},{int(h[3:5], 16)},{int(h[5:7], 16)},{a})"
+
+
+def band(fig, d, name, colour):
+    d = d.sort_values("year_start")
+    fig.add_scatter(x=d["year"], y=d["pct_hi"], mode="lines", line=dict(color=colour, width=1.5),
+                    legendgroup=name, showlegend=False, name=name, hovertemplate="upper: %{y:.1f}%")
+    fig.add_scatter(x=d["year"], y=d["pct_lo"], mode="lines", line=dict(color=colour, width=1.5), fill="tonexty",
+                    fillcolor=rgba(colour, 0.3), legendgroup=name, name=name, hovertemplate="lower: %{y:.1f}%")
+
+
+cohort = 100 * (row(ANY, SETTLED).assessed / row(ANY, FIRST).assessed - 1)
+it, st = row(TIME, SETTLED, IND), row(TIME, SETTLED, STATE)
+ir, sr = row(READER, SETTLED, IND), row(READER, SETTLED, STATE)
+years_new = sorted(df.loc[df["release"] == NEW, "year"].unique())
+time_apart = [y for y in years_new if row(TIME, y, IND).pct_lo > row(TIME, y, STATE).pct_hi]
+read_apart = [y for y in years_new if row(READER, y, IND).pct_hi < row(READER, y, STATE).pct_lo]
+assert time_apart == years_new
+# The words used in the text depend on these
+settled = [y for y in years_new if y <= SETTLED]
+for bound in ("pct_lo", "pct_hi"):                      # "it rose every year"
+    v = [row(ANY, y)[bound] for y in settled]
+    assert v == sorted(v)
+assert 18 < row(ANY, SETTLED).pct_lo and row(ANY, SETTLED).pct_hi < 26   # "one in five to one in four"
+assert it.pct_lo > st.pct_hi and ir.pct_hi < sr.pct_lo                    # opposite patterns
+assert 2.5 < growth(READER)[0] / cohort < 3 and growth(TIME)[0] / cohort > 4
+```
+
+```{python}
+#| include: false
+# --- School: England ---------------------------------------------------------------
+need = duckdb.sql(f"SELECT * FROM '{tidy.ENGLAND_NEED}'").df()
+SCH = need["year"].max()                                    # latest school year
+SCH_BACK = "2020/21"
+sec = need[(need["phase"] == "secondary") & (need["fsm"] == "Total")]
+eng = sec[sec["level"] == "National"].set_index("year")
+la = sec[(sec["level"] == "Local authority") & (sec["year"] == SCH)].copy()
+la_big = la[la["pupils"] >= 1000].sort_values("spld_pct")   # leaves out the Isles of Scilly
+low, high = la_big.iloc[0], la_big.iloc[-1]
+p10, p90 = la_big["spld_pct"].quantile([0.1, 0.9])
+w = sec[sec["level"] == "Local authority"].pivot(index="area", columns="year", values="spld_pct").dropna()
+rho_la = w[SCH_BACK].rank().corr(w[SCH].rank())
+fsm = need[(need["phase"] == "secondary") & (need["level"] == "National") & (need["year"] == SCH)].set_index("fsm")
+ELIG, NOT = fsm.loc["Eligible"], fsm.loc["Not eligible"]
+
+# --- School: Scotland ----------------------------------------------------------------
+dys = duckdb.sql(f"SELECT * FROM '{tidy.SCOT_DYSLEXIA}'").df()
+scot = dys[dys["council"] == "Scotland"].iloc[0]
+councils = dys[~dys["council"].isin(["Scotland", "Grant aided"])].sort_values("pct").reset_index(drop=True)
+councils["rank"] = councils["pct"].rank(ascending=False).astype(int)
+ISLANDS = ["Orkney Islands", "Shetland Islands", "Na h-Eileanan Siar"]
+mainland = councils[~councils["council"].isin(ISLANDS)]
+edin = councils[councils["council"] == "City of Edinburgh"].iloc[0]
+s_lo, s_hi = mainland.iloc[0], mainland.iloc[-1]
+
+# --- Exams in Scotland, joined to the school figures ------------------------------------
+sq = duckdb.sql(f"SELECT * FROM '{tidy.SCOT_AUTHORITY}'").df()
+SQ0, SQ1 = int(sq["year"].min()), int(sq["year"].max())
+sq_nat = sq.groupby("year")[["requests", "entries"]].sum()
+sq_nat = 100 * sq_nat["requests"] / sq_nat["entries"]
+both = (sq[sq["year"] == SQ1].rename(columns={"authority": "council", "pct": "req_pct"})
+        .merge(councils[["council", "pct"]].rename(columns={"pct": "dys_pct"}), on="council").sort_values("dys_pct"))
+assert len(both) == 32
+rank_corr = lambda d: d["dys_pct"].rank().corr(d["req_pct"].rank())  # noqa: E731
+rho_all, rho_main = rank_corr(both), rank_corr(both[~both["council"].isin(ISLANDS)])
+pool = lambda d: 100 * d["requests"].sum() / d["entries"].sum()  # noqa: E731
+low10, high10 = pool(both.head(10)), pool(both.tail(10))
+assert rho_all > 0.5 and rho_main > 0.5 and high10 - low10 > 5
+
+# --- Work ------------------------------------------------------------------------------
+work = duckdb.sql(f"SELECT * FROM '{tidy.WORK_ACCESS}'").df()
+APP = work[work["measure"] == "approved"].pivot(index="year", columns="category", values="people")
+PAID = work[work["measure"] == "paid"].pivot(index="year", columns="category", values="people")
+W0, W1 = "2018/19", APP.index.max()                         # DWP's revised years start in 2018/19
+wg = 100 * (APP.loc[W1] / APP.loc[W0] - 1)                  # growth by condition
+peak = APP["Dyslexia"].idxmax()
+share = 100 * APP["Dyslexia"] / APP["Total"]
+assert 85 < wg["Total"] < 100 and wg["Dyslexia"] < wg["Total"] / 2.5
+assert APP.loc[W1, "Mental health condition"] / APP.loc[W0, "Mental health condition"] > 4
+assert APP.loc[W1, "Other"] / APP.loc[W0, "Other"] > 4
+PAY0 = "2021/22"
+assert PAID.loc[PAY0:, "Dyslexia"].is_monotonic_increasing and APP.loc[W1, "Dyslexia"] < APP.loc[peak, "Dyslexia"]
+
+# The words used in the text depend on these
+assert len(councils) == 32 and rho_la > 0.7
+assert high.spld_pct / low.spld_pct > 10 and s_hi.pct / s_lo.pct > 4
+assert ELIG.sen_pct / NOT.sen_pct > 1.6 and ELIG.spld_pct / NOT.spld_pct < 1.1
+assert scot.pct < edin.pct < 1.35 * scot.pct
+```
+
+```{python}
+# Load Plotly's JavaScript once, outside any figure, so it isn't counted as a subfigure
+from plotly.offline import init_notebook_mode
+init_notebook_mode(connected=True)
+```
+
+Some people need extra help with reading, writing or learning. They may need it at school, again when they sit exams, and again at work. Each stage has its own official figures, and they are rarely looked at together.
+
+This page follows that thread through the public data: who is recorded as needing help at school, who gets support in exams, and who gets help at work.
+
+## The big picture
+
+```{python}
+#| output: asis
+print(f"""
+- **At school, it depends where you live.** The share of secondary pupils recorded with a specific learning difficulty, such as dyslexia, is more than ten times higher in some English councils than in others. Scotland's councils vary widely too, and those that record more dyslexia also tend to ask for more support in exams.
+- **In exams, support is growing much faster than the number of students.** Between {FIRST} and {SETTLED}, the number of students in England with extra time grew by at least {growth(TIME)[0]:.0f}%. The number taking exams grew by {cohort:.0f}%.
+- **Different schools show different patterns.** Extra time is more common in independent schools. Help with reading is more common in state secondaries.
+- **At work, support has grown much more slowly for dyslexia.** The number of people approved for help from the government's Access to Work scheme has almost doubled in seven years. For people whose main condition is recorded as dyslexia, it has grown by {wg['Dyslexia']:.0f}%, and it has fallen since {peak}.
+- **We still don't know whether everyone who needs help gets it.** The figures show who is recorded and who is approved. They don't measure need, fairness or whether the support works.
+""")
+```
+
+::: {.callout-note appearance="simple"}
+These figures follow related kinds of support, not one condition or one group of people. Each set of figures uses its own definitions, so they can't be read as the same people at three stages of life.
+:::
+
+## At school: it depends where you live
+
+Schools in England record the main reason a pupil needs extra help. One of the categories is *specific learning difficulty*, a group that includes dyslexia.
+
+```{python}
+#| output: asis
+print(f"""In secondary schools, about {eng.loc[SCH, 'spld_pct']:.0f} in every 100 pupils have it recorded as their main need. But that average hides a lot. Hover over or tap the map to find your own council, or open the list below it.""")
+```
+
+```{python}
+#| label: fig-map
+#| fig-cap: "Share of pupils in state-funded secondary schools with a specific learning difficulty recorded as their main need, by council, England, 2025/26. The darker the colour, the higher the share. Grey: no state-funded secondary schools."
+outline = json.loads(tidy.ENGLAND_MAP.read_text(encoding="utf-8"))
+BINS = [(0, 2, "Under 2%", "#dbe6f1"), (2, 3, "2% to 3%", "#a9c3de"), (3, 4, "3% to 4%", "#6c97c4"),
+        (4, 5, "4% to 5%", "#336699"), (5, 100, "5% or more", "#12304f")]   # light to dark: works in greyscale
+shade = {c: k for k, (lo, hi, _, _) in enumerate(BINS)
+         for c in la.loc[(la["spld_pct"] >= lo) & (la["spld_pct"] < hi), "la_code"]}
+info = la.set_index("la_code")
+codes = [f["id"] for f in outline["features"]]
+hover = [f"<b>{info.loc[c, 'area']}</b><br>{info.loc[c, 'spld_pct']:.1f}% of pupils" if c in shade
+         else "No state-funded secondary schools" for c in codes]
+colours = ["#dcdcdc"] + [b[3] for b in BINS]                 # grey first, then one flat colour per band
+steps = [[(k + e) / len(colours), c] for k, c in enumerate(colours) for e in (0, 1)]
+fig = go.Figure(go.Choropleth(geojson=outline, locations=codes, z=[shade.get(c, -1) for c in codes],
+                              zmin=-1.5, zmax=len(BINS) - 0.5, colorscale=steps, showscale=False,
+                              marker_line=dict(color="white", width=0.6), text=hover, hoverinfo="text"))
+for _, _, name, col in BINS:                                 # legend entries only
+    fig.add_scattergeo(lon=[None], lat=[None], mode="markers", name=name,
+                       marker=dict(color=col, size=13, symbol="square"))
+fig.update_geos(visible=False, projection_type="mercator", lonaxis_range=[-6.5, 2.0], lataxis_range=[49.85, 55.95],
+                bgcolor="rgba(0,0,0,0)")
+fig.update_layout(height=680, margin=dict(t=0, l=0, r=0, b=0), dragmode=False,
+                  legend=dict(x=0.01, y=0.97, xanchor="left", yanchor="top", itemclick=False, itemdoubleclick=False))
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+top3 = ", ".join(f"{r.area.replace(', County of', '')} ({r.spld_pct:.1f}%)" for r in la_big.iloc[::-1].head(3).itertuples())
+low3 = ", ".join(f"{r.area} ({r.spld_pct:.1f}%)" for r in la_big.head(3).itertuples())
+counts = ", ".join(f"{name.lower()}: {((la['spld_pct'] >= lo) & (la['spld_pct'] < hi)).sum()} councils" for lo, hi, name, _ in BINS)
+ALT["fig-map"] = (f"Map of England's councils shaded from light to dark by the share of secondary pupils with a specific "
+                  f"learning difficulty as their main need. Highest: {top3}. Lowest: {low3}. By band, {counts}. "
+                  f"The full list is in the table after the map.")
+t = la.sort_values("area")
+details("See every council in England as a list", pd.DataFrame({
+    "Council": t["area"], "Share of secondary pupils": t["spld_pct"].map("{:.1f}%".format)}))
+```
+
+```{python}
+#| output: asis
+print(f"""The lowest rate is in {low.area}, at {low.spld_pct:.1f}%, and the highest is in {high.area.replace(', County of', '')}, at {high.spld_pct:.1f}%. Those are the extremes, but the gap is wide even without them: the middle 80% of councils run from {p10:.1f}% to {p90:.1f}%. It isn't a blip either. Councils with high rates five years earlier mostly still have them.
+
+**Differences this large raise questions about how consistently learning difficulties are identified and recorded.** The figures can't tell us how much of the gap reflects real differences in need.
+
+**Family income makes less difference than you might expect.** In secondary schools, {ELIG.spld_pct:.1f}% of pupils eligible for free school meals have a specific learning difficulty recorded, against {NOT.spld_pct:.1f}% of other pupils. For special educational needs of *any* kind the gap is much bigger: {ELIG.sen_pct:.0f}% against {NOT.sen_pct:.0f}%.""")
+```
+
+### Scotland's councils vary too
+
+```{python}
+#| output: asis
+print(f"""Scotland records dyslexia itself, and counts every reason a pupil gets support, not only the main one. That makes its figures higher, and it means **the two nations can't be compared**. But the spread between councils is just as striking.""")
+```
+
+```{python}
+#| label: fig-scotland
+#| fig-cap: "Share of pupils in publicly funded secondary schools with dyslexia recorded as a reason for support, by council, Scotland, 2025. Edinburgh is the amber diamond. The three island councils (hollow) have few pupils, so their rates can move more from year to year."
+isl = councils["council"].isin(ISLANDS)
+col = [AMBER if c == "City of Edinburgh" else BLUE for c in councils["council"]]
+fig = go.Figure(go.Scatter(
+    x=councils["pct"], y=councils["council"], mode="markers+text", text=councils["pct"].map("  {:.1f}%".format),
+    textposition="middle right", textfont=dict(size=11, color=INK), cliponaxis=False, customdata=councils[["dyslexia"]],
+    marker=dict(size=11, color=col, symbol=["circle-open" if i else "diamond" if c == "City of Edinburgh" else "circle"
+                                               for i, c in zip(isl, councils["council"])], line=dict(width=2, color=col)),
+    hovertemplate="%{y}: %{x:.1f}%<br>%{customdata[0]:,.0f} pupils<extra></extra>"))
+fig.add_vline(x=scot.pct, layer="below", line=dict(color=MUTED, dash="dash", width=1.5), annotation_text=f"Scotland {scot.pct:.1f}%",
+              annotation_position="top", annotation_font=dict(color=MUTED))
+fig.update_xaxes(ticksuffix="%", range=[0, 25])
+fig.update_yaxes(dtick=1, ticksuffix="  ")
+ALT["fig-scotland"] = (f"Dot chart ranking Scotland's 32 councils by the share of secondary pupils with dyslexia recorded as a reason "
+                       f"for support. Orkney Islands is highest at {councils.iloc[-1].pct:.1f}%, then {s_hi.council} at {s_hi.pct:.1f}%. "
+                       f"{s_lo.council} is lowest at {s_lo.pct:.1f}%. Edinburgh is {edin.pct:.1f}% and Scotland as a whole {scot.pct:.1f}%.")
+assert councils.iloc[-1].council == "Orkney Islands"
+fig.update_layout(height=760, margin=dict(t=40, l=10, r=20, b=40))
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| output: asis
+print(f"""On the mainland, the share runs from {s_lo.pct:.1f}% in {s_lo.council.replace(' City', '')} to {s_hi.pct:.1f}% in {s_hi.council}. Edinburgh, at {edin.pct:.1f}%, is a little above the national figure of {scot.pct:.1f}%.""")
+```
+
+## In exams: support is growing faster than student numbers
+
+A student who finds it hard to read quickly, or to get words onto paper, can be given help in an exam. It might be extra time, someone to read the questions aloud, or software that does the same. Exam boards call these *access arrangements*. They are agreed in advance, and they are meant to let students show what they know without changing what is being tested. The figures here are for GCSE, AS and A level exams in England.
+
+```{python}
+#| output: asis
+print(f"""In {SETTLED}, roughly one in five to one in four students had at least one arrangement approved. Ofqual, the exams regulator, can only give a range ({rng(row(ANY, SETTLED))}), because some approvals can't be matched to a student who sat exams that year.
+
+Whichever end of the range you use, the growth looks much the same.""")
+```
+
+```{python}
+#| label: fig-growth
+#| fig-cap: "Growth in the number of students with each kind of support, England, 2021/22 to 2024/25, compared with all students taking exams. Ofqual's lower and upper estimates give slightly different growth rates, and each bar shows the smaller one."
+g = [("All students taking exams", cohort, INK), ("Scribe or speech recognition", growth(SCRIBE)[0], LIGHT_BLUE),
+     ("Computer reader or reader", growth(READER)[0], BLUE), ("25% extra time", growth(TIME)[0], AMBER)]
+fig = go.Figure(go.Bar(x=[v for _, v, _ in g], y=[n for n, _, _ in g], orientation="h", width=0.6,
+                       marker_color=[c for _, _, c in g], text=[f"+{v:.0f}%" for _, v, _ in g],
+                       textposition="outside", cliponaxis=False, hovertemplate="%{y}: +%{x:.0f}%<extra></extra>"))
+ALT["fig-growth"] = ("Bar chart of growth from 2021/22 to 2024/25. " + ", ".join(f"{n}: up {v:.0f}%" for n, v, _ in g[::-1]) + ".")
+fig.update_xaxes(ticksuffix="%", range=[0, 64])
+fig.update_yaxes(ticksuffix="  ")
+fig.update_layout(height=300, margin=dict(t=10, l=10, r=10, b=30), showlegend=False)
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| output: asis
+p, q = row(TIME, SETTLED), row(TIME, LATEST)
+assert q.pct_lo < p.pct_lo
+print(f"""Of the individual types of support shown here, extra time grew fastest. "25% extra time" means an extra quarter, so a two-hour exam becomes two and a half hours. Help with reading, from a person or a computer, grew at nearly three times the rate of student numbers. Help with writing grew only slightly faster than student numbers.
+
+**This isn't a one-year change.** The share of students with support rose every year from {FIRST} to {SETTLED}. An older set of Ofqual figures points the same way as far back as 2016/17, although [some of that earlier rise](#exams-the-longer-view) may come from better record-keeping. There are early signs that extra time may have levelled off in {LATEST}, but those figures are provisional.""")
+```
+
+### Extra time and readers show opposite school patterns
+
+```{python}
+#| output: asis
+print(f"""You might expect the schools with the most extra time to have the most of every kind of support. They don't.""")
+```
+
+```{python}
+#| label: fig-centre
+#| fig-cap: "Share of students assessed with each arrangement, by type of school or college, 2024/25. Help with reading means a computer reader or a human reader. Each bar runs from Ofqual's lower estimate to its upper one."
+order = [FE, STATE, IND]
+colour = {IND: AMBER, STATE: BLUE, FE: LIGHT_BLUE}
+fig = make_subplots(rows=2, cols=1, vertical_spacing=0.2,
+                    subplot_titles=["<b>25% extra time</b>", "<b>Help with reading</b>"])
+for i, arr in enumerate([TIME, READER], start=1):
+    for c in order:
+        r = row(arr, SETTLED, c)
+        fig.add_bar(x=[r.pct_hi - r.pct_lo], base=[r.pct_lo], y=[LABEL[c]], orientation="h", marker_color=colour[c],
+                    width=0.5, showlegend=False, text=f"{r.pct_lo:.0f}–{r.pct_hi:.0f}%", textposition="outside",
+                    cliponaxis=False, hovertemplate=f"{LABEL[c]}: {rng(r)}<extra></extra>", row=i, col=1)
+fig.update_xaxes(ticksuffix="%", rangemode="tozero")
+ALT["fig-centre"] = ("Two bar charts showing ranges, 2024/25. " + " ".join(
+    f"{n}: " + ", ".join(f"{LABEL[c].lower()} {rng(row(a_, SETTLED, c))}" for c in (IND, STATE, FE)) + "."
+    for n, a_ in (("25% extra time", TIME), ("Help with reading", READER))))
+fig.update_annotations(x=0, xanchor="left")
+fig.update_xaxes(range=[0, 46], dtick=10, tickangle=0)                # same scale, so the two can be compared
+fig.update_yaxes(ticksuffix="  ")
+fig.update_layout(height=470, margin=dict(t=40, l=10, r=10, b=40), barmode="overlay")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| output: asis
+il, sl = row(READER, LATEST, IND), row(READER, LATEST, STATE)
+assert read_apart == settled and il.pct_hi > sl.pct_lo
+print(f"""In {SETTLED}, {rng(it)} of independent school students had extra time, against {rng(st)} in state-funded secondaries. The ranges don't overlap, so the gap is there whichever estimates you use, and the same is true of every year since {FIRST}.
+
+For help with reading it is the other way round: {rng(ir)} in independent schools and {rng(sr)} in state-funded secondaries. That gap is smaller, and in the provisional {LATEST} figures the two ranges overlap. Further education colleges, which teach many people resitting their GCSEs, had the highest rate of the three.
+
+**This doesn't tell us why.** Schools have different intakes, and they may differ in how often they assess students and apply for support. A higher rate could mean more need, better identification, or both.""")
+```
+
+### Scotland: where more dyslexia is recorded, more exam support is requested
+
+```{python}
+#| output: asis
+print(f"""Ofqual's figures can't be split by council. Scotland's can, so there we can ask a question that England's data doesn't allow: **do councils that record more dyslexia at school also ask for more support in exams?**
+
+On the whole, yes. In the ten councils that record the least dyslexia, {low10:.0f}% of exam entries came with a request for support in {SQ1}. In the ten that record the most, it was {high10:.0f}%.""")
+```
+
+```{python}
+#| label: fig-both
+#| fig-cap: "Each dot is a Scottish council. Across: secondary pupils with dyslexia recorded as a reason for support, September 2025. Up: National 5, Higher and Advanced Higher entries with a request for any kind of support, 2026, council schools only. Hollow dots are the three island councils, which have few pupils."
+NAMES = {"Orkney Islands": "middle left", "South Ayrshire": "bottom center", "Inverclyde": "top center", "City of Edinburgh": "bottom center",
+         "Dundee City": "top center", "North Lanarkshire": "bottom center", "Aberdeenshire": "top center", "East Ayrshire": "bottom center"}
+short = lambda c: c.replace("City of ", "").replace(" City", "").replace(" Islands", "")  # noqa: E731
+fig = go.Figure(go.Scatter(
+    x=both["dys_pct"], y=both["req_pct"], mode="markers+text", customdata=both[["council"]],
+    text=[short(c) if c in NAMES else "" for c in both["council"]], textposition=[NAMES.get(c, "top center") for c in both["council"]],
+    textfont=dict(size=12, color=INK), cliponaxis=False,
+    marker=dict(size=11, line=dict(width=2, color=[AMBER if c == "City of Edinburgh" else BLUE for c in both["council"]]),
+                color=[AMBER if c == "City of Edinburgh" else BLUE for c in both["council"]],
+                symbol=["circle-open" if c in ISLANDS else "diamond" if c == "City of Edinburgh" else "circle" for c in both["council"]]),
+    hovertemplate="<b>%{customdata[0]}</b><br>Dyslexia recorded: %{x:.1f}%<br>Exam entries with a request: %{y:.1f}%<extra></extra>"))
+fig.update_xaxes(title="Pupils with dyslexia recorded", ticksuffix="%", range=[0, 22])
+fig.update_yaxes(title="Exam entries with a request", ticksuffix="%", range=[0, 45])
+fig.update_layout(height=480, margin=dict(t=20, l=60, r=20, b=60), showlegend=False)
+ALT["fig-both"] = (f"Scatter chart of Scotland's 32 councils. Those that record more dyslexia tend to have more exam entries with a "
+                   f"request for support: {low10:.0f}% in the ten councils recording the least dyslexia, {high10:.0f}% in the ten recording the "
+                   f"most. The pattern is loose. Every council's figures are in the table after the chart.")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+t = both.sort_values("council")
+details("See every council in Scotland as a list", pd.DataFrame({
+    "Council": t["council"], "Pupils with dyslexia recorded": t["dys_pct"].map("{:.1f}%".format),
+    "Exam entries with a request": t["req_pct"].map("{:.1f}%".format)}))
+```
+
+```{python}
+#| output: asis
+ea = both.set_index("council").loc["East Ayrshire"]; ab = both.set_index("council").loc["Aberdeenshire"]
+assert ea.dys_pct > ab.dys_pct and ea.req_pct < ab.req_pct
+print(f"""The link is loose, and there are plenty of exceptions. East Ayrshire records more dyslexia than Aberdeenshire but has far fewer requests. Exam support also covers many needs besides dyslexia. Even so, the pattern fits the idea that some places are more active than others at spotting need and acting on it. It could also mean that need really is higher there. **The figures can't separate the two.**
+
+Requests are rising in Scotland too: from {sq_nat[SQ0]:.0f}% of exam entries in council schools in {SQ0} to {sq_nat[SQ1]:.0f}% in {SQ1}. Scotland counts requests, and counts exam entries instead of students, so these figures can't be compared with England's.""")
+```
+
+## At work: support has almost doubled, but dyslexia approvals lag behind
+
+Access to Work is a government scheme that pays for extra help in a job, such as equipment, software, a support worker or travel. It covers England, Scotland and Wales, and it is meant to go beyond the changes an employer has to make anyway.
+
+```{python}
+#| output: asis
+print(f"""In {W1}, {APP.loc[W1, 'Total']:,.0f} people had support approved, up from {APP.loc[W0, 'Total']:,.0f} in {W0}. Most of that growth has come from two groups: people with a mental health condition, and people whose condition is recorded as "other".""")
+```
+
+```{python}
+#| label: fig-work
+#| fig-cap: "People approved for Access to Work support each year, by main condition, Great Britain. Years run from April to March. DWP says 'Other' may include autism and ADHD."
+d = APP.loc[W0:]
+fig = go.Figure()
+LINES = [("Mental health condition", "Mental health", INK, 2.5, "solid", "circle", "top center"),
+         ("Other", "Other", MUTED, 2.5, "dash", "square", "top center"),
+         ("Learning disability", "Learning disability", BLUE, 2.5, "dot", "triangle-up", "top center"),
+         ("Dyslexia", "Dyslexia", "#b8720f", 4, "solid", "diamond", "bottom center")]
+for cat, name, col, width, dash, symbol, pos in LINES:
+    fig.add_scatter(x=d.index, y=d[cat], name=name, mode="lines+markers+text", line=dict(color=col, width=width, dash=dash),
+                    marker=dict(size=9, symbol=symbol), text=[""] * (len(d) - 1) + [f"{d[cat].iloc[-1]:,.0f}"],
+                    textposition=pos, textfont=dict(color=INK, size=12), cliponaxis=False,
+                    hovertemplate="%{y:,.0f}")
+ALT["fig-work"] = (f"Line chart of people approved for Access to Work from {W0} to {W1}. " + " ".join(
+    f"{n}: from {d[c].iloc[0]:,.0f} to {d[c].iloc[-1]:,.0f}." for c, n, *_ in LINES)
+    + f" Dyslexia peaked at {d['Dyslexia'].max():,.0f} in {peak}.")
+fig.update_yaxes(rangemode="tozero", tickformat=",")
+fig.update_xaxes(range=[-0.3, len(d) - 0.6])
+fig.update_layout(legend=dict(orientation="h", y=-0.2), margin=dict(t=20, l=60, r=20, b=50), hovermode="x unified")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+t = APP.loc[W0:, [c for c, *_ in LINES] + ["Total"]].astype(int)
+t.columns = [n for _, n, *_ in LINES] + ["Everyone"]
+details("See the numbers behind this chart", t.reset_index().rename(columns={"year": "Year"}).set_index("Year")
+        .apply(lambda c: c.map("{:,}".format)).reset_index())
+```
+
+```{python}
+#| output: asis
+print(f"""For dyslexia, growth has been much slower. Approvals rose to {APP.loc[peak, 'Dyslexia']:,.0f} in {peak}, then fell back to {APP.loc[W1, 'Dyslexia']:,.0f}. In {W0}, about one in every {APP.loc[W0, 'Total'] / APP.loc[W0, 'Dyslexia']:.0f} people approved had dyslexia as their main condition. Now it is one in {APP.loc[W1, 'Total'] / APP.loc[W1, 'Dyslexia']:.0f}.
+
+**That doesn't mean fewer people with dyslexia need help.** Two things could be hiding the real picture:
+
+- **How conditions are recorded.** The Department for Work and Pensions (DWP) counts only the first condition someone gives when they apply. Dyslexia has its own category, but autism and ADHD don't, and DWP says they may be under "other". So someone with both ADHD and dyslexia might not be counted under dyslexia at all.
+- **Delays.** The National Audit Office found that [applications waiting for a decision almost trebled](https://www.nao.org.uk/press-releases/processing-delays-and-backlogs-in-access-to-work-affect-job-security-and-employer-finances/), from 21,700 in March 2022 to 62,100 in March 2025. Approvals show what DWP has got through, not how many people asked.
+
+**Payments, meanwhile, are still rising.** Not everyone approved is paid in the same year, so DWP counts payments separately. The number of people with dyslexia who received one has risen every year since {PAY0}, from {PAID.loc[PAY0, 'Dyslexia']:,.0f} to {PAID.loc[W1, 'Dyslexia']:,.0f}, even after approvals began to fall. A payment can relate to support approved in an earlier year, so this doesn't cancel out the fall in approvals. It does mean that approvals alone don't give the full picture.""")
+```
+
+## Looking across all three stages
+
+It's tempting to line these numbers up and work out how many people drop out along the way. **The figures can't do that**, because each stage counts something different.
+
+```{python}
+#| label: tbl-stages
+#| tbl-cap: "What each stage counts. These are different people, places and definitions, so one row can't be divided by another."
+r = row(READER, SETTLED)
+show(pd.DataFrame([
+    ("School", f"{eng.loc[SCH, 'spld']:,.0f}", f"Pupils in state-funded secondaries with a specific learning difficulty as their main need, England, {SCH}"),
+    ("Exams", f"{r.n_lo:,.0f} to {r.n_hi:,.0f}", f"Students approved for help with reading in GCSE, AS and A level exams, England, {SETTLED}"),
+    ("Work", f"{APP.loc[W1, 'Dyslexia']:,.0f}", f"People approved for Access to Work with dyslexia as their main condition, Great Britain, {W1}"),
+], columns=["Stage", "People", "What is counted"]))
+```
+
+The number at work is much smaller, but that isn't proof that help disappears after school. Employers have a legal duty to make reasonable adjustments, and some people will get what they need that way, or through software that is already on their computer. None of that shows up in these figures.
+
+## What we still don't know
+
+- **Need.** A recorded need isn't the same as an actual one. We can't say how many people need support, or whether growth means more need or more of it being recognised.
+- **Access.** We can't see who needed help and didn't get it. In Scotland, places that record less dyslexia at school tend to ask for less support in exams. Ofqual doesn't publish exam figures by region or council, so we can't check whether that is true in England.
+- **Use.** An approved exam arrangement may not have been used. The data doesn't say.
+- **The same people?** These are separate counts, not one group followed over time. They can't show what happens to a particular pupil later on.
+- **Effectiveness.** The figures don't show whether the support helped, or whether it made exam results fairer.
+
+## What does this tell us?
+
+At every stage, we can count the people whose needs were recorded or whose support was approved. We know much less about the people who were missed.
+
+These figures can't tell us whether the system is fair. But the gaps between councils, types of school and conditions leave a question worth asking: **how much of what gets counted as need depends on who is looking for it, and how they write it down?**
+
+## Methods and sources
+
+### How to read the school figures
+
+- **Recorded need, not diagnosis.** The Department for Education (DfE) says its figures show the nature of a pupil's need, not how common a condition is. Scotland's can include pupils without a formal diagnosis, and leave out some who have one.
+- **England counts the main need only.** A pupil with dyslexia whose main need is recorded as something else isn't counted under specific learning difficulty. The category is also wider than dyslexia.
+- **Scotland counts every reason.** A pupil can appear under several. Dyslexia is recorded separately from other specific learning difficulties.
+- **Secondary schools only.** This keeps the two nations' charts to similar ages. It also avoids gaps, because Scotland withholds some councils' figures for all schools together.
+- **State schools only.** England's figures leave out independent schools, and Scotland's cover publicly funded schools.
+- **Different years.** England's are for January 2026. Scotland's are for 2025, because the 2026 council figures haven't been published yet.
+- **Pupil numbers in Scotland** are worked out from the published count and percentage of pupils with additional support needs, so they are very slightly rounded.
+
+### How to read Scotland's exam figures
+
+- **Requests, not approvals.** One request covers one student in one subject at one level, however many kinds of support it includes. So the rate is the share of exam *entries* with a request, not the share of students.
+- **Council schools only,** in both the exam and the dyslexia figures. Independent schools and colleges are left out.
+- **How strong the link is.** The rank correlation between the two is `{python} f"{rho_all:.2f}"` across all 32 councils and `{python} f"{rho_main:.2f}"` without the three island councils, where 0 means no link and 1 means the councils are in exactly the same order. It is a pattern between councils. It doesn't show that the pupils with dyslexia are the ones getting exam support.
+- **Used or not.** Qualifications Scotland doesn't hold information on whether support that was requested was used.
+
+### How to read the work figures
+
+- **People approved, not people applying.** Someone approved more than once in a year is counted once. Support can last up to three years, so people already getting help aren't counted again until they renew.
+- **The main condition only.** It is the first condition given on the application.
+- **The comparison starts in 2018/19.** DWP revised its approval figures from that year on in January 2026, because some had been counted twice. It also says approvals for 2016/17 may be too low. Only the latest release is used here.
+- **Pandemic years.** DWP advises care with figures for 2020 to 2022.
+- **Rounded to the nearest 10.** The latest three years may be revised slightly.
+
+### How to read the exam figures
+
+- **Every figure is a range.** Approvals are recorded in one system and exam entries in another, and Ofqual matches the two. The *lower bound* counts students matched to exams that year. The *upper bound* adds approvals that couldn't be matched to any year.
+- **The latest year is provisional.** Its upper bound is expected to fall once another year of exam data is available, so comparisons over time on this page stop at 2024/25.
+- **Two releases, not joined.** They match records in different ways, so each chart uses one release only.
+- **Students, not approvals.** A student with extra time and a reader is counted under both, and once in "any arrangement".
+- **Combined categories.** Ofqual reports computer readers together with human readers, and scribes (people who write down a student's answers) together with speech recognition. The data can't show whether technology is replacing people.
+- **Centre types.** *Independent schools* and *state-funded secondaries* leave out special schools, which are reported separately. *Further education colleges* include many older students and people resitting GCSEs.
+- **England only, and all ages.** The figures include people resitting. Arrangements that schools can grant themselves, without asking an exam board, aren't counted.
+- **Special schools aren't compared.** Their upper bounds can be higher than the number of students assessed, so the ranges say very little.
+
+### Sources and licences
+
+- **Department for Education**, [Special educational needs in England: 2025/26](https://explore-education-statistics.service.gov.uk/find-statistics/special-educational-needs-in-england/2025-26), free school meal eligibility by type of SEN provision and type of need. Accredited official statistics.
+- **Scottish Government**, [Pupil census supplementary statistics 2025](https://www.gov.scot/publications/pupil-census-supplementary-statistics/), tables 7.5 and 7.6.
+- **Qualifications Scotland**, [Assessment Arrangements Statistics 2026](https://www.sqa.org.uk/sqa/105160.html), official statistics in development, published 4 August 2026, and [Attainment Statistics 2026](https://www.sqa.org.uk/sqa/119087.html), education authority tables, published 8 December 2026. Rates calculated by David Bird. Used with the permission of Qualifications Scotland.
+- **Department for Work and Pensions**, [Access to Work statistics: April 2007 to March 2026](https://www.gov.uk/government/statistics/access-to-work-statistics-april-2007-to-march-2026), published 29 October 2026, tables APR03a and PAY03a. Official statistics in development. See also DWP's [background and methodology note](https://www.gov.uk/government/publications/access-to-work-statistics-background-information-and-methodology/access-to-work-statistics-background-information-and-methodology).
+- **Office for National Statistics**, Counties and Unitary Authorities (December 2024) Boundaries UK BUC. Source: Office for National Statistics licensed under the Open Government Licence v.3.0. Contains OS data © Crown copyright and database right 2024.
+
+- **Ofqual**, [Access arrangements for GCSE, AS and A level: 2025 to 2026 academic year](https://www.gov.uk/government/statistics/access-arrangements-for-gcse-as-and-a-level-2025-to-2026-academic-year), published 26 November 2026, covering 2021/22 to 2025/26. This is the main source.
+- **Ofqual**, [Access arrangements for GCSE, AS and A level: 2024 to 2025 academic year](https://www.gov.uk/government/statistics/access-arrangements-for-gcse-as-and-a-level-2024-to-2025-academic-year), published 27 November 2025, covering 2015/16 to 2024/25. Used only for the longer view.
+
+The Ofqual releases are official statistics in development. Apart from the Qualifications Scotland figures, all the sources contain public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), and were retrieved on 21 December 2026.
+
+::: {.callout-note}
+## Older figures were withdrawn
+In July 2025 Ofqual [withdrew its earlier statistics](https://www.gov.uk/government/news/ofqual-withdraws-access-arrangements-statistics) on access arrangements, because they overstated how many students had them. Articles written before then may still quote the old numbers. This page uses only the rebuilt ones.
+:::
+
+### The highest and lowest councils in England
+
+```{python}
+#| label: tbl-councils
+#| tbl-cap: "The five lowest and five highest councils: pupils in state-funded secondary schools with a specific learning difficulty as their main need, 2025/26. Leaves out the Isles of Scilly, which has very few pupils."
+t = pd.concat([la_big.head(5), la_big.tail(5)])
+show(pd.DataFrame({"Council": t["area"], "Pupils with the need recorded": t["spld"].map("{:,.0f}".format),
+                   "All pupils": t["pupils"].map("{:,.0f}".format), "Share": t["spld_pct"].map("{:.1f}%".format)}))
+```
+
+### Exams, year by year
+
+```{python}
+#| label: fig-types
+#| fig-cap: "Share of students assessed with each arrangement, all schools and colleges in England. Bands run from Ofqual's lower bound to its upper bound. 2025/26 is provisional, and its upper bound is expected to fall."
+allc = df[(df["release"] == NEW) & (df["centre"] == "All centres")]
+fig = go.Figure()
+for arr, col in [(TIME, AMBER), (READER, BLUE), (SCRIBE, MUTED)]:
+    band(fig, allc[allc["arrangement"] == arr], arr, col)
+fig.update_xaxes(range=[-0.2, 4.25])
+fig.add_vrect(x0=3.5, x1=4.25, fillcolor=MUTED, opacity=0.08, line_width=0, annotation_text="provisional",
+              annotation_position="top left", annotation_font=dict(color=MUTED, size=12))
+ALT["fig-types"] = (f"Chart of shaded bands from {FIRST} to {LATEST}. " + " ".join(
+    f"{a_}: {rng(row(a_, FIRST))} in {FIRST} and {rng(row(a_, LATEST))} in {LATEST}." for a_ in (TIME, READER, SCRIBE))
+    + " The table after this chart has the student numbers.")
+fig.update_yaxes(ticksuffix="%", rangemode="tozero")
+fig.update_layout(legend=dict(orientation="h", y=-0.15), margin=dict(t=20, l=50, r=30, b=50), hovermode="x unified")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| label: tbl-growth
+#| tbl-cap: "Growth in the number of students with each arrangement, 2021/22 to 2024/25, on Ofqual's lower and upper bounds."
+rows = []
+for arr in [ANY, TIME, READER, SCRIBE]:
+    a, b = row(arr, FIRST), row(arr, SETTLED)
+    rows.append({"Type of support": arr, f"Students, {FIRST}": f"{a.n_lo:,.0f} to {a.n_hi:,.0f}",
+                 f"Students, {SETTLED}": f"{b.n_lo:,.0f} to {b.n_hi:,.0f}", "Growth": grng(arr)})
+rows.append({"Type of support": "All students assessed", f"Students, {FIRST}": f"{row(ANY, FIRST).assessed:,.0f}",
+             f"Students, {SETTLED}": f"{row(ANY, SETTLED).assessed:,.0f}", "Growth": f"{cohort:.0f}%"})
+show(pd.DataFrame(rows))
+```
+
+```{python}
+#| output: asis
+BIL = "Bilingual dictionary with extra time"
+a, b = row(BIL, FIRST), row(BIL, SETTLED)
+assert growth(BIL)[0] > growth(TIME)[1]
+print(f"""Some smaller types of support aren't shown. One grew much faster than extra time, from a low base: bilingual dictionaries with extra time went from {a.n_lo:,.0f}–{a.n_hi:,.0f} students in {FIRST} to {b.n_lo:,.0f}–{b.n_hi:,.0f} in {SETTLED}. The rules for these changed in September 2023, when the extra time allowed with them went from 10% to 25%.""")
+```
+
+### Exams, the longer view
+
+```{python}
+#| label: fig-long
+#| fig-cap: "Share of students assessed with any approved arrangement, from Ofqual's 2024 to 2025 release. This series can't be joined to the newer one. Summer exams were cancelled in 2020 and 2021. The 2024/25 upper bound was provisional and has since been revised down."
+old = df[(df["release"] == OLD) & (df["centre"] == "All centres") & (df["arrangement"] == ANY)]
+fig = go.Figure()
+band(fig, old[old["pct_lo"].notna()], "Any arrangement", BLUE)
+ALT["fig-long"] = (f"Chart of a shaded band for students with any arrangement: {rng(row(ANY, '2016/17', release=OLD))} in 2016/17, "
+                   f"dipping to {rng(row(ANY, '2020/21', release=OLD))} in 2020/21, then rising to {rng(row(ANY, SETTLED, release=OLD))} in {SETTLED}.")
+fig.update_yaxes(ticksuffix="%", rangemode="tozero")
+fig.update_xaxes(range=[-0.3, 8.4])
+fig.update_layout(showlegend=False, margin=dict(t=20, l=50, r=30, b=50), hovermode="x unified")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| output: asis
+a, b = row(ANY, "2016/17", release=OLD), row(ANY, "2023/24", release=OLD)
+print(f"""On the older release, the share of students with any arrangement was {rng(a)} in 2016/17 and {rng(b)} in 2023/24. Some of that rise may come from better records. In 2016/17, {100 * a.n_lo / a.n_hi:.0f}% of the students in the upper bound could be matched to exams that year, and by 2023/24 it was {100 * b.n_lo / b.n_hi:.0f}%. That lifts the lower bound whether or not more students had support. But the upper bound, which better matching would tend to lower, rose too.""")
+```
+
+### Checking the figures
+
+```{python}
+#| output: asis
+allsch = need[(need["phase"] == "Total") & (need["fsm"] == "Total") & (need["level"] == "National") & (need["year"] == SCH)].iloc[0]
+DFE_PUBLISHED = 21_384 + 158_833    # DfE release text: EHC plans plus SEN support, all state-funded schools
+SCOT_PUPILS = 315_503               # Scottish pupil census 2025, table 7.2
+DWP_PUBLISHED = (59_690, 56_880, 78_440)   # DWP report text: approved 2025/26 and 2024/25, paid 2025/26
+assert (APP.loc["2025/26", "Total"], APP.loc["2024/25", "Total"], PAID.loc["2025/26", "Total"]) == DWP_PUBLISHED
+assert allsch.spld == DFE_PUBLISHED and abs(scot.pupils / SCOT_PUPILS - 1) < 0.001
+print(f"""
+- **School, England.** The {allsch.spld:,.0f} pupils with a specific learning difficulty in all state-funded schools match the figures in DfE's report. The councils add up to the England total in every year.
+- **School, Scotland.** The councils add up to the published total of {scot.dyslexia:,.0f}. The estimated number of secondary pupils ({scot.pupils:,.0f}) is within 0.1% of the published {SCOT_PUPILS:,}.
+- **Exams, Scotland.** The councils' requests and entries add up to the published totals, allowing for rounding, and all 32 councils match between the two sources.
+- **Work.** The totals match the figures in DWP's report, and the condition groups add up to them, allowing for rounding.
+- **Exams, England.** The table compares this page with Ofqual's own report.
+""")
+```
+
+```{python}
+#| label: tbl-check
+#| tbl-cap: "Figures on this page against the text of Ofqual's 2025 to 2026 report, % of students assessed."
+PUBLISHED = [  # read from the report itself, not from the data tables
+    (ANY, FIRST, "All centres", 13.7, 18.6), (ANY, SETTLED, "All centres", 18.5, 24.8),
+    (TIME, SETTLED, "All centres", 17.1, 22.8), (READER, SETTLED, "All centres", 5.0, 6.9),
+    (TIME, SETTLED, IND, 22.9, 28.6), (TIME, SETTLED, STATE, 15.0, 19.0),
+]
+rows = []
+for arr, y, c, lo, hi in PUBLISHED:
+    r = row(arr, y, c)
+    ours = (100 * r.n_lo / r.assessed, 100 * r.n_hi / r.assessed)
+    assert max(abs(ours[0] - lo), abs(ours[1] - hi)) < 0.1
+    rows.append({"Figure": f"{arr}, {LABEL.get(c, 'all centres').lower()}, {y}", "Ofqual's report": f"{lo:.1f} to {hi:.1f}",
+                 "Calculated from the counts": f"{ours[0]:.1f} to {ours[1]:.1f}"})
+show(pd.DataFrame(rows))
+```
+
+```{python}
+#| output: asis
+o, n = row(ANY, SETTLED, release=OLD), row(ANY, SETTLED)
+s = df[(df["release"] == NEW) & (df["arrangement"] == ANY) & (df["centre"] != "All centres")].groupby("year")[["n_lo", "n_hi", "assessed"]].sum()
+t = df[(df["release"] == NEW) & (df["arrangement"] == ANY) & (df["centre"] == "All centres")].set_index("year")[["n_lo", "n_hi", "assessed"]]
+gap = (s - t).abs()
+print(f"""
+- **Percentages.** Recalculating them from the student counts gives the published figures to within 0.1 percentage points. This checks that the tables were read correctly. It isn't independent evidence, because the report and the tables share a source.
+- **Adding up.** Counts by centre type add up to the all-centres totals to within {gap[['n_lo', 'n_hi']].max().max():.0f} students. The number of students *assessed* adds up to about {100 * (gap['assessed'] / t['assessed']).max():.1f}% more than the total, probably because some students sit exams at more than one kind of centre.
+- **How much a year can move.** {SETTLED} was the latest year in the older release, where the range was {rng(o)}. In the newer release it is {rng(n)}. The upper bound fell by {o.pct_hi - n.pct_hi:.1f} points, after another year of exam data came in and the matching method changed. The upper bound for {LATEST} ({row(ANY, LATEST).pct_hi:.1f}%) may fall in the same way.
+""")
+```
+
+### Reproducing this analysis
+
+The repository is at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog). From the repository root:
+
+```bash
+python -m src.classroom_to_career.fetch --only ofqual
+python -m src.classroom_to_career.fetch --only scotland
+python -m src.classroom_to_career.fetch --only census
+python -m src.classroom_to_career.fetch --only dfe          # large: about 380 MB
+python -m src.classroom_to_career.fetch --only boundaries
+python -m src.classroom_to_career.fetch --only work
+python -m src.classroom_to_career.tidy
+```
+
+The tables are tidied in `src/classroom_to_career/tidy.py`, and exploration is in `notebooks/classroom-to-career-explore.ipynb`.
+
+```{python}
+# Descriptions for screen readers, built from the same numbers as the charts
+assert set(ALT) == {"fig-map", "fig-scotland", "fig-growth", "fig-centre", "fig-work", "fig-types", "fig-long", "fig-both"}
+display(HTML(f"""<style>
+main p a, main li a {{ text-decoration: underline; }}
+#title-block-header .quarto-category, #title-block-header .quarto-title-meta-heading {{ color: #4a5563; opacity: 1; }}
+details.chart-data {{ margin: 0 0 1.5rem; }}
+details.chart-data summary {{ cursor: pointer; padding: .4rem 0; text-decoration: underline; }}
+details.chart-data[open] table {{ display: block; max-height: 24rem; overflow: auto; }}
+</style>
+<script>
+(function () {{
+  const alt = {json.dumps(ALT)};
+  function describe() {{
+    for (const id in alt) {{
+      const el = document.querySelector("#" + id + " .plotly-graph-div");
+      if (el) {{ el.setAttribute("role", "img"); el.setAttribute("aria-label", alt[id]); }}
+    }}
+  }}
+  describe();
+  window.addEventListener("load", describe);
+}})();
+</script>"""))
+```
