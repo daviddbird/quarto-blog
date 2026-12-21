@@ -113,3 +113,21 @@ a.quarto-grid-link:hover .quarto-grid-item.card {
 .section-title { font-size: 1.35rem; border: 0; margin: 0 0 1rem; color: $muted; font-family: $font-family-sans-serif; font-weight: 600; letter-spacing: .01em; }
 .home-hero .btn { margin-top: 1rem; }
 .home-hero .lede { margin-bottom: .5rem; }
+
+// ---- Accessibility ----
+// Chart pop-ups: older pages were rendered with text in the pale border colour, so set it here.
+// (src/site_style.py now does the same for anything re-rendered.)
+.js-plotly-plot .hoverlayer .hovertext text { fill: $ink !important; }
+.js-plotly-plot .hoverlayer .hovertext path { stroke: $muted !important; }
+
+// Links inside text: underlined, so they don't rely on colour alone
+#quarto-document-content p a:not(.btn),
+#quarto-document-content li a:not(.btn),
+#quarto-document-content td a:not(.btn),
+#quarto-document-content caption a,
+#quarto-document-content figcaption a { text-decoration: underline; text-underline-offset: .15em; }
+
+// Title block: Quarto fades the tags and the date heading below a readable contrast
+#title-block-header .quarto-category,
+#title-block-header .quarto-category a,
+#title-block-header .quarto-title-meta-heading { color: $muted; opacity: 1 !important; }
