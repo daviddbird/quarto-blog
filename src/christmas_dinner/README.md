@@ -13,8 +13,8 @@ which doesn't hold nationally. National Grid's version is based on its own regio
 ## Parts
 1. **Shape of the day:** Christmas against the average of 1 to 20 December (recorded demand).
 2. **Only winter day like it:** time of the peak for every day since 2001 (recorded demand).
-3. **Is the peak getting later?** Yes, by about half an hour (adjusted demand).
-4. **Closest match in shape,** same calendar year (adjusted demand).
+3. **Closest match in shape,** same calendar year (adjusted demand).
+4. **Is the peak getting later?** Yes, by about half an hour (adjusted demand).
 
 Measures and calculations are described in tidy.py. The page is projects/christmas-dinner.
 

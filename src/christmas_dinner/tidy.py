@@ -63,7 +63,8 @@ def fine_peak(day):
 
 def twins(m):
     """For each Christmas, how far every other day that year is from it in shape: each day is
-    divided by its own average, and the gap is the root mean square difference."""
+    divided by its own average, and the gap is the root mean square difference. Also gives the
+    median gap for 1 to 20 December and for Saturdays in June to August."""
     shape = m.div(m.mean(axis=1), axis=0)
     xmas = is_christmas(shape.index)
     out = []
@@ -71,6 +72,7 @@ def twins(m):
         others = shape[(shape.index.year == day.year) & ~xmas]
         gap = np.sqrt(((others - shape.loc[day]) ** 2).mean(axis=1)).sort_values()
         dec = gap[(gap.index.month == 12) & (gap.index.day <= 20)]
+        sat = gap[gap.index.month.isin([6, 7, 8]) & (gap.index.dayofweek == 5)]
         out.append({"year": day.year, "twin": gap.index[0], "gap": gap.iloc[0],
-                    "december_gap": dec.median(), "ranked": list(gap.index[:5])})
+                    "december_gap": dec.median(), "summer_saturday_gap": sat.median(), "ranked": list(gap.index[:5])})
     return pd.DataFrame(out).set_index("year")
