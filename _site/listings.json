@@ -1,7 +1,8 @@
 [
   {
-    "listing": "/projects/index.html",
+    "listing": "/index.html",
     "items": [
+      "/projects/christmas-dinner/index.html",
       "/projects/classroom-to-career/index.html",
       "/projects/b6-winter/index.html",
       "/projects/grid-queue/index.html",
@@ -15,8 +16,9 @@
     ]
   },
   {
-    "listing": "/index.html",
+    "listing": "/projects/index.html",
     "items": [
+      "/projects/christmas-dinner/index.html",
       "/projects/classroom-to-career/index.html",
       "/projects/b6-winter/index.html",
       "/projects/grid-queue/index.html",

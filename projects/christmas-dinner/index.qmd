@@ -1,0 +1,462 @@
+---
+title: "Can you see Christmas dinner on the national grid?"
+description: "Yes. Christmas Day is the only day of winter when Britain's recorded electricity demand peaks at lunchtime. To the grid, it looks less like a day in December than a Saturday in summer."
+date: "2026-12-23"
+image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
+categories: [energy, Christmas, electricity, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import HTML, display
+
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path[:0] = [str(_SRC.parent), str(_SRC)]
+import site_style  # noqa: E402  sets the site's Plotly template
+from site_style import AMBER, BLUE, INK, LIGHT_BLUE, MUTED  # noqa: E402
+from src.christmas_dinner import tidy  # noqa: E402
+from src.christmas_dinner.tidy import clock, hhmm  # noqa: E402
+
+d = tidy.load()
+REC, ADJ = tidy.matrix(d, "recorded"), tidy.matrix(d, "adjusted")
+ix = REC.index
+XM = tidy.is_christmas(ix)
+Y0, Y1 = int(ix[XM].year.min()), int(ix[XM].year.max())     # first and latest Christmas in the data
+NX = int(XM.sum())
+assert NX == Y1 - Y0 + 1
+
+
+def day(m, y, month=12, dom=25):
+    return m.loc[pd.Timestamp(y, month, dom)]
+
+
+def nice(ts, year=False, weekday=True):
+    return f"{ts:%A} {ts.day} {ts:%B}" * weekday + f"{ts.day} {ts:%B}" * (not weekday) + f" {ts.year}" * year
+
+
+def details(title, t):
+    """A closed-by-default table, so nobody needs colour, hovering or a mouse to get the numbers."""
+    display(HTML(f"<details class='chart-data'><summary>{title}</summary>"
+                 + t.to_html(border=0, classes="table table-sm", index=False) + "</details>"))
+
+
+def show(t):
+    display(HTML(t.to_html(border=0, classes="table table-sm", index=False)))
+
+
+ALT = {}   # chart label -> description for screen readers
+HOURS = [(p - 1) / 2 + 0.25 for p in REC.columns]           # midpoint of each half hour
+SPAN = [f"{clock(p)} to {clock(p + 1) if p < 48 else '24:00'}" for p in REC.columns]
+HOUR_AXIS = dict(tickvals=[0, 6, 12, 18, 24], ticktext=["Midnight", "6am", "Noon", "6pm", "Midnight"], range=[0, 24], tickangle=0)
+
+# --- 1. The shape of the day -------------------------------------------------------------
+xmas = day(REC, Y1) / 1000
+decdays = REC[(ix.year == Y1) & (ix.month == 12) & (ix.day <= 20)] / 1000
+usual = decdays.mean()
+xp, up = int(xmas.idxmax()), int(usual.idxmax())
+assert clock(up) == "17:00" and xp <= tidy.EARLY
+EIGHT = 17                                                   # half hour starting 08:00
+low8 = 100 * (1 - xmas[EIGHT] / usual[EIGHT])
+low17 = 100 * (1 - xmas[up] / usual[up])
+
+# --- 2. When every day peaked ------------------------------------------------------------
+pk = REC.idxmax(axis=1)
+early = pk <= tidy.EARLY
+winter = ix.month.isin([11, 12, 1, 2])
+others = pk[winter & ~XM]
+assert early[XM].all() and not (others <= tidy.EARLY).any()  # the finding
+assert clock(others.min()) == "16:00"                       # "before 4pm"
+peryear = early[~XM].groupby(ix[~XM].year).sum()
+adj_early = (ADJ.idxmax(axis=1) <= tidy.EARLY) & winter & ~XM
+adj_other = int(((ADJ.idxmax(axis=1) <= tidy.EARLY) & ~XM & (ix.year == Y1)).sum())
+assert adj_other > 150
+adj_first = ix[adj_early].min()
+boxing = [clock(pk[pd.Timestamp(y, 12, 26)]) for y in range(Y0, Y1 + 1)]
+assert min(boxing) >= "17:00"
+
+# --- Has the peak moved? --------------------------------------------------------------
+fine = pd.DataFrame({m: [tidy.fine_peak(day(t, y)) for y in range(Y0, Y1 + 1)] for m, t in (("rec", REC), ("adj", ADJ))},
+                    index=range(Y0, Y1 + 1))
+half = pd.Series([int(day(REC, y).idxmax()) for y in fine.index], index=fine.index)
+A, B = fine.loc[Y0:Y0 + 4].mean(), fine.loc[Y1 - 4:Y1].mean()
+move = 60 * (B - A)
+assert (half.loc[:2016] == 26).all() and (half.loc[2017:] >= 27).all()
+assert 20 < move["adj"] < 35 and move["rec"] > 1.5 * move["adj"]
+
+# --- The twin -------------------------------------------------------------------------
+tw, tw_rec = tidy.twins(ADJ), tidy.twins(REC)
+sat = int((tw["twin"].dt.dayofweek == 5).sum())
+assert tw["twin"].dt.month.between(5, 8).all() and tw.loc[2011:, "twin"].dt.month.between(6, 8).all()
+assert sat > 0.7 * len(tw)
+closer = tw["gap"] / tw["december_gap"]
+assert closer.max() < 0.7
+assert (tw["summer_saturday_gap"] < tw["december_gap"]).all()
+T = tw.loc[Y1, "twin"]
+rec_warm = int(tw_rec["twin"].dt.month.between(5, 8).sum())
+rec_warm14 = tw_rec.loc[:2014, "twin"].dt.month.between(5, 8).sum()
+assert rec_warm14 == 14
+```
+
+```{python}
+# Load Plotly's JavaScript once, outside any figure, so it isn't counted as a subfigure
+from plotly.offline import init_notebook_mode
+init_notebook_mode(connected=True)
+```
+
+On most winter days, Britain's demand for electricity peaks at teatime. People get home, the lights are on, and dinner goes in the oven. On 25 December, many households do something different, and a lot of them do it at about the same time.
+
+This page looks for Christmas dinner in the official record of electricity demand, half hour by half hour, for every day since 2001.
+
+## The big picture
+
+```{python}
+#| output: asis
+print(f"""
+**To the grid, Christmas Day looks less like a day in December than a Saturday in summer.**
+
+- **You can see dinner.** Demand on Christmas Day climbs all morning and peaks at lunchtime. On an ordinary December day it peaks at about 5pm.
+- **No other winter day does this.** In recorded demand, Christmas is the only day from November to February that has peaked before 3pm. That is true of all {NX} Christmases since {Y0}.
+- **Christmas has a twin.** In every year, the day whose demand was closest in shape to Christmas fell between May and August. In {sat} of the {NX} years it was a Saturday.
+- **The lunchtime peak is drifting later, slightly.** It has moved by roughly 20 to 30 minutes since the early 2000s, once small-scale solar and wind power are allowed for.
+""")
+```
+
+## The shape of the day: a lunchtime peak
+
+```{python}
+#| output: asis
+print(f"""Here is Christmas Day {Y1} beside an average day from the first 20 days of the same month.""")
+```
+
+```{python}
+#| label: fig-shape
+#| fig-cap: "Recorded electricity demand through the day in Great Britain, in gigawatts (GW): Christmas Day 2025, and the average of 1 to 20 December 2025. The vertical scale doesn't start at zero."
+assert Y1 == 2025   # the caption names the year: update both together
+fig = go.Figure()
+fig.add_scatter(x=HOURS, y=usual, name="Average December day", mode="lines", line=dict(color=INK, width=2.5, dash="dash"),
+                text=SPAN, hovertemplate="%{text}: %{y:.1f} GW")
+fig.add_scatter(x=HOURS, y=xmas, name="Christmas Day", mode="lines", line=dict(color=AMBER, width=4),
+                text=SPAN, hovertemplate="%{text}: %{y:.1f} GW")
+for s, p, words, dy in ((xmas, xp, f"Christmas peak<br>{clock(xp)}", -58), (usual, up, f"Usual peak<br>{clock(up)}", 26)):
+    fig.add_annotation(x=(p - 1) / 2 + 0.25, y=s[p], text=words, showarrow=False, yshift=dy, font=dict(color=INK, size=13))
+fig.update_xaxes(**HOUR_AXIS)
+fig.update_yaxes(ticksuffix=" GW", range=[16, 44])
+fig.update_layout(height=430, legend=dict(orientation="h", y=-0.14), margin=dict(t=20, l=60, r=35, b=50))
+ALT["fig-shape"] = (f"Line chart of demand through the day. The average December day rises steeply from 6am and peaks at {usual.max():.1f} "
+                    f"gigawatts in the half hour from {clock(up)}. Christmas Day rises later, peaks at {xmas.max():.1f} gigawatts "
+                    f"in the half hour from {clock(xp)}, and is lower all day.")
+assert (xmas < usual).loc[10:].all()
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| output: asis
+print(f"""Christmas starts slowly. In the half hour from 8am, demand was {low8:.0f}% lower than on an average December day. It then climbed to a peak of {xmas.max():.1f} GW in the half hour from {clock(xp)}.
+
+By 5pm, when demand would normally be at its highest, it was {low17:.0f}% lower than usual. Most workplaces and shops are shut, and many people have already eaten.""")
+```
+
+## The only day of winter like it
+
+```{python}
+#| output: asis
+print(f"""The people who run Britain's grid have noticed this too. The National Energy System Operator (NESO) says 25 December is [the only day of winter](https://www.neso.energy/news/forget-white-christmas-2025-could-be-greenest-ever) when demand doesn't peak at teatime. It's a good fact, so I checked it against every day since {Y0}.""")
+```
+
+```{python}
+#| label: fig-calendar
+#| fig-cap: "For each date in the calendar, the share of years in which recorded electricity demand peaked before 3pm, Great Britain, 2001 to 2026. Christmas Day is in amber, and drawn wider so that it can be seen."
+share = 100 * early.groupby([ix.month, ix.day]).mean()
+share = share.drop((2, 29))
+dates = [pd.Timestamp(2001, m, k) for m, k in share.index]    # any year without a 29 February
+xi = list(share.index).index((12, 25))
+assert share.iloc[xi] == 100
+rest = share.drop((12, 25))
+fig = go.Figure(go.Bar(x=dates, y=share.values, width=[86400000 * (2.6 if i == xi else 1) for i in range(len(share))],
+                       marker=dict(color=[AMBER if i == xi else BLUE for i in range(len(share))], line_width=0),
+                       hovertemplate="%{x|%-d %B}: %{y:.0f}% of years<extra></extra>"))
+fig.add_annotation(x=dates[xi], y=100, text="Christmas Day<br>every year", showarrow=False, xanchor="right", xshift=-9, yshift=-14,
+                   align="right", font=dict(color=INK, size=13))
+fig.update_xaxes(tickformat="%b", tickangle=0, dtick="M2", ticklabelmode="period", range=["2001-01-01", "2002-01-04"])
+fig.update_yaxes(ticksuffix="%", range=[0, 105])
+fig.update_layout(height=380, bargap=0, margin=dict(t=20, l=50, r=10, b=40), showlegend=False)
+top = rest.idxmax()
+ALT["fig-calendar"] = (f"Bar chart with one bar for each date. From November to February every date is at zero except Christmas Day, "
+                       f"which stands alone at 100%. Between April and August many dates reach 30% to 60%. "
+                       f"The highest date other than Christmas is {rest.max():.0f}%.")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| output: asis
+print(f"""On recorded demand, NESO is right. Of the {len(others):,} other winter days checked, not one peaked before 4pm. Normal service resumes the very next day: Boxing Day has peaked at 5pm or later every year.
+
+**The claim only works for winter, though.** You may see it said that Christmas is the only day *of the year* without a teatime peak. In {Y0}, {peryear[Y0]} other days peaked before 3pm, mostly in spring and summer. By {Y1} there were only {peryear[Y1]}. The likely reason is solar panels: they supply power in the middle of the day, which hides some of the demand from the grid. Add that power back, and {adj_other} other days in {Y1} peaked before 3pm.""")
+```
+
+::: {.callout-note appearance="simple"}
+```{python}
+#| output: asis
+print(f"""**Two ways to count demand**
+
+The main grid doesn't see all the electricity people use. Rooftop solar panels and small wind farms supply some of it locally, so it's missing from the grid's figures, which I call *recorded* demand.
+
+NESO estimates that missing power. Adding it back gives a fuller picture, which I call *adjusted* demand.
+
+On this measure, Christmas is still unusual but not unique: {int(adj_early.sum())} other winter days since {adj_first:%B %Y} also peaked before 3pm. The next two sections rely mainly on adjusted demand.""")
+```
+:::
+
+## Christmas's twin is usually a warm-weather Saturday
+
+If Christmas doesn't behave like a winter day, what does it behave like? To find out, I compared the *shape* of its demand with every other day in the same year, ignoring whether demand was high or low overall.
+
+```{python}
+#| output: asis
+print(f"""For {Y1}, the closest match was {nice(T)}.""")
+```
+
+```{python}
+#| label: fig-twin
+#| fig-cap: "The shape of adjusted electricity demand on Christmas Day 2025, its closest match that year (29 August) and an average December day, Great Britain. Each line is shown as a percentage of that day's own average, so 100% is an average half hour."
+assert (T.month, T.day) == (8, 29)                           # the caption names the date
+sh = lambda s: 100 * s / s.mean()  # noqa: E731
+decadj = ADJ[(ix.year == Y1) & (ix.month == 12) & (ix.day <= 20)].mean()
+fig = go.Figure()
+for s, name, line in ((decadj, "Average December day", dict(color=MUTED, width=2, dash="dash")),
+                      (ADJ.loc[T], nice(T), dict(color=BLUE, width=3)),
+                      (day(ADJ, Y1), "Christmas Day", dict(color=AMBER, width=4))):
+    fig.add_scatter(x=HOURS, y=sh(s), name=name, mode="lines", line=line, text=SPAN, hovertemplate="%{text}: %{y:.0f}%")
+fig.update_xaxes(**HOUR_AXIS)
+fig.update_yaxes(ticksuffix="%", range=[71, 136])
+fig.update_layout(height=430, legend=dict(orientation="h", y=-0.14), margin=dict(t=20, l=55, r=35, b=50))
+ALT["fig-twin"] = (f"Line chart comparing the shape of three days. Christmas Day and {nice(T)} both rise through the morning to a "
+                   f"peak around 1pm. The average December day has its peak at about 5pm instead.")
+assert day(ADJ, Y1).idxmax() in (26, 27, 28) and ADJ.loc[T].idxmax() in (25, 26, 27, 28)
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+details("See Christmas's closest match in every year", pd.DataFrame({
+    "Christmas": tw.index, "Closest match": [nice(t) for t in tw["twin"]]}))
+```
+
+```{python}
+#| output: asis
+assert sh(day(ADJ, Y1)).max() > sh(ADJ.loc[T]).max() + 5
+print(f"""It isn't a perfect match, because Christmas has a taller lunchtime peak. But neither day has the big teatime rise of a normal December day.
+
+It isn't a one-off either. The closest match has fallen between May and August every year, and between June and August every year since 2011. In {sat} of the {NX} years, it was a Saturday.
+
+Each match was also much closer than December's own days. In a typical year, the gap in shape between Christmas and its twin was about {100 * closer.median():.0f}% of the gap between Christmas and an ordinary December day.
+
+**A typical summer Saturday is a better match than a typical December day.** That was true in all {NX} years.
+
+One possible explanation is that both days lack the usual teatime surge. On a summer Saturday, many offices are shut and it's still light at 5pm. At Christmas, workplaces are shut and the cooking is mostly done. The data shows the likeness, but it can't prove the reason.""")
+```
+
+## The lunchtime peak is drifting later, slightly
+
+```{python}
+#| output: asis
+print(f"""From {Y0} to 2016, the busiest half hour of Christmas Day started at 12:30 every single year. Since then it has never been earlier than 1pm.
+
+But solar panels complicate the story. They cut recorded demand most around midday, which can push the recorded peak later even if nobody changes their plans. The amber line allows for that.""")
+```
+
+```{python}
+#| label: fig-peak
+#| fig-cap: "Estimated time of the Christmas Day peak in electricity demand, Great Britain, 2001 to 2025. Adjusted demand adds NESO's estimates of small-scale wind (from 2007) and solar (from 2009). Times are estimated from half-hourly data."
+fig = go.Figure()
+fig.add_scatter(x=fine.index, y=fine["rec"], name="Recorded demand", mode="lines+markers", line=dict(color=BLUE, width=2, dash="dot"),
+                marker=dict(size=6, symbol="diamond"), text=[hhmm(v) for v in fine["rec"]], hovertemplate="%{text}")
+fig.add_scatter(x=fine.index, y=fine["adj"], name="Adjusted for small-scale solar and wind", mode="lines+markers",
+                line=dict(color=AMBER, width=3.5), marker=dict(size=7), text=[hhmm(v) for v in fine["adj"]], hovertemplate="%{text}")
+ticks = [12.5, 12.75, 13, 13.25, 13.5, 13.75, 14]
+fig.update_yaxes(tickvals=ticks, ticktext=[hhmm(t) for t in ticks], range=[12.4, 14.2])
+fig.update_xaxes(range=[Y0 - 0.5, Y1 + 0.5], dtick=4, tick0=Y0)
+fig.update_layout(height=400, legend=dict(orientation="h", y=-0.14), margin=dict(t=20, l=55, r=15, b=50), hovermode="x unified")
+ALT["fig-peak"] = (f"Line chart of the time of the Christmas peak each year. Recorded demand moves from {hhmm(fine.rec[Y0])} in {Y0} to "
+                   f"{hhmm(fine.rec[Y1])} in {Y1}. Adjusted demand moves less, from {hhmm(fine.adj[Y0])} to {hhmm(fine.adj[Y1])}. "
+                   f"The two lines are close until the mid 2010s and then separate.")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+details("See every year as a table", pd.DataFrame({
+    "Christmas Day": fine.index, "Busiest half hour (recorded)": [f"{clock(p)} to {clock(p + 1)}" for p in half],
+    "Peak (recorded)": [f"{day(REC, y).max() / 1000:.1f} GW" for y in fine.index],
+    "Estimated time (recorded)": fine["rec"].map(hhmm).values, "Estimated time (adjusted)": fine["adj"].map(hhmm).values}))
+```
+
+```{python}
+#| output: asis
+print(f"""On adjusted demand, the average peak time moved from {hhmm(A['adj'])} in {Y0} to {Y0 + 4} to {hhmm(B['adj'])} in {Y1 - 4} to {Y1}, or about {move['adj']:.0f} minutes. Recorded demand suggests a shift of {move['rec']:.0f} minutes, compared with {move['adj']:.0f} after allowing for small-scale solar and wind.
+
+Single years jump around, so it's the drift that matters. {int(fine['adj'].idxmax())} had the latest adjusted peak of all, at about {hhmm(fine['adj'].max())}.
+
+**The peak is probably the cooking, not the eating.** In [one 2022 survey](https://huffingtonpost.co.uk/entry/time-eat-christmas-dinner-at_uk_63a2cd9ee4b04414304c51ec), 2pm was the most popular time to sit down to Christmas dinner. That would fit with ovens and hobs being busiest about an hour earlier.""")
+```
+
+## Looking across the findings
+
+```{python}
+#| label: tbl-summary
+#| tbl-cap: "What each comparison shows, and which measure of demand it uses."
+show(pd.DataFrame([
+    ("Shape of the day", f"Lunchtime peak, not teatime ({Y1})", "Recorded"),
+    ("Compared with other winter days", f"The only one to peak before 3pm, {Y0} to {Y1}", "Recorded. Not quite unique on adjusted demand"),
+    ("Closest match", f"May to August in all {NX} years, {sat} of them Saturdays", f"Adjusted. {rec_warm} of {NX} years on recorded demand"),
+    ("Time of the peak", f"About {move['adj']:.0f} minutes later than in {Y0} to {Y0 + 4}", f"Adjusted. {move['rec']:.0f} minutes on recorded demand"),
+], columns=["Comparison", "Finding", "Measure of demand"]))
+```
+
+## What we still don't know
+
+- **What people were doing.** The grid counts electricity, not turkeys. Cooking is the obvious reason for the lunchtime peak, but these figures don't measure it.
+- **Gas.** Many homes cook with gas, which doesn't appear here at all. A move from gas to electric ovens could change the pattern without anyone changing when they eat.
+- **How much is weather.** A cold or gloomy Christmas means more heating and lighting. I haven't adjusted for that.
+- **The exact time of the peak.** The data comes in half hours, and the top of the curve is often nearly flat. The times here are estimates.
+
+## What does this tell us?
+
+For one day a year, enough of us do the same thing at the same time to turn the grid's usual winter's day around. It happens so reliably that it stands out in every year of the data.
+
+The peak has crept later, and small-scale solar has made it look later still. That leaves a question to come back to: **as more homes make and store their own power, will the grid still be able to see Christmas dinner at all?**
+
+*I'll add Christmas Day 2026 once NESO has published the figures.*
+
+## Methods and sources
+
+### How to read the figures
+
+- **Recorded demand** is NESO's *National Demand*: the power generated to meet demand in Great Britain, as metered on the transmission system. It leaves out the power stations' own use, pumping water for storage, and exports.
+- **Adjusted demand** adds NESO's estimates of embedded (small-scale) solar and wind generation. These are modelled, not metered, and NESO may revise them. The wind estimates start in 2007 and the solar ones in 2009, so adjusted and recorded demand are the same before 2007. Little solar was installed before 2009.
+- **Half hours** are in local clock time, and are named by when they start. NESO's own articles sometimes give the end of the half hour instead.
+- **Peak before 3pm** means that the day's highest half hour started before 15:00. This includes morning peaks.
+- **Winter** here means November to February.
+- **Days left out.** The two clock-change days each year don't have 48 half hours, so they are left out. Neither falls in winter as defined here.
+- **29 February** is left out of the calendar chart, because it has too few years.
+
+### How the peak time is estimated
+
+Half-hourly data can only place a peak within a 30-minute slot, and the slots either side are often nearly as high. To get a finer estimate, I fitted a smooth curve (a parabola) to the five half hours centred on the highest one and took the time of its top. This gives a fairer picture of gradual change, but it isn't accurate to the minute.
+
+```{python}
+#| output: asis
+start = (half - 1) / 2
+outside = [y for y in fine.index if not start[y] <= fine.rec[y] <= start[y] + 0.5]
+assert outside == [2024, 2025]
+ha = pd.Series({y: (int(day(ADJ, y).idxmax()) - 1) / 2 for y in fine.index})
+capped = fine["adj"].clip(lower=ha, upper=ha + 0.5)
+cmove = 60 * (capped.loc[Y1 - 4:Y1].mean() - capped.loc[Y0:Y0 + 4].mean())
+assert round(cmove) == round(move["adj"])
+def shift(m, either_side):
+    v = pd.Series({y: tidy.fine_peak(day(m, y), either_side) for y in fine.index})
+    return 60 * (v.loc[Y1 - 4:Y1].mean() - v.loc[Y0:Y0 + 4].mean())
+
+
+s3, s7 = shift(ADJ, 1), shift(ADJ, 3)
+r3, r7 = shift(REC, 1), shift(REC, 3)
+assert 20 <= s3 < move["adj"] < s7 <= 30                     # "roughly 20 to 30 minutes"
+print(f"""When the peak is lopsided, the estimate can land just outside the busiest half hour. For recorded demand, that happened in 2024 ({hhmm(fine.rec[2024])}, when the busiest half hour started at {clock(half[2024])}) and 2025 ({hhmm(fine.rec[2025])}, against {clock(half[2025])}). In 2025, for example, demand stayed almost level for an hour after its peak, which pulls the estimate later. Keeping every estimate for adjusted demand inside its busiest half hour still gives a shift of about {cmove:.0f} minutes.
+
+The size of the shift also depends on how many half hours the curve is fitted to. For adjusted demand, using three gives {s3:.0f} minutes, five gives {move['adj']:.0f} and seven gives {s7:.0f}. For recorded demand, the figures are {r3:.0f}, {move['rec']:.0f} and {r7:.0f}. The peak moves later every time, but "roughly 20 to 30 minutes" is as precise as this data allows.""")
+```
+
+### How the twin is found
+
+Each day's 48 half hours are divided by that day's average, which leaves only the shape. The gap between two days is the root mean square difference between their shapes, and the twin is the day with the smallest gap in the same calendar year. A "typical" day is the one with the median gap. For December, that means 1 to 20 December, and for summer Saturdays it means June to August.
+
+```{python}
+#| output: asis
+print(f"""The result depends on using adjusted demand. On recorded demand, the closest match fell between May and August in all 14 years to 2014, but in only {rec_warm - rec_warm14} of the {NX - 14} years since. Solar now changes the shape of recorded demand in summer so much that those days no longer look like themselves.""")
+```
+
+### Checking the figures
+
+```{python}
+#| label: tbl-check
+#| tbl-cap: "Christmas Day peaks on this page against other NESO figures."
+ART18 = "https://www.neso.energy/news/when-peak-demand-christmas-day-will-your-christmas-be-powered-renewable-energy-heres-our-festive-qa"
+ART19 = "https://www.neso.energy/news/powering-christmas-heres-our-top-10-festive-facts-electricity-national-control-centre"
+FORECAST_FILE = {2021: (27, 34319), 2022: (27, 30805), 2023: (27, 30631), 2024: (29, 31647), 2025: (28, 30314)}   # half hour, MW
+rows = [("2018", f"<a href='{ART18}'>NESO article</a>", "36.6 GW at 1:30pm", 2018), ("2019", f"<a href='{ART19}'>NESO article</a>", "33.3 GW", 2019)]
+assert round(day(REC, 2018).max() / 1000, 1) == 36.6 and round(day(REC, 2019).max() / 1000, 1) == 33.3
+out = [{"Christmas": a, "Source": b, "Their figure": c,
+        "This page": f"{day(REC, y).max() / 1000:.1f} GW, {clock(half[y])} to {clock(half[y] + 1)}"} for a, b, c, y in rows]
+worst = 0
+for y, (p, mw) in FORECAST_FILE.items():
+    assert half[y] == p
+    worst = max(worst, abs(day(REC, y).max() / mw - 1))
+    out.append({"Christmas": str(y), "Source": "NESO demand forecast performance file", "Their figure": f"{mw / 1000:.1f} GW, {clock(p)} to {clock(p + 1)}",
+                "This page": f"{day(REC, y).max() / 1000:.1f} GW, {clock(half[y])} to {clock(half[y] + 1)}"})
+assert worst < 0.005
+display(HTML(pd.DataFrame(out).to_html(border=0, classes="table table-sm", index=False, escape=False)))
+```
+
+```{python}
+#| output: asis
+ew = 100 * d.groupby(d["date"].dt.year)[["england_wales_demand", "nd"]].sum().pipe(lambda t: t["england_wales_demand"] / t["nd"])
+assert ew.between(89, 93).all() and ew.diff().abs().max() < 1
+print(f"""The peak half hour agrees in every case. The sizes agree to within {100 * worst:.1f}%, and the small differences probably come from later revisions. This isn't fully independent evidence, because all the figures come from NESO.
+
+The figures cover the whole of Great Britain throughout. England and Wales make up {ew.min():.0f}% to {ew.max():.0f}% of demand in every year, with no sudden jump that would suggest Scotland was added partway.
+
+The data has no missing days and no duplicate half hours between 1 January {Y0} and {nice(ix.max(), year=True, weekday=False)}.""")
+```
+
+### Sources and licences
+
+- **National Energy System Operator**, [Historic Demand Data](https://www.neso.energy/data-portal/historic-demand-data), yearly files from 2001, and [Demand Data Update](https://www.neso.energy/data-portal/daily-demand-update) for the most recent weeks. Retrieved on 22 December 2026. Published under the [NESO Open Data Licence](https://www.neso.energy/data-portal/ngeso-open-licence).
+- **The survey** on when people eat is quoted from a December 2022 [HuffPost UK article](https://huffingtonpost.co.uk/entry/time-eat-christmas-dinner-at_uk_63a2cd9ee4b04414304c51ec). It isn't an official statistic.
+
+### Reproducing this analysis
+
+The repository is at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog). From the repository root:
+
+```bash
+python -m src.christmas_dinner.fetch
+quarto render projects/christmas-dinner/index.qmd
+```
+
+The first command downloads and prepares the data. The second does the calculations and draws the charts, using `src/christmas_dinner/tidy.py`. NESO adds new data every day. Once it includes Christmas Day 2026, the page will stop with an error until its wording has been updated.
+
+```{python}
+# Descriptions for screen readers, built from the same numbers as the charts
+assert set(ALT) == {"fig-shape", "fig-calendar", "fig-peak", "fig-twin"}
+display(HTML(f"""<style>
+main p a, main li a, main td a {{ text-decoration: underline; }}
+#title-block-header .quarto-category, #title-block-header .quarto-title-meta-heading {{ color: #4a5563; opacity: 1; }}
+details.chart-data {{ margin: 0 0 1.5rem; }}
+details.chart-data summary {{ cursor: pointer; padding: .4rem 0; text-decoration: underline; }}
+details.chart-data[open] table {{ display: block; max-height: 24rem; overflow: auto; }}
+</style>
+<script>
+(function () {{
+  const alt = {json.dumps(ALT)};
+  function describe() {{
+    for (const id in alt) {{
+      const el = document.querySelector("#" + id + " .plotly-graph-div");
+      if (el) {{ el.setAttribute("role", "img"); el.setAttribute("aria-label", alt[id]); }}
+    }}
+  }}
+  describe();
+  window.addEventListener("load", describe);
+}})();
+</script>"""))
+```

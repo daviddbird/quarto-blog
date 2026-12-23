@@ -353,6 +353,35 @@ def classroom_to_career() -> str:
     return svg("\n".join(parts), "An exam clock with an extra quarter marked in amber, beside rows of desks")
 
 
+def christmas_dinner() -> str:
+    """An ordinary winter day (blue, peaking at teatime) behind Christmas Day (amber,
+    peaking at lunchtime), with dinner under a dark serving dome on top of the peak."""
+    base, x0, x1 = 600, 70, 1130
+
+    def curve(bumps, floor):
+        pts = []
+        for i in range(161):
+            t = i / 160
+            y = floor + sum(h * math.exp(-((t - c) / w) ** 2) for c, h, w in bumps)
+            pts.append((x0 + t * (x1 - x0), base - y))
+        return pts
+
+    def area(pts, fill, extra=""):
+        line = " ".join(f"L{x:.1f} {y:.1f}" for x, y in pts)
+        return f'<path d="M{x0} {base} {line} L{x1} {base} Z" fill="{fill}" {extra}/>'
+
+    usual = curve([(0.40, 150, 0.17), (0.74, 330, 0.13)], 90)
+    xmas = curve([(0.47, 275, 0.17), (0.80, 60, 0.14)], 55)
+    parts = [area(usual, LIGHT), area(xmas, AMBER)]
+    parts.append(f'<path d="M{x0 - 20} {base} L{x1 + 20} {base}" stroke="{BLUE}" stroke-width="7" stroke-linecap="round"/>')
+    cx, top = min(xmas, key=lambda p: p[1])
+    py = top - 26                                   # the plate, just above the peak
+    parts.append(f'<path d="M{cx - 92:.0f} {py - 14:.0f} A92 92 0 0 1 {cx + 92:.0f} {py - 14:.0f} Z" fill="{INK}"/>')
+    parts.append(circle(cx, py - 116, 13, INK))
+    parts.append(f'<path d="M{cx - 118:.0f} {py:.0f} L{cx + 118:.0f} {py:.0f}" stroke="{INK}" stroke-width="13" stroke-linecap="round"/>')
+    return svg("\n".join(parts), "A lunchtime peak in amber with a serving dome on top, in front of a taller teatime peak in blue")
+
+
 COVERS = {
     "plastic-exports": plastic_exports,
     "waste-operators": waste_operators,
@@ -364,6 +393,7 @@ COVERS = {
     "grid-queue": grid_queue,
     "b6-winter": b6_winter,
     "classroom-to-career": classroom_to_career,
+    "christmas-dinner": christmas_dinner,
 }
 
 if __name__ == "__main__":
