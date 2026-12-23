@@ -1,7 +1,7 @@
 ---
 title: "Can you see Christmas dinner on the national grid?"
 description: "Yes. Christmas Day is the only day of winter when Britain's recorded electricity demand peaks at lunchtime. To the grid, it looks less like a day in December than a Saturday in summer."
-date: "2026-12-22"
+date: "2026-12-23"
 image: cover.svg
 open-graph:
   image: cover.png
@@ -131,7 +131,7 @@ print(f"""
 - **You can see dinner.** Demand on Christmas Day climbs all morning and peaks at lunchtime. On an ordinary December day it peaks at about 5pm.
 - **No other winter day does this.** In recorded demand, Christmas is the only day from November to February that has peaked before 3pm. That is true of all {NX} Christmases since {Y0}.
 - **Christmas has a twin.** In every year, the day whose demand was closest in shape to Christmas fell between May and August. In {sat} of the {NX} years it was a Saturday.
-- **The lunchtime peak is drifting later, slightly.** It has moved by about half an hour since the early 2000s, once small-scale solar and wind power are allowed for.
+- **The lunchtime peak is drifting later, slightly.** It has moved by roughly 20 to 30 minutes since the early 2000s, once small-scale solar and wind power are allowed for.
 """)
 ```
 
@@ -264,7 +264,7 @@ It isn't a one-off either. The closest match has fallen between May and August e
 
 Each match was also much closer than December's own days. In a typical year, the gap in shape between Christmas and its twin was about {100 * closer.median():.0f}% of the gap between Christmas and an ordinary December day.
 
-**Summer Saturdays in general are a better match than December.** In all {NX} years, a typical Saturday in June to August was closer in shape to Christmas than a typical December day was.
+**A typical summer Saturday is a better match than a typical December day.** That was true in all {NX} years.
 
 One possible explanation is that both days lack the usual teatime surge. On a summer Saturday, many offices are shut and it's still light at 5pm. At Christmas, workplaces are shut and the cooking is mostly done. The data shows the likeness, but it can't prove the reason.""")
 ```
@@ -305,7 +305,7 @@ details("See every year as a table", pd.DataFrame({
 
 ```{python}
 #| output: asis
-print(f"""On adjusted demand, the average peak time moved from {hhmm(A['adj'])} in {Y0} to {Y0 + 4} to {hhmm(B['adj'])} in {Y1 - 4} to {Y1}, or about {move['adj']:.0f} minutes. Recorded demand suggests {move['rec']:.0f} minutes, so solar and wind account for a good part of what you see in the raw figures.
+print(f"""On adjusted demand, the average peak time moved from {hhmm(A['adj'])} in {Y0} to {Y0 + 4} to {hhmm(B['adj'])} in {Y1 - 4} to {Y1}, or about {move['adj']:.0f} minutes. Recorded demand suggests a shift of {move['rec']:.0f} minutes, compared with {move['adj']:.0f} after allowing for small-scale solar and wind.
 
 Single years jump around, so it's the drift that matters. {int(fine['adj'].idxmax())} had the latest adjusted peak of all, at about {hhmm(fine['adj'].max())}.
 
@@ -365,12 +365,22 @@ ha = pd.Series({y: (int(day(ADJ, y).idxmax()) - 1) / 2 for y in fine.index})
 capped = fine["adj"].clip(lower=ha, upper=ha + 0.5)
 cmove = 60 * (capped.loc[Y1 - 4:Y1].mean() - capped.loc[Y0:Y0 + 4].mean())
 assert round(cmove) == round(move["adj"])
-print(f"""When the top of the curve is very flat, the estimate can land just outside the busiest half hour. For recorded demand, that happened in 2024 ({hhmm(fine.rec[2024])}, when the busiest half hour started at {clock(half[2024])}) and 2025 ({hhmm(fine.rec[2025])}, against {clock(half[2025])}). It doesn't affect the main finding: keeping every estimate for adjusted demand inside its busiest half hour still gives a shift of about {cmove:.0f} minutes.""")
+def shift(m, either_side):
+    v = pd.Series({y: tidy.fine_peak(day(m, y), either_side) for y in fine.index})
+    return 60 * (v.loc[Y1 - 4:Y1].mean() - v.loc[Y0:Y0 + 4].mean())
+
+
+s3, s7 = shift(ADJ, 1), shift(ADJ, 3)
+r3, r7 = shift(REC, 1), shift(REC, 3)
+assert 20 <= s3 < move["adj"] < s7 <= 30                     # "roughly 20 to 30 minutes"
+print(f"""When the peak is lopsided, the estimate can land just outside the busiest half hour. For recorded demand, that happened in 2024 ({hhmm(fine.rec[2024])}, when the busiest half hour started at {clock(half[2024])}) and 2025 ({hhmm(fine.rec[2025])}, against {clock(half[2025])}). In 2025, for example, demand stayed almost level for an hour after its peak, which pulls the estimate later. Keeping every estimate for adjusted demand inside its busiest half hour still gives a shift of about {cmove:.0f} minutes.
+
+The size of the shift also depends on how many half hours the curve is fitted to. For adjusted demand, using three gives {s3:.0f} minutes, five gives {move['adj']:.0f} and seven gives {s7:.0f}. For recorded demand, the figures are {r3:.0f}, {move['rec']:.0f} and {r7:.0f}. The peak moves later every time, but "roughly 20 to 30 minutes" is as precise as this data allows.""")
 ```
 
 ### How the twin is found
 
-Each day's 48 half hours are divided by that day's average, which leaves only the shape. The gap between two days is the root mean square difference between their shapes, and the twin is the day with the smallest gap in the same calendar year. A "typical" day is the one with the median gap. For December, that means 1 to 20 December.
+Each day's 48 half hours are divided by that day's average, which leaves only the shape. The gap between two days is the root mean square difference between their shapes, and the twin is the day with the smallest gap in the same calendar year. A "typical" day is the one with the median gap. For December, that means 1 to 20 December, and for summer Saturdays it means June to August.
 
 ```{python}
 #| output: asis
@@ -421,9 +431,10 @@ The repository is at [github.com/daviddbird/quarto-blog](https://github.com/davi
 
 ```bash
 python -m src.christmas_dinner.fetch
+quarto render projects/christmas-dinner/index.qmd
 ```
 
-The calculations are in `src/christmas_dinner/tidy.py`.
+The first command downloads and prepares the data. The second does the calculations and draws the charts, using `src/christmas_dinner/tidy.py`. NESO adds new data every day. Once it includes Christmas Day 2026, the page will stop with an error until its wording has been updated.
 
 ```{python}
 # Descriptions for screen readers, built from the same numbers as the charts

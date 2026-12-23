@@ -49,11 +49,12 @@ def hhmm(hours):
     return f"{m // 60}:{m % 60:02d}"
 
 
-def fine_peak(day):
+def fine_peak(day, either_side=2):
     """Peak time in hours, finer than a half hour: the top of a parabola fitted to the
-    five half hours centred on the highest one, each placed at its midpoint."""
+    half hours centred on the highest one (five by default), each placed at its midpoint.
+    The top can't move more than 30 minutes from the middle of the highest half hour."""
     p = int(day.idxmax())
-    window = [q for q in range(p - 2, p + 3) if 1 <= q <= 48]
+    window = [q for q in range(p - either_side, p + either_side + 1) if 1 <= q <= 48]
     x = np.array([(q - 1) / 2 + 0.25 for q in window])
     centre = (p - 1) / 2 + 0.25
     a, b, _ = np.polyfit(x - centre, day.loc[window].to_numpy(), 2)
