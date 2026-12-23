@@ -2,6 +2,7 @@
 title: "Is Britain's grid getting harder to forecast?"
 description: "NESO's control room engineers say the gap between forecast and actual supply and demand is widening. Eight years of open forecast and outturn data show that the misses have grown by about 70% in megawatts while wind forecasting skill has barely moved. The system is getting bigger and harder to run: curtailment explains most of the recent over-forecasting of wind, and hidden rooftop solar is making demand harder to predict."
 date: "2026-12-17"
+date-modified: "2026-12-23"
 image: cover.svg
 open-graph:
   image: cover.png
@@ -89,6 +90,18 @@ corr_curt = dc.groupby("year")[["curtailed_mwh", "err_mwh"]].corr().unstack().il
 first_over = int(bias.index[bias["raw"] > 0].min())
 last_constraint_day = pd.Timestamp(dc["sdate"].max())
 
+# --- How good is NESO's volume as a stand-in for curtailed wind? -----------------
+# Compared with accepted bids on wind units, winter 2025-26 (from the B6 winter project)
+ck = tidy.curtailment_check("2025-11-01", "2026-03-31")
+ck_neso, ck_wind = ck["curtailed_mwh"].sum(), ck["wind_bids_mwh"].sum()
+ck_over = int((ck["wind_bids_mwh"] > ck["curtailed_mwh"]).sum())
+ck_corr = ck["wind_bids_mwh"].corr(ck["curtailed_mwh"])
+
+
+def ck_bias(added):
+    base = ck["outturn_mwh"].sum() + added
+    return 100 * (ck["forecast_mwh"].sum() - base) / base
+
 # --- Demand ------------------------------------------------------------------
 d_year = summarise(demand, "year")
 d_year["mape"] = (100 * demand["abs_err"] / demand["outturn_triad"]).groupby(demand["year"]).mean()
@@ -157,6 +170,12 @@ from plotly.offline import init_notebook_mode
 init_notebook_mode(connected=True)
 ```
 
+::: {.callout-note}
+## Correction, 23 December 2026
+
+An earlier version of this page called NESO's daily thermal constraint volume an *upper bound* on curtailed wind. It isn't one. It includes other generation, so over a whole winter it is larger than the energy wind farms were told to turn down, but on some days it is smaller. The wording has been corrected and a check against Elexon's records for individual wind farms added under [Checks](#checks). The charts, tables and main findings haven't changed.
+:::
+
 ## Summary
 
 ```{python}
@@ -164,7 +183,7 @@ init_notebook_mode(connected=True)
 print(f"""
 - NESO's day-ahead wind forecast missed by an average of **{mw(wb.mae)}** in {LAST}, against {mw(wa.mae)} in {FIRST}. The largest 1% of misses were above **{gw(wb.p99)}**, against {gw(wa.p99)}. Misses of more than 2 GW went from {wa.over_2gw:.0%} of half-hours to {wb.over_2gw:.0%}.
 - Most of that growth comes from the size of the wind fleet, which rose from {gw(wa.capacity)} to {gw(wb.capacity)}. Measured against capacity, the average miss was {wa.mae_pct:.1f}% in {FIRST} and {wb.mae_pct:.1f}% in {LAST}. A second, cleaner day-ahead series published on Elexon's BMRS suggests a modest slip, from about {wf_early:.1f}% to {wf_late:.1f}%.
-- Since {first_over} the wind forecast has been too *high* overall, by {bias.loc[LAST, 'raw']:.0f}% in {LAST}. That is mostly curtailment: wind farms paid to switch off behind network bottlenecks don't appear in metered output. Adding the curtailed volume back, the forecast has been too low in every year, by {-bias.loc[LAST, 'adjusted']:.0f}% in {LAST}.
+- Since {first_over} the wind forecast has been too *high* overall, by {bias.loc[LAST, 'raw']:.0f}% in {LAST}. That is mostly curtailment: wind farms paid to switch off behind network bottlenecks don't appear in metered output. Adding an estimate of the curtailed energy back, the forecast has been too low in every year, by {-bias.loc[LAST, 'adjusted']:.0f}% in {LAST}.
 - Demand forecasts have got worse more recently: the mean error rose from {mw(da_.mae)} in {DEM_FIRST} to **{mw(db_.mae)}** in {LAST}, and the absolute percentage error from {da_.mape:.2f}% to {db_.mape:.2f}%. The growth is mostly in the middle of the day, when rooftop solar is hidden inside demand.
 - Taking wind and demand together, the largest 1% of combined misses grew from {gw(na.p99)} in {DEM_FIRST} to **{gw(nb.p99)}** in {LAST}. The control room is covering bigger gaps.
 - Days with bigger (curtailment-adjusted) wind forecast errors had somewhat higher constraint costs at the same level of wind, but the link is weak. How much wind there is matters far more.
@@ -205,7 +224,7 @@ print(f"""
 - **Error** is forecast minus outturn, so a positive error means the forecast was too high. The *mean absolute error* averages the size of the misses, ignoring direction. The *99th percentile* is the size of miss exceeded in only 1% of half-hours: these tail misses are what reserve has to cover.
 - **Day-ahead.** NESO's wind forecast is its incentive forecast, made around 09:00 the day before. Its demand forecast is also published the morning before. WINDFOR is the wind forecast published on Elexon's BMRS. This page takes the latest publication made between 07:00 and 12:00 UTC on the day before, which gives an hourly series with a known publication time.
 - **Wind outturn** is metered wind from Elexon (FUELHH), the same transmission-connected wind farms the forecast covers. Smaller wind farms connected to local networks aren't in either. They show up as lower demand instead.
-- **Curtailment.** When the network can't carry the power, NESO pays generators to turn down, mostly Scottish wind. Metered output is then lower than the wind farms could have produced, so the forecast looks too high. NESO's daily *thermal constraint volume* is used as an estimate of the curtailed energy. It's an upper bound for wind, since some of that volume is other generation. NESO data on this was available up to {last_constraint_day:%-d %B %Y}.
+- **Curtailment.** When the network can't carry the power, NESO pays generators to turn down, mostly Scottish wind. Metered output is then lower than the wind farms could have produced, so the forecast looks too high. NESO's daily *thermal constraint volume* is used as an estimate of the curtailed energy. It's an approximation: some of that volume is other generation, so over a year it probably overstates curtailed wind, but on individual days it can be too low (see [Checks](#checks)). NESO data on this was available up to {last_constraint_day:%-d %B %Y}.
 - **Demand** is national demand, as NESO defines it. In TRIAD season (November to February), some large users cut demand at expected peaks to avoid charges. NESO measures its error against demand with that avoidance added back, and this page does the same.
 - **Combined miss** = (demand outturn − demand forecast) + (wind forecast − wind outturn). Positive means the system was shorter than planned the day before.
 - **Years** are calendar years. Wind starts in April 2018 and demand in April 2021, and {LAST} runs to {last_day:%-d %B}. Headline comparisons use {FIRST} for wind and {DEM_FIRST} for demand, the first full years.
@@ -257,7 +276,7 @@ The WINDFOR series tells a slightly less comfortable story: about {wf_early:.1f}
 
 ```{python}
 #| label: fig-bias
-#| fig-cap: "Day-ahead wind forecast bias by year, % of outturn: against metered output, and against metered output plus energy turned down for thermal constraints (an upper-bound estimate of curtailment)."
+#| fig-cap: "Day-ahead wind forecast bias by year, % of outturn: against metered output, and against metered output plus energy turned down for thermal constraints (an estimate of curtailment)."
 b = bias[["raw", "adjusted"]].rename(columns={"raw": "Against metered output", "adjusted": "With curtailment added back"}).reset_index()
 fig = px.bar(b, x="year", y=["Against metered output", "With curtailment added back"], barmode="group",
              color_discrete_sequence=[AMBER, BLUE], labels={"year": "", "value": "% of outturn", "variable": ""})
@@ -269,7 +288,7 @@ fig.show()
 #| output: asis
 print(f"""Until {first_over - 1} the forecast was usually too low. From {first_over} it has been too high, by {bias.loc[LAST, 'raw']:.0f}% of metered output in {LAST}. Over the same years, curtailment grew from {bias.loc[FIRST, 'curtailed'] / 1e6:.1f} TWh to {bias.loc[LAST, 'curtailed'] / 1e6:.1f} TWh. The day-to-day link between curtailment and over-forecasting tightened too: the correlation was {corr_curt.loc[FIRST]:.2f} in {FIRST} and {corr_curt.loc[LAST]:.2f} in {LAST}.
 
-With the curtailed energy added back, the forecast was too low in every year: by {-bias.loc[FIRST:2023, 'adjusted'].max():.0f}–{-bias.loc[FIRST:2023, 'adjusted'].min():.0f}% from {FIRST} to 2023, and {-bias.loc[2024:, 'adjusted'].max():.0f}–{-bias.loc[2024:, 'adjusted'].min():.0f}% since 2024. Because the adjustment is an upper bound, the true bias lies between the two bars. So much of the "error" in recent years is wind that was forecast correctly and then switched off. That still matters to the control room, but it's a network problem rather than a forecasting one.""")
+With the curtailed energy added back, the forecast was too low in every year: by {-bias.loc[FIRST:2023, 'adjusted'].max():.0f}–{-bias.loc[FIRST:2023, 'adjusted'].min():.0f}% from {FIRST} to 2023, and {-bias.loc[2024:, 'adjusted'].max():.0f}–{-bias.loc[2024:, 'adjusted'].min():.0f}% since 2024. The adjustment includes some generation that isn't wind, so it probably goes too far and the true bias probably lies between the two bars. In winter 2025–26, using wind farms' own accepted bids instead, it does (see [Checks](#checks)). So much of the "error" in recent years is wind that was forecast correctly and then switched off. That still matters to the control room, but it's a network problem rather than a forecasting one.""")
 ```
 
 ### Demand: getting worse, mostly in the middle of the day
@@ -347,6 +366,7 @@ print(f"""
 - **NESO's own error measures.** Recomputing NESO's demand errors reproduces its absolute error in {abs_match:.1%} of half-hours and its percentage error (against TRIAD-corrected demand) in {ape_match:.1%}.
 - **Forecast vintage.** In some years many NESO wind rows carry a forecast timestamp *after* the half-hour they forecast ({late_share.loc[2023]:.0%} in 2023, {late_share.loc[2026]:.0%} in {LAST}). If those were later, intraday forecasts, their errors would be much smaller. They aren't. In 2025–26 months with both kinds of row, NESO's error was {vint.loc[False, 'ratio']:.2f} times WINDFOR's day-before error on normal rows and {vint.loc[True, 'ratio']:.2f} times on late-stamped rows. The timestamps look like re-uploads of the original day-ahead forecasts.
 - **A second series.** WINDFOR, taken from publications made the morning before, gives the same picture of growing megawatt misses (mean {mw(wfa.mae)} in {FIRST}, {mw(wfb.mae)} in {LAST}; 99th percentile {gw(wfa.p99)} and {gw(wfb.p99)}).
+- **Curtailed wind.** NESO's thermal constraint volume was compared with Elexon's accepted bids for individual wind farms over winter 2025–26 (November to March). NESO's figure came to {ck_neso / 1e6:.1f} TWh and the wind bids to {ck_wind / 1e6:.1f} TWh, or {ck_wind / ck_neso:.0%} of it. Day by day the two move closely together (correlation {ck_corr:.2f}), but wind bids were the larger on {ck_over} of {len(ck)} days, so NESO's volume isn't an upper bound. The forecast was {ck_bias(0):.0f}% too high against metered output that winter. It was {-ck_bias(ck_neso):.0f}% too low with NESO's volume added back, and {-ck_bias(ck_wind):.0f}% too low with the wind bids. Either way, curtailment more than accounts for the over-forecasting.
 - **Capacity.** NESO's capacity figure was clearly wrong on {n_fixed_days} days (for example 1,136 MW on 5 March 2022). On those days it is replaced by the median of the surrounding four days.
 - **Joins.** Forecasts and outturns are matched on settlement date and period, which handles clock changes. {len(wind):,} half-hours of wind and {len(demand):,} of demand are included.
 """)
@@ -355,7 +375,7 @@ print(f"""
 ## Limitations
 
 - **One forecast for each half-hour.** NESO revises its forecasts during the day. This page looks only at the day-ahead forecast, which sets reserve requirements and much of the market's position, and not at the intraday forecasts the control room works from closer to real time.
-- **The curtailment adjustment is approximate.** Thermal constraint volume is daily, not half-hourly, and not all of it is wind. Results that depend on it are labelled as such.
+- **The curtailment adjustment is approximate.** Thermal constraint volume is daily, not half-hourly, and not all of it is wind. On some days it is lower than the energy wind farms alone were told to turn down. The accepted bids used to check it are measured against the output each wind farm said it expected, so they are too high if those expectations were. Results that depend on the adjustment are labelled as such.
 - **Small and embedded generation is invisible.** Wind and solar connected to local networks are not metered by NESO. Their errors sit inside the demand forecast, and the demand series starts only in April 2021.
 - **Association, not cause.** Windy days drive both forecast error and constraint cost. Comparing days with similar wind reduces that problem but doesn't remove it.
 - **Only part of the claim.** The engineers also raised software, modelling, system inertia and staffing. Forecast error is the part open data can test.
@@ -369,6 +389,8 @@ The repository is at [github.com/daviddbird/quarto-blog](https://github.com/davi
 python -m src.forecast_errors.fetch
 # NESO constraint costs and volumes (shared with the grid constraints project)
 python -m src.grid_constraints.fetch --skip-elexon
+# Accepted bids by wind farm, for the curtailment check (shared with the B6 winter project)
+python -m src.b6_winter.fetch --winter 2025
 ```
 
 Joins and definitions are in `src/forecast_errors/tidy.py`, exploration is in `notebooks/forecast-errors-explore.ipynb`, and `src/forecast_errors/probe.py` documents the API checks used to choose the sources.
@@ -377,5 +399,5 @@ Joins and definitions are in `src/forecast_errors/tidy.py`, exploration is in `n
 
 - **Solar.** Elexon's day-ahead solar forecasts didn't return consistently for recent years when tested. A complete source would make it possible to separate solar from demand error directly.
 - **Intraday forecasts.** WINDFOR keeps every publication, so the same comparison could be made at four hours ahead and one hour ahead, closer to what the control room acts on.
-- **Half-hourly curtailment.** Elexon's accepted bids by wind unit would replace the daily estimate with a half-hourly one.
+- **Half-hourly curtailment.** Elexon's accepted bids by wind unit would replace the daily estimate with a half-hourly one for every year, not just the winter checked here.
 - **Reserve.** Compare the growth in tail misses with NESO's published reserve requirements.

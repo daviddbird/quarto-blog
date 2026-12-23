@@ -132,6 +132,22 @@ def windfor_hh():
     return add_calendar(_query(sql))
 
 
+def curtailment_check(start, end):
+    """NESO's daily thermal volume against accepted bids on wind units (Elexon), MWh.
+
+    Needs the day files from src.b6_winter.fetch for the same dates. Adds wind_bids_mwh
+    to daily(): what wind units were actually turned down, all reasons.
+    """
+    import pandas as pd
+    from src.b6_winter import tidy as b6   # only this check needs the winter data
+    up = b6.unit_periods(start, end)
+    bids = up[up["fuel"].eq("Wind")].groupby("settlementDate")["down_mwh"].sum()
+    df = daily()
+    df["sdate"] = pd.to_datetime(df["sdate"])
+    df = df[df["sdate"].between(start, end)].dropna(subset=["thermal_volume"])
+    return df.assign(wind_bids_mwh=df["sdate"].map(bids).fillna(0))
+
+
 def net_hh():
     """Half-hours with both wind and demand forecasts (Apr 2021 on).
 
@@ -152,8 +168,10 @@ def daily():
     """Daily wind energy forecast vs outturn (MWh), with constraint volume and costs.
 
     thermal_volume is negative when generation was turned down; most of that is
-    Scottish wind, so outturn_adj = outturn + |thermal_volume| is an upper-bound
-    estimate of what wind could have generated without curtailment.
+    Scottish wind, so outturn_adj = outturn + |thermal_volume| is an estimate of what
+    wind could have generated without curtailment. It is NOT an upper bound: over a
+    winter it exceeds the accepted bids of wind units, because it includes other fuels,
+    but on some days it is lower (see curtailment_check).
     """
     sql = """
     SELECT w.sdate,
