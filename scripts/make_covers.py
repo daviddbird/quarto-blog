@@ -382,6 +382,29 @@ def christmas_dinner() -> str:
     return svg("\n".join(parts), "A lunchtime peak in amber with a serving dome on top, in front of a taller teatime peak in blue")
 
 
+def wind_shortfall() -> str:
+    """Strong wind (blue streaks) sweeping past turbines that stand still: dark towers,
+    with the power they could have made as amber discs."""
+    rng = random.Random(24)
+    parts = []
+    for _ in range(46):                               # wind, all blowing the same way
+        x, y, n = rng.uniform(-60, 1120), rng.uniform(40, 560), rng.uniform(90, 260)
+        col, w = rng.choice([(PALE, 5), (LIGHT, 6), (BLUE, 7)])
+        parts.append(f'<path d="M{x:.0f} {y:.0f} q{n / 2:.0f} -34 {n:.0f} -18" fill="none" stroke="{col}" '
+                     f'stroke-width="{w}" stroke-linecap="round"/>')
+    base = 625
+    for x, y, r, turn in [(255, 330, 118, 8), (600, 235, 158, 50), (960, 345, 112, 95)]:
+        parts.append(circle(x, y, r, AMBER))
+        parts.append(f'<path d="M{x - 7} {y} L{x + 7} {y} L{x + 12} {base} L{x - 12} {base} Z" fill="{INK}"/>')
+        for k in range(3):
+            a = math.radians(turn + 120 * k)
+            parts.append(f'<path d="M{x} {y} L{x + r * .93 * math.sin(a):.0f} {y - r * .93 * math.cos(a):.0f}" '
+                         f'stroke="{INK}" stroke-width="13" stroke-linecap="round"/>')
+        parts.append(circle(x, y, 14, INK))
+    parts.append(f'<path d="M50 {base} L1150 {base}" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>')
+    return svg("\n".join(parts), "Turbines standing still in a strong wind, each with an amber disc")
+
+
 COVERS = {
     "plastic-exports": plastic_exports,
     "waste-operators": waste_operators,
@@ -394,6 +417,7 @@ COVERS = {
     "b6-winter": b6_winter,
     "classroom-to-career": classroom_to_career,
     "christmas-dinner": christmas_dinner,
+    "wind-shortfall": wind_shortfall,
 }
 
 if __name__ == "__main__":
