@@ -82,6 +82,25 @@ def winter(start="2025-11-01", end="2026-03-31"):
     return out
 
 
+def second_pair(start, end):
+    """NESO's incentive forecast with settlement metering, half-hourly, MW.
+
+    The independent check on WINDFOR with FUELHH: see settlement.py for why each forecast
+    belongs with its own meters. Needs settlement_wind.parquet.
+    """
+    f = F.wind_hh().rename(columns={"sdate": "settlementDate", "sp": "settlementPeriod"})
+    f["settlementDate"] = pd.to_datetime(f["settlementDate"])
+    m = duckdb.sql(f"SELECT settlementDate, settlementPeriod, sum(mwh) * 2 AS metered "
+                   f"FROM '{OUT}/settlement_wind.parquet' GROUP BY ALL").df()
+    m["settlementDate"] = pd.to_datetime(m["settlementDate"])
+    up = W.unit_periods(start, end)
+    off = up[(up["fuel"] == "Wind") & (up["down_mwh"] > 0)].groupby(KEY)["down_mwh"].sum().mul(2).rename("off").reset_index()
+    out = f.loc[f["settlementDate"].between(start, end), KEY + ["forecast"]].merge(m, on=KEY).merge(off, on=KEY, how="left")
+    out["off"] = out["off"].fillna(0)
+    out["available"] = out["metered"] + out["off"]
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--start", default="2026-11-24")

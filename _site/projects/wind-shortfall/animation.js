@@ -20,9 +20,12 @@ const lerp=(a,x)=>{const i=Math.min(Math.floor(x),a.length-2);return a[i]+(a[i+1
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const at=(k,x)=>{const p=clamp(x-.5,0,N-1),i=Math.min(Math.floor(p),N-2);return k(D[i])+(k(D[i+1])-k(D[i]))*(p-i)};
 const hourAt=t=>clamp((t-INTRO)/SWEEP)*N, endAt=t=>clamp((t-INTRO-SWEEP)/.8);
-const CAP=[[0,'Blue reached the grid. Amber was told to switch off.'],[18,'A real shortfall overnight, of up to 2 GW.'],
- [26,'More wind was available than forecast.'],[54,'Amber climbs again as more is switched off.'],[66,'Over 5 GW switched off at the evening peak.'],
- [71,'Overnight, available wind beats the forecast.'],[83,'The wind drops, as forecast. Little is switched off.']];
+const CAP=[ // from this hour: caption with the chart, caption for the map alone (phones)
+ [0,'Blue reached the grid. Amber was told to switch off.','Each amber circle is a wind farm told to turn down.'],
+ [18,'A real shortfall overnight, of up to 2 GW.'],[26,'More wind was available than forecast.'],
+ [54,'Amber climbs again as more is switched off.','The circles grow again as more is switched off.'],
+ [66,'Over 5 GW switched off at the evening peak.'],[71,'Overnight, available wind beats the forecast.'],
+ [83,'The wind drops, and less is switched off.'],[91,'Almost nothing is switched off now.']];
 function text(c,s,x,y,f,col,al='left'){c.font=f;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)}
 
 // ---- map: Web Mercator, wind field, moving streaks, circles
@@ -85,10 +88,10 @@ function band(c,lo,hi,to,col){c.beginPath();path(c,hi,to);c.lineTo(X(to),y(at(lo
 function key(c,s,yy,col,line){c.fillStyle=col;if(line)c.fillRect(RX+20,yy-10,28,4.5);else{c.beginPath();c.arc(RX+34,yy-8,10,0,7);c.fill()}text(c,s,RX+60,yy,sans(23,500),C.ink)}
 const BEAT=D.filter(d=>d.m+d.c>d.f).length;
 function state(t){ // the words and running totals at time t
- const h=hourAt(t),done=t>=INTRO+SWEEP;let when='Day ahead',cap='The forecast, made the morning before.';
- if(h>0){const i=Math.min(N-1,Math.floor(h));when=`${DAYS[Math.floor(i/24)]} Nov, ${String(i%24).padStart(2,'0')}:00`;cap=CAP.filter(q=>q[0]<=h).pop()[1]}
- if(done){when='Four-day average';cap=`Add it back: estimated available wind was 3% over forecast, and beat it in ${BEAT} of the ${N} hours.`}
- return {when,cap,done,gap:lerp(GAP,h),off:lerp(OFF,h)}}
+ const h=hourAt(t),done=t>=INTRO+SWEEP;let when='Day ahead',cap='The forecast, made the morning before.',mapCap='Wind over Britain at the start of Tuesday.';
+ if(h>0){const i=Math.min(N-1,Math.floor(h));when=`${DAYS[Math.floor(i/24)]} Nov, ${String(i%24).padStart(2,'0')}:00`;const q=CAP.filter(q=>q[0]<=h).pop();cap=q[1];mapCap=q[2]||q[1]}
+ if(done){when='Four-day average';cap=`Add it back: estimated available wind was 3% over forecast, and beat it in ${BEAT} of the ${N} hours.`;mapCap=cap}
+ return {when,cap,mapCap,done,gap:lerp(GAP,h),off:lerp(OFF,h)}}
 function draw(c,t){
  const h=hourAt(t),done=t>=INTRO+SWEEP,e=endAt(t);
  c.fillStyle=C.paper;c.fillRect(0,0,W,H);c.textBaseline='alphabetic';c.lineJoin='round';
@@ -113,7 +116,7 @@ function draw(c,t){
  // narration card
  card(c,L,1094,R-L,138,C.card);
  if(!done){text(c,cap,L+28,1175,serif(36),C.ink)}
- else{c.globalAlpha=Math.max(.001,e);text(c,'Add it back: available wind was 3% over forecast.',L+28,1152,serif(36),C.rust);text(c,`Available wind beat the forecast in ${BEAT} of the ${N} hours.`,L+28,1200,sans(26),C.ink);c.globalAlpha=1}
+ else{c.globalAlpha=Math.max(.001,e);text(c,'Add it back: an estimated 3% more than forecast.',L+28,1152,serif(36),C.rust);text(c,`Estimated available wind beat the forecast in ${BEAT} of the ${N} hours.`,L+28,1200,sans(26),C.ink);c.globalAlpha=1}
  const q=sans(18);
  text(c,'Switched off = accepted bids, measured against the output wind farms said they expected.',L,1270,q,C.muted);
  text(c,'Contains BMRS data © Elexon Limited copyright and database right. Wind: Open-Meteo.com (CC BY 4.0).',L,1296,q,C.muted);
@@ -137,7 +140,7 @@ async function mount(root){
  range.max=sc.DUR;
  function size(){V=small.matches?NARROW:WIDE;const k=small.matches?1.6:1.5;cv.width=Math.round(V.w*k);cv.height=Math.round(V.h*k);show()}
  function show(){const k=cv.width/V.w;cx.setTransform(k,0,0,k,-V.x*k,-V.y*k);sc.draw(cx,t);const s=sc.state(t);
-  when.textContent=s.when;cap.textContent=s.cap;gap.textContent=Math.round(s.gap)+' GWh';off.textContent=Math.round(s.off)+' GWh';
+  when.textContent=s.when;cap.textContent=small.matches?s.mapCap:s.cap;gap.textContent=Math.round(s.gap)+' GWh';off.textContent=Math.round(s.off)+' GWh';
   range.value=t;range.setAttribute('aria-valuetext',s.when)}
  function label(){play.textContent=on?'Pause':t>=sc.DUR?'Play again':'Play'}
  function step(now){if(!on)return;if(last!==null)t=Math.min(sc.DUR,t+Math.min(.1,(now-last)/1000));last=now;show();if(t>=sc.DUR)on=false;label();if(on)requestAnimationFrame(step)}
