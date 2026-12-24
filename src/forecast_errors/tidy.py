@@ -4,6 +4,13 @@ All joins are on settlement date + settlement period (GB local clock), which
 avoids the mixed UTC / local timestamps in the source files.
 
 Sign convention: error = forecast - outturn (positive = forecast too high).
+
+Which forecast goes with which meters (corrected 24 Dec 2026):
+* WINDFOR and FUELHH both cover wind farms with operational metering, so they can be
+  compared (https://bmrs.elexon.co.uk/wind-generation). The page uses this pair.
+* NESO's incentive forecast (the `wind` view) is judged against settlement metering
+  (B1610), not FUELHH. Comparing it with FUELHH mixes two sets of wind farms and made
+  forecasts look far too low before 2024. It is used here only for wind capacity.
 """
 from pathlib import Path
 
@@ -74,10 +81,14 @@ WITH x AS (
     WHERE CAST(startTime AS DATE) = CAST(publishTime AS DATE) + 1
     QUALIFY row_number() OVER (PARTITION BY startTime ORDER BY publishTime DESC) = 1
 )
-SELECT x.start_utc, x.publish_utc, x.forecast, f.settlementDate AS sdate,
-       f.settlementPeriod AS sp, f.generation AS outturn,
-       x.forecast - f.generation AS err, abs(x.forecast - f.generation) AS abs_err
-FROM x JOIN '{D}/fuelhh_wind.parquet' f ON CAST(f.startTime AS TIMESTAMP) = x.start_utc
+SELECT x.start_utc, x.publish_utc, x.forecast, f.sdate, f.sp, f.outturn,
+       x.forecast - f.outturn AS err, abs(x.forecast - f.outturn) AS abs_err
+FROM x JOIN (
+    -- metered wind averaged over the hour, both half-hours needed
+    SELECT date_trunc('hour', CAST(startTime AS TIMESTAMP)) AS start_utc, avg(generation) AS outturn,
+           min(settlementDate) AS sdate, arg_min(settlementPeriod, startTime) AS sp
+    FROM '{D}/fuelhh_wind.parquet' GROUP BY 1 HAVING count(*) = 2
+) f USING (start_utc)
 """
 
 
@@ -121,15 +132,17 @@ def demand_hh():
 
 
 def windfor_hh():
-    """Hourly clean day-ahead WINDFOR forecast against FUELHH outturn, with NESO
-    capacity and the NESO forecast for the same half-hour where available."""
+    """Hourly day-ahead WINDFOR forecast against metered wind (FUELHH), with NESO's wind
+    capacity. Rows are hours; sp is the first half-hour of each."""
     sql = """
     SELECT f.*, w.capacity, w.forecast AS neso_forecast, w.forecast_ts AS neso_ts,
            w.forecast_ts > w.start_utc AS neso_ts_late
     FROM windfor f LEFT JOIN wind w USING (sdate, sp)
     ORDER BY f.start_utc
     """
-    return add_calendar(_query(sql))
+    df = add_calendar(_query(sql))
+    df["capacity"] = df["capacity"].ffill().bfill()
+    return df
 
 
 def curtailment_check(start, end):
@@ -149,17 +162,17 @@ def curtailment_check(start, end):
 
 
 def net_hh():
-    """Half-hours with both wind and demand forecasts (Apr 2021 on).
+    """Hours with both a wind and a demand forecast (Apr 2021 on), demand averaged over the hour.
 
     shortfall = (demand outturn - demand forecast) + (wind forecast - wind outturn):
     positive means the system ended up shorter than the day-ahead picture.
     """
     sql = """
-    SELECT w.sdate, w.sp, w.capacity, w.outturn AS wind_outturn,
-           w.err AS wind_err, d.err AS demand_err,
-           w.err - d.err AS shortfall
-    FROM wind w JOIN demand d USING (sdate, sp)
-    ORDER BY sdate, sp
+    SELECT f.sdate, f.sp, f.outturn AS wind_outturn, f.err AS wind_err,
+           (a.err + b.err) / 2.0 AS demand_err, f.err - (a.err + b.err) / 2.0 AS shortfall
+    FROM windfor f JOIN demand a ON a.sdate = f.sdate AND a.sp = f.sp
+                   JOIN demand b ON b.sdate = f.sdate AND b.sp = f.sp + 1
+    ORDER BY f.start_utc
     """
     return add_calendar(_query(sql))
 
@@ -173,17 +186,19 @@ def daily():
     winter it exceeds the accepted bids of wind units, because it includes other fuels,
     but on some days it is lower (see curtailment_check).
     """
-    sql = """
-    SELECT w.sdate,
-           count(*) AS periods,
-           sum(w.forecast) * 0.5 AS forecast_mwh,
-           sum(w.outturn) * 0.5 AS outturn_mwh,
-           avg(w.abs_err) AS wind_mae,
-           avg(w.capacity) AS capacity,
-           c.thermal_volume, c.thermal_cost, c.total_cost
-    FROM wind w LEFT JOIN constraints c USING (sdate)
-    GROUP BY w.sdate, c.thermal_volume, c.thermal_cost, c.total_cost
-    ORDER BY w.sdate
+    sql = f"""
+    WITH d AS (
+        SELECT f.sdate, count(*) AS hours, sum(f.forecast) AS forecast_mwh, sum(f.outturn) AS outturn_mwh,
+               avg(f.abs_err) AS wind_mae, avg(w.capacity) AS capacity
+        FROM windfor f LEFT JOIN wind w USING (sdate, sp) GROUP BY 1
+    ), full_days AS (   -- constraint volumes are daily, so keep only days with every hour
+        SELECT CAST(settlementDate AS DATE) AS sdate, count(*) / 2 AS hours_in_day
+        FROM '{D}/fuelhh_wind.parquet' GROUP BY 1
+    )
+    SELECT d.*, c.thermal_volume, c.thermal_cost, c.total_cost
+    FROM d JOIN full_days k ON k.sdate = d.sdate AND k.hours_in_day = d.hours
+           LEFT JOIN constraints c ON c.sdate = d.sdate
+    ORDER BY d.sdate
     """
     df = _query(sql)
     df["curtailed_mwh"] = (-df["thermal_volume"]).clip(lower=0)

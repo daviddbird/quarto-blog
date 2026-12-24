@@ -19,11 +19,11 @@ operable by the end of 2027 without significant changes.
 
 | Source | Dataset | Use |
 |---|---|---|
-| NESO | Historic day-ahead wind forecasts (Apr 2018 on) | Main wind forecast, with capacity |
+| NESO | Historic day-ahead wind forecasts (Apr 2018 on) | Wind capacity only (see correction) |
 | NESO | Day-ahead half-hourly demand forecast performance (Apr 2021 on) | Demand forecast and outturn |
 | NESO | Historic day-ahead demand forecasts (cardinal points, 2018 on) | Fetched, not yet used |
 | Elexon | FUELHH WIND | Metered wind outturn |
-| Elexon | WINDFOR (morning publications) | Clean day-ahead wind series, vintage check |
+| Elexon | WINDFOR (morning publications) | Main wind forecast, hourly |
 | NESO | Constraint breakdown (from grid_constraints) | Curtailment volume and costs |
 
 API notes (from `probe.py`): FUELHH and WINDFOR accept at most 7 days per request,
@@ -36,3 +36,9 @@ INDO 28 days. NDF and TSDF return nothing before about 2023. AGWS returns nothin
   `data/interim/forecast_errors/`. Reruns skip chunks already on disk.
 - `tidy.py`: joins and definitions, shared by the notebook and the page.
 - `probe.py`: one-off endpoint checks.
+
+## Correction, 24 December 2026
+
+The first version compared NESO's incentive forecast with FUELHH. They cover different wind farms:
+that forecast is judged against settlement metering (B1610). WINDFOR goes with FUELHH (both
+operational metering), and is now the main series. The notebook predates this change.
