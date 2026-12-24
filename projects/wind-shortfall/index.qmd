@@ -1,0 +1,475 @@
+---
+title: "The wind was there. It was switched off."
+description: "Over four days in late November, Britain's wind farms produced 16% less than forecast. But they had been told to hold back more power than the whole shortfall, nearly all of it in Scotland."
+date: "2026-12-29"
+image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
+categories: [electricity, energy, wind, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+resources:
+  - animation.js
+  - animation-data.json
+---
+
+```{python}
+#| include: false
+import json
+import sys
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import HTML, display
+
+_SRC = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists()) / "src"
+sys.path[:0] = [str(_SRC.parent), str(_SRC)]
+import site_style  # noqa: E402  sets the site's Plotly template
+from site_style import AMBER, BLUE, INK  # noqa: E402
+from src.b6_winter import tidy as b6  # noqa: E402
+from src.wind_shortfall import neso, split  # noqa: E402
+
+START, END = "2026-11-24", "2026-11-27"
+hh = split.halfhours(START, END)
+h = split.hourly(hh)
+assert len(h) == 96 and not h.isna().any().any()
+GWH = h.drop(columns="hour").sum() / 1000
+metered, off, fc = GWH["metered_mw"], GWH["curtailed_mw"], GWH["windfor_mw"]
+gap, avail = fc - metered, metered + off
+h["available"] = h["metered_mw"] + h["curtailed_mw"]
+h["short"] = h["windfor_mw"] - h["available"]
+n_short = int((h["short"] > 0).sum())
+night = h[h["hour"].between("2026-11-24 18:00", "2026-11-25 00:00")]
+mae_raw, mae_adj = (h["windfor_mw"] - h["metered_mw"]).abs().mean(), h["short"].abs().mean()
+# the title, description and animation say these
+assert round(100 * gap / fc) == 16 and round(100 * (avail / fc - 1)) == 3 and off > gap and (night["short"] > 0).all()
+
+# --- The second forecast, with its own meters
+s2 = split.second_pair(START, END)
+assert len(s2) == 192
+S2 = s2[["forecast", "metered", "off", "available"]].sum() / 2000
+gap2, over2 = S2["forecast"] - S2["metered"], 100 * (S2["available"] / S2["forecast"] - 1)
+assert S2["off"] > gap2 and round(over2) == 3
+early = duckdb.sql(f"""SELECT count(*) AS n, sum(generation) / 1000 AS gwh FROM '{split.F.D}/windfor_morning.parquet'
+                       WHERE startTime::DATE BETWEEN '{START}' AND '{END}' AND publishTime::DATE = startTime::DATE - 1
+                         AND hour(publishTime::TIMESTAMP) = 7""").df().iloc[0]
+assert early["n"] == 96 and avail > early["gwh"]
+
+# --- Wind farms
+farms = duckdb.sql(f"SELECT plant, any_value(lat) AS lat, any_value(lon) AS lon, sum(mw) / 1000 AS gwh "
+                   f"FROM '{split.OUT}/farm_hourly.parquet' GROUP BY plant ORDER BY gwh DESC").df()
+farms["name"] = (farms["plant"].str.replace(r"\s+(Offshore Wind Farm|Offshore Windfarm|Wind Farm 1|Wind Farm|Windfarm)$", "", regex=True))
+farms["north"] = [b6.north_of_b6(lo, la) for lo, la in zip(farms["lon"], farms["lat"])]
+north_share = farms.loc[farms["north"], "gwh"].sum() / farms["gwh"].sum()
+top3 = farms.head(3)
+assert set(top3["name"]) == {"Moray East", "Moray West", "Seagreen"} and round(100 * north_share) == 99
+assert list(farms.loc[~farms["north"], "name"]) == ["Walney"]
+
+# --- Who paid whom, and the cost of managing bottlenecks
+up = b6.unit_periods(START, END)
+w = up[up["fuel"] == "Wind"]
+farms_paid, neso_paid = -w.loc[w["bid_gbp"] < 0, "bid_gbp"].sum() / 1e6, w.loc[w["bid_gbp"] > 0, "bid_gbp"].sum() / 1e6
+th = b6.thermal_costs()
+th = th[th["settlementDate"].between(START, END)]
+by_farm = w[w["down_mwh"] > 0].assign(e=lambda x: x["down_mwh"]).groupby("plant")["bid_gbp"].sum()
+moray = w[w["plant"] == "Moray East"]
+moray_paid = -moray["bid_gbp"].sum() / 1e6
+paid_share = w.loc[w["bid_gbp"] > 0, "down_mwh"].sum() / w["down_mwh"].sum()
+farm_mwh = w[w["down_mwh"] > 0].groupby("plant")["down_mwh"].sum()
+farm_rate = (-by_farm / farm_mwh)[by_farm < 0].sort_values(ascending=False)     # £ per MWh paid to NESO, net payers only
+assert len(farm_rate) == 7 and farm_rate.index[1] == "Moray East" and farm_mwh.idxmax() == "Moray East"
+paid_rate = 1e6 * neso_paid / w.loc[w["bid_gbp"] > 0, "down_mwh"].sum()
+assert len(th) == 4 and farms_paid > neso_paid and moray_paid > 0.75 * farms_paid and paid_share > 0.55
+
+# --- Northern boundaries: how often the day-ahead plan was over the limit
+bd = duckdb.sql(f"""SELECT "Constraint Group" AS grp, count(*) AS n, avg((Flow_MW > Limit_MW)::INT) AS over_limit
+                    FROM '{b6.D}/neso_day_ahead_constraint_flows_and_limits.parquet'
+                    WHERE "Date_ Time GMT_BST" >= '{START}' AND "Date_ Time GMT_BST" < '2026-11-28'
+                      AND Limit_MW > 0 AND Limit_MW < 9999 GROUP BY 1""").df().set_index("grp")
+B2, B4, B6 = (100 * bd.loc[k, "over_limit"] for k in ("SSEN_S", "SSE_SP2", "SCOTEX"))
+assert (bd.loc[["SSEN_S", "SSE_SP2", "SCOTEX"], "n"] == 192).all() and min(B2, B4) > B6 and round(B2) == round(B4)
+
+# --- Checks on the accepted bids
+elexon_bids = -duckdb.sql(f"SELECT sum(totalAcceptedBidVolume) FROM read_parquet('{split.OUT}/system_prices_*.parquet')").fetchall()[0][0] / 1000
+all_bids = up["down_mwh"].sum() / 1000
+assert abs(all_bids / elexon_bids - 1) < 0.001 
+raw_repeats = duckdb.sql(f"""SELECT count(*) FROM (SELECT 1 FROM {b6._files('disptav', START, END)}
+                             GROUP BY bmUnit, settlementDate, settlementPeriod, side, dataType HAVING count(*) > 1)""").fetchall()[0][0]
+assert raw_repeats == 0
+local_share = w.loc[~w["bmUnit"].str.startswith("T_"), "down_mwh"].sum() / w["down_mwh"].sum()
+cap = duckdb.sql(f"SELECT elexonBmUnit AS u, max(TRY_CAST(generationCapacity AS DOUBLE)) AS mw FROM '{b6.D}/bmunits.parquet' GROUP BY 1").df().set_index("u")["mw"]
+wd = w[w["down_mwh"] > 0]
+excess = (wd["down_mwh"] - wd["bmUnit"].map(cap) / 2).clip(lower=0)
+n_over = int((wd["down_mwh"] * 2 > wd["bmUnit"].map(cap) * 1.02).sum())
+assert n_over <= 1
+
+# --- NESO's own record of the same bids, and the wind farms its forecast covers
+neso_off = neso.bids(START, END)
+assert abs(neso_off.sum() - off) < 1
+neso_days = neso.bids("2025-11-01", "2026-03-31", by="Date")
+bid_days = b6.unit_periods("2025-11-01", "2026-03-31").query("fuel == 'Wind'").groupby("settlementDate")["down_mwh"].sum() / 1000
+bid_days.index = pd.to_datetime(bid_days.index)
+neso_winter = 100 * abs(neso_days.sum() / bid_days[neso_days.index].sum() - 1)
+assert neso_days.index.max() == pd.Timestamp("2026-03-29") and neso_winter < 0.5
+covered = neso.forecast_units()
+n_local = sum(not u.startswith("T_") for u in covered)
+met = duckdb.sql(f"SELECT bmUnit, sum(mwh) AS mwh FROM '{split.OUT}/settlement_wind.parquet' GROUP BY 1").df()
+assert met.loc[~met["bmUnit"].isin(covered), "mwh"].abs().sum() < 0.001 * met["mwh"].sum()
+
+# --- Last winter
+wt = split.winter()
+wt["month"] = wt["hour"].dt.to_period("M")
+wm = wt.groupby("month")[["forecast", "metered", "available"]].sum()
+wm["raw"], wm["adj"] = 100 * (wm["forecast"] / wm["metered"] - 1), 100 * (wm["forecast"] / wm["available"] - 1)
+W = wt[["forecast", "metered", "available", "off"]].sum()
+w_raw, w_adj = 100 * (W["forecast"] / W["metered"] - 1), 100 * (W["forecast"] / W["available"] - 1)
+w_mae_raw, w_mae_adj = (wt["forecast"] - wt["metered"]).abs().mean(), (wt["forecast"] - wt["available"]).abs().mean()
+winter_hours = int((pd.Timestamp("2026-04-01", tz="Europe/London") - pd.Timestamp("2025-11-01", tz="Europe/London")) / pd.Timedelta(hours=1))
+w_miss = (wt["forecast"] - wt["available"]).abs()
+assert abs(w_adj) < 1 and wm["adj"].abs().max() < 3 and winter_hours - len(wt) == 2   # two hours with gaps in the metering
+lean = lambda x: 100 * (x["forecast"].sum() / x["available"].sum() - 1)
+lean_none, lean_lots = lean(wt[wt["off"] == 0]), lean(wt[wt["off"] > 4000])
+quarter = pd.qcut(wt["forecast"], 4, labels=False)
+lean_calm, lean_windy = lean(wt[quarter == 0]), lean(wt[quarter == 3])
+assert lean_none > 0 > lean_lots and lean_calm > 0 > lean_windy
+
+w2 = split.second_pair("2025-11-01", "2026-03-31")
+W2 = w2[["forecast", "metered", "available"]].sum()
+w2_raw, w2_adj = 100 * (W2["forecast"] / W2["metered"] - 1), 100 * (W2["forecast"] / W2["available"] - 1)
+m2 = w2.groupby(w2["settlementDate"].dt.to_period("M"))[["forecast", "metered", "available"]].sum()
+assert len(w2) == 2 * winter_hours and abs(w2_adj) < 1.5
+
+def g(x):
+    return f"{x:,.0f} GWh"
+
+
+def gw(mw):
+    return f"{mw / 1000:.1f} GW"
+
+
+def details(title, t):
+    """A closed-by-default table, so nobody needs colour, hovering or a mouse to get the numbers."""
+    display(HTML(f"<details class='chart-data'><summary>{title}</summary>"
+                 + t.to_html(border=0, classes="table table-sm", index=False) + "</details>"))
+
+
+ALT = {}
+LEGEND = dict(orientation="h", y=-0.14, x=0, traceorder="normal")
+```
+
+```{python}
+# Load Plotly's JavaScript once, outside any figure, so it isn't counted as a subfigure
+from plotly.offline import init_notebook_mode
+init_notebook_mode(connected=True)
+```
+
+```{python}
+#| output: asis
+print(f"""Between 24 and 27 November 2026, Britain's wind farms produced {100 * gap / fc:.0f}% less electricity than had been forecast the day before. The obvious explanation is that the wind didn't blow as hard as expected.
+
+The data points to a different one. Over the same four days, wind farms were told to hold back more power than the whole shortfall, because the grid couldn't carry it. Add that power back, and I estimate there was {100 * (avail / fc - 1):.0f}% more wind available than forecast. The animation plays through the four days hour by hour.""")
+```
+
+```{=html}
+<figure class="ws-player" data-src="animation-data.json">
+<canvas role="img" aria-label="Animated map of Great Britain and a chart, covering 24 to 27 November 2026. Wind sweeps across the country while amber circles mark the wind farms being switched off, nearly all of them in the north and east of Scotland. On the chart, switched-off wind is larger than the gap between the power that reached the grid and the forecast."></canvas>
+<p class="ws-words"><strong class="ws-when">Day ahead</strong><span class="ws-cap">Loading the animation.</span></p>
+<dl class="ws-totals"><div><dt>Short of the forecast</dt><dd class="ws-gap">0 GWh</dd></div><div><dt>Wind switched off</dt><dd class="ws-off">0 GWh</dd></div></dl>
+<div class="ws-controls"><button type="button" class="ws-play btn btn-primary" disabled>Play</button><input type="range" min="0" max="28" step="0.05" value="0" disabled aria-label="Move through the four days"></div>
+<figcaption>Wind over Great Britain, and wind farms switched off, 24 to 27 November 2026. Darker blue means stronger wind. White streaks follow the wind's direction, though their speed on screen is only illustrative. Circles show how much each wind farm was switched off that hour.</figcaption>
+<noscript>The animation needs JavaScript. The charts below show the same figures.</noscript>
+</figure>
+```
+
+## The big picture
+
+```{python}
+#| output: asis
+print(f"""
+- **The gap wasn't the weather.** Output was {g(gap)} short of the forecast, but {g(off)} of wind power was switched off. Add that back and the wind available comes to an estimated {100 * (avail / fc - 1):.0f}% *more* than forecast.
+- **It nearly all happened in Scotland.** {100 * north_share:.0f}% of the switched-off power was north of the boundary where the grid crosses from Scotland into England.
+- **It wasn't a one-off.** Over last winter the same forecast looked {w_raw:.0f}% too high. Add back the wind that was switched off, and that lean almost disappears, though single hours could still be well out. A second forecast, checked against different meters, shows the same thing.
+
+"Switched off" here includes wind farms told to turn down part of their output, not only those stopped completely. "Available" wind is an estimate: what reached the grid, plus what wind farms were told to hold back. Nobody measures directly what a turbine would have made if it had been left running. The figures cover the wind farms the grid operator can see directly, which are mostly the larger ones, and not small ones on local networks.
+""")
+```
+
+## The gap wasn't the weather
+
+```{python}
+#| output: asis
+print(f"""Every morning a forecast is published of how much wind power Britain will have the next day. For these four days it added up to {g(fc)}. Only {g(metered)} reached the grid.
+
+Over the same four days, the National Energy System Operator (NESO), which runs the grid, told wind farms to hold back {g(off)}. That is more than the whole shortfall.
+
+NESO also has a second forecast, checked against a different set of meters. It gives the same answer: {g(gap2)} short, and an estimated {over2:.0f}% more wind available than forecast.""")
+```
+
+```{python}
+#| label: fig-split
+#| fig-cap: "Wind power in Great Britain by hour, 24 to 27 November 2026: what reached the grid, what was switched off, and the forecast published the morning before. Times are GMT."
+fig = go.Figure()
+fig.add_scatter(x=h["hour"], y=h["metered_mw"] / 1000, stackgroup="a", name="Reached the grid", line=dict(width=0), fillcolor=BLUE,
+                hovertemplate="%{y:.1f} GW<extra>Reached the grid</extra>")
+fig.add_scatter(x=h["hour"], y=h["curtailed_mw"] / 1000, stackgroup="a", name="Switched off", line=dict(width=0), fillcolor=AMBER,
+                hovertemplate="%{y:.1f} GW<extra>Switched off</extra>")
+fig.add_scatter(x=h["hour"], y=h["windfor_mw"] / 1000, name="Forecast", mode="lines", line=dict(color=INK, width=3),
+                hovertemplate="%{y:.1f} GW<extra>Forecast</extra>")
+fig.update_layout(hovermode="x unified", legend=LEGEND, margin=dict(t=10, l=10, r=10), height=420)
+fig.update_yaxes(title="GW", range=[0, 24])
+fig.update_xaxes(tickvals=pd.date_range(START, END) + pd.Timedelta(hours=12), ticktext=["Tue 24", "Wed 25", "Thu 26", "Fri 27"], showgrid=False)
+fig.add_annotation(x="2026-11-26 21:00", y=18, text="<b>Switched off</b>", showarrow=True, ax=-70, ay=-62, arrowcolor=INK, font=dict(color=INK, size=14))
+fig.add_annotation(x="2026-11-25 12:00", y=6, text="<b>Reached the grid</b>", showarrow=False, font=dict(color="white", size=15))
+for day in pd.date_range(START, periods=3) + pd.Timedelta(days=1):
+    fig.add_vline(x=day, line=dict(color="#c9d1db", width=1))
+fig.show(config={"displayModeBar": False})
+ALT["fig-split"] = (f"Area chart by hour. Wind that reached the grid totals {g(metered)}. Switched-off wind, {g(off)}, sits on top of it and "
+                    f"reaches or passes the forecast line in most hours. Both fall sharply on Friday afternoon, as forecast.")
+```
+
+```{python}
+t = h.assign(k=h["hour"].dt.normalize()).groupby("k")[["windfor_mw", "metered_mw", "curtailed_mw", "available"]].sum() / 1000
+t.loc["Total"] = t.sum()
+out = pd.DataFrame({"Day": [k if isinstance(k, str) else f"{k:%A} {k.day} {k:%B}" for k in t.index],
+                    "Forecast (GWh)": t["windfor_mw"].map("{:,.0f}".format).values, "Reached the grid (GWh)": t["metered_mw"].map("{:,.0f}".format).values,
+                    "Switched off (GWh)": t["curtailed_mw"].map("{:,.0f}".format).values, "Available: both together (GWh)": t["available"].map("{:,.0f}".format).values})
+details("See the figures by day", out)
+```
+
+```{python}
+#| output: asis
+print(f"""It wasn't true of every hour. Available wind fell short of the forecast in {n_short} of the 96 hours. On Tuesday evening and night it was a real miss, by up to {gw(night['short'].max())}. The typical hourly miss, ignoring whether it was too high or too low, was {gw(mae_adj)} against estimated available wind. Against what reached the grid it was {gw(mae_raw)}, because output was below the forecast in every one of the 96 hours.""")
+assert (h["windfor_mw"] > h["metered_mw"]).all()
+```
+
+## Nearly all of it was in Scotland
+
+```{python}
+#| output: asis
+print(f"""Scotland often has more wind power than it can use, and the lines carrying it south can only take so much. There isn't one bottleneck but several in a row. The last before England is a boundary known as B6, which runs roughly along the border. When too much power is heading south, NESO turns generators down behind the bottleneck and buys replacement power on the other side.
+
+Of the {g(off)} switched off, {100 * north_share:.0f}% was north of B6. Three offshore wind farms, {top3['name'].iloc[0]}, {top3['name'].iloc[1]} and {top3['name'].iloc[2]}, made up {100 * top3['gwh'].sum() / farms['gwh'].sum():.0f}% of it.
+
+That shows where wind was switched off, not which bottleneck was behind each instruction. The plans made the day before had too much power crossing B6 in {B6:.0f}% of half-hours. At two boundaries further north, B2 and B4, it was {B2:.0f}%. The three biggest wind farms on this list sit behind B4 as well as B6.""")
+```
+
+```{python}
+#| label: fig-farms
+#| fig-cap: "The ten wind farms with the most power switched off, 24 to 27 November 2026, in GWh. All ten are north of B6."
+top = farms.head(10).iloc[::-1]
+assert top["north"].all()
+fig = go.Figure(go.Bar(x=top["gwh"], y=top["name"], orientation="h", marker_color=[AMBER if n in set(top3["name"]) else "#f3d3a0" for n in top["name"]], text=top["gwh"].map("{:.0f}".format), textposition="outside",
+                       textfont=dict(color=INK, size=14), cliponaxis=False, hovertemplate="%{y}: %{x:.1f} GWh<extra></extra>"))
+fig.update_layout(margin=dict(t=10, l=10, r=40), height=400)
+fig.add_annotation(xref="paper", yref="paper", x=1, y=0.02, xanchor="right", yanchor="bottom", showarrow=False, align="right", font=dict(color=INK, size=14),
+                   text=f"<b>The top three<br>make up {100 * top3['gwh'].sum() / farms['gwh'].sum():.0f}%<br>of the total</b>")
+fig.update_xaxes(visible=False)
+fig.update_yaxes(tickfont=dict(color=INK, size=14), automargin=True)
+fig.show(config={"displayModeBar": False})
+ALT["fig-farms"] = "Bar chart of switched-off power by wind farm: " + ", ".join(f"{a} {b:.0f} GWh" for a, b in zip(farms["name"].head(10), farms["gwh"].head(10))) + "."
+```
+
+```{python}
+details(f"See all {len(farms)} wind farms", pd.DataFrame({"Wind farm": farms["name"], "Side of B6": farms["north"].map({True: "North", False: "South"}),
+                                                            "Switched off (GWh)": farms["gwh"].map("{:,.1f}".format)}))
+```
+
+```{python}
+#| output: asis
+print(f"""NESO paid wind farms for {100 * paid_share:.0f}% of the energy they held back, at about £{paid_rate:.0f} per MWh on average. Most of the wind farms involved were paid overall: {int((by_farm > 0).sum())} of the {len(by_farm)}.
+
+The largest one went the other way. Moray East paid NESO £{moray_paid:.1f} million, in effect buying back power it had already sold. That single farm tips the totals: wind farms together paid £{farms_paid:.1f} million and received £{neso_paid:.1f} million. Six smaller farms paid overall too. Moray East's price, about £{farm_rate['Moray East']:.0f} per MWh, wasn't the highest. What set it apart was how much it held back: {100 * farm_mwh['Moray East'] / farm_mwh.sum():.0f}% of the total.
+
+The bigger cost is managing the network as a whole. NESO puts the cost of dealing with its overloaded parts over the four days at about £{th['thermal_gbp'].sum() / 1e6:.0f} million, against the £{neso_paid:.1f} million it paid these wind farms. That includes buying replacement power elsewhere. It covers the whole of Great Britain and every kind of generation. It isn't a bill for switching off these wind farms, and it can't be read as what a new power line would save.""")
+```
+
+## It wasn't a one-off
+
+```{python}
+#| output: asis
+print(f"""Four days could be a fluke, so I ran the same check on the whole of last winter, from November 2025 to March 2026. Over those five months, {W['off'] / 1e6:.1f} TWh of wind power was switched off, about {100 * W['off'] / W['available']:.0f}% of what was available.
+
+Judged by what reached the grid, the forecast was {w_raw:.0f}% too high. With the switched-off wind added back, the winter's total was within {max(0.1, abs(w_adj)):.1f}% of the forecast. The second forecast, with its own meters, goes from {w2_raw:.0f}% too high to {abs(w2_adj):.1f}% too low.
+
+So neither forecast had much overall lean. That is partly because opposite leans cancel out. The first forecast was {lean_none:.1f}% too high in hours when nothing was switched off, and {-lean_lots:.1f}% too low when more than 4 GW was. Some of that is expected: when it's windier than forecast, more gets switched off. Wind farms overstating what they could produce might add to it, but I haven't tested that. Sorted by the forecast instead, the lean ran from {lean_calm:.0f}% too high in the calmest quarter of hours to {-lean_windy:.0f}% too low in the windiest.
+
+Nor were the forecasts right hour by hour. The first was more than 1 GW out in {100 * (w_miss > 1000).mean():.0f}% of hours, and in the worst it was {gw(w_miss.max())} out.""")
+```
+
+```{python}
+#| label: fig-winter
+#| fig-cap: "How far the day-ahead wind forecast was above or below actual wind each month, winter 2025–26: compared with what reached the grid, and with all the wind available. Forecast: WINDFOR."
+x = [m.strftime("%B") for m in wm.index]
+fig = go.Figure()
+fig.add_bar(x=[m[:3] for m in x], y=wm["raw"], name="Compared with what reached the grid", marker_color=AMBER, text=wm["raw"].map("{:+.0f}%".format), textposition="outside",
+            textfont=dict(color=INK, size=13), constraintext="none", cliponaxis=False, textangle=0, hovertemplate="%{y:+.1f}%<extra></extra>")
+fig.add_bar(x=[m[:3] for m in x], y=wm["adj"], name="With switched-off wind added back", marker_color=BLUE, text=wm["adj"].map("{:+.1f}%".format), textposition="outside",
+            textfont=dict(color=INK, size=13), constraintext="none", cliponaxis=False, textangle=0, hovertemplate="%{y:+.1f}%<extra></extra>")
+fig.update_layout(barmode="group", legend=LEGEND, margin=dict(t=20, l=10, r=10), height=400)
+fig.update_xaxes(tickangle=0)
+fig.update_yaxes(title="Forecast error, %", range=[-5, wm["raw"].max() * 1.15], zeroline=True, zerolinecolor=INK, zerolinewidth=3)
+fig.add_annotation(xref="paper", x=1, y=-4.1, xanchor="right", showarrow=False, text="Heavy line: no lean either way", font=dict(color=INK, size=12))
+fig.show(config={"displayModeBar": False})
+ALT["fig-winter"] = ("Bar chart by month. Compared with what reached the grid, the forecast was too high by "
+                     + ", ".join(f"{v:.0f}% in {m}" for m, v in zip(x, wm["raw"])) + ". With switched-off wind added back, the error is under 3% in every month.")
+```
+
+```{python}
+#| output: asis
+details("See both forecasts by month", pd.DataFrame({
+    "Month": [m.strftime("%B %Y") for m in wm.index],
+    "WINDFOR, against what reached the grid": wm["raw"].map("{:+.1f}%".format).values, "WINDFOR, switched-off wind added back": wm["adj"].map("{:+.1f}%".format).values,
+    "NESO's own, against its meters": (100 * (m2["forecast"] / m2["metered"] - 1)).map("{:+.1f}%".format).values,
+    "NESO's own, switched-off wind added back": (100 * (m2["forecast"] / m2["available"] - 1)).map("{:+.1f}%".format).values}))
+print(f"""Hourly misses shrink too, but by less. The average miss, ignoring direction, falls from {gw(w_mae_raw)} to {gw(w_mae_adj)}. The misses that are left go both ways, sometimes too high and sometimes too low.""")
+```
+
+## What we still don't know
+
+```{python}
+#| output: asis
+print(f"""
+- **Exactly how much wind was lost.** The amount switched off is measured against what each wind farm said it was about to produce. If some said too much, the {g(off)} is too high. About {100 * (1 - gap / off):.0f}% of it would have to be overstatement before a gap reappeared. In February 2025 NESO said that wind farms' notices were [less accurate on average](https://neso.energy/document/354736/download) than those of other generators, but had improved significantly.
+- **Which bottleneck caused what.** The records show which wind farms were turned down, and that nearly all of it was for managing the network. They don't say which boundary each instruction was for.
+- **What would have happened without the bottlenecks.** This page shows where the missing power went. It doesn't show what a bigger network would have saved, or what it would have cost.
+""")
+```
+
+## What does this tell us?
+
+"Wind fell short of the forecast" can mean two different things. Sometimes the wind doesn't blow. At other times it does, but the grid can't carry the power to where it's needed.
+
+From the outside they look the same: less wind on the grid than expected. But they are different problems. Better forecasting helps with the first. It does nothing for the second, which is about the network, where power is made and where it is used.
+
+So when wind output falls short, the first question to ask is whether the wind dropped, or whether it was switched off.
+
+## Methods and sources
+
+This page was prompted by [a LinkedIn post by Bartolomé Mestre Fons](https://lnkd.in/p/ewbrKuBs), a power market analyst, who looked at the same four days and pointed out that network limits might explain part of the gap. It follows two earlier pieces here: [Is Britain's grid getting harder to forecast?](../forecast-errors/index.qmd) and [Who gets turned down north of B6?](../b6-winter/index.qmd)
+
+### How the figures are worked out
+
+```{python}
+#| output: asis
+print(f"""
+- **The forecast** is the national wind forecast published on Elexon's data service (WINDFOR). Several versions come out each morning. This page takes the last one issued between 07:00 and 12:00 GMT on the day before, which was at 11:30.
+- **Reached the grid** is wind output from Elexon's generation by fuel type (FUELHH). [Elexon compares the two directly](https://bmrs.elexon.co.uk/wind-generation): both cover wind farms with operational metering, the live readings NESO uses to run the grid. Most small wind farms on local networks aren't in either.
+- **The second forecast** is the one [NESO is judged on](https://www.neso.energy/document/390556/download). It belongs with settlement metering (B1610), the readings used for billing, which add up to less. Each forecast has to be compared with its own meters. Mixing them up gives the wrong answer. NESO's [list of wind units in this forecast](https://www.neso.energy/data-portal/day-ahead-wind-forecast/day_ahead_wind_bmu_forecast) had {len(covered)} on 24 December 2026, {n_local} of them on local networks. They account for practically all of the settlement metering used here.
+- **Switched off** is the total of accepted *bids* on wind farms: instructions from NESO to produce less than planned. {100 * w.loc[w['so'], 'down_mwh'].sum() / w['down_mwh'].sum():.0f}% of it was in half-hours when the farm had an instruction flagged as a system action, the label used for managing the network. About {100 * local_share:.0f}% came from units on local networks that may not be in the metered total.
+- **Available wind** is the two added together. It is an estimate, because it relies on what each wind farm said it expected to produce.
+- **Matching the times.** Bids and metered output both come in half-hour settlement periods, joined on date and period and then averaged to hours to match the forecast. Elexon's volumes are already the net amount for each unit and half-hour, so overlapping instructions aren't counted twice.
+- **Boundaries** B2, B4 and B6 are SSEN-S, SSE-SP2 and SCOTEX in [NESO's day-ahead flows and limits](https://www.neso.energy/data-portal/day-ahead-constraint-flows-and-limits). These are plans from the day before, so they show where trouble was expected. NESO has said that [B4 was its most costly boundary](https://www.neso.energy/document/366426/download) in 2024–25.
+- **Neither forecast appears to allow for switch-offs.** If they did, adding switched-off wind back would leave them far too low. NESO's [October 2026 performance report](https://www.neso.energy/document/390556/download) leaves out any wind farm that was given an instruction when it scores its forecast.
+- **Payments** are Elexon's indicative cashflows for the same instructions. NESO's costs are its daily thermal constraint costs, which can be revised.
+- **Location.** Wind farms are placed with the Power Station Dictionary and, where it has no entry, by hand. Approximate positions are good enough to say which side of B6 a farm is on.
+- **The wind on the map** is from ERA5, a reconstruction of past weather from observations and modelling, at 100 metres above ground. It isn't measured at the wind farms, and none of the figures depend on it.
+""")
+```
+
+### Checking the figures
+
+```{python}
+#| label: tbl-check
+#| tbl-cap: "This page against other figures for 24 to 27 November 2026."
+assert round(metered / 96, 2) in (13.32, 13.33) and round(early["gwh"] / 96, 2) == 15.72
+rows = [("Average metered wind", "Bartolomé Mestre Fons", "13.32 GW", f"{metered / 96:.2f} GW"),
+        ("Average day-ahead forecast", "Bartolomé Mestre Fons", "15.72 GW", f"{early['gwh'] / 96:.2f} GW (07:30 version), {fc / 96:.2f} GW (11:30, used here)"),
+        ("Accepted bids, all fuels", "Elexon system price file", f"{elexon_bids:.1f} GWh", f"{all_bids:.1f} GWh"),
+        ("Wind switched off", "NESO, bids on the wind farms in its forecast", f"{neso_off.sum():.1f} GWh", f"{off:.1f} GWh"),
+        ("Power turned down", "NESO, all fuels, network limits only", f"{-th['thermal_mwh'].sum() / 1000:.0f} GWh", f"{off:.0f} GWh, wind only")]
+display(HTML(pd.DataFrame(rows, columns=["Figure", "Source", "Theirs", "This page"]).to_html(border=0, classes="table table-sm", index=False)))
+```
+
+```{python}
+#| output: asis
+print(f"""**The forecast version matters a little.** The 07:30 version was lower, so against it the gap was {g(early['gwh'] - metered)} and available wind was {100 * (avail / early['gwh'] - 1):.0f}% above forecast. The conclusion is the same with any version from that morning.
+
+**The last row looks like a match but isn't one.** NESO's figure covers all types of generation and only one reason for turning them down. Day by day the two differ, so it can't stand in for switched-off wind.
+
+**The switched-off volumes** had more checks. NESO publishes [its own record of bids on wind farms](https://www.neso.energy/data-portal/wind-bmu-boa-volumes), and it agrees with the volumes used here. Over last winter the two are within {neso_winter:.1f}% of each other, leaving out the last two days of March, which NESO's file doesn't cover. Both describe the same instructions, so that confirms the adding up, not what the farms could have produced. No unit's record is repeated in Elexon's data. Of {len(wd):,} wind readings, {n_over} was more than 2% above the unit's registered capacity, by about 2 MWh.
+
+**Why the pairs matter.** An earlier version of [Is Britain's grid getting harder to forecast?](../forecast-errors/index.qmd) compared NESO's own forecast with operational metering, not the settlement metering it belongs with. That made forecasts look too low once switched-off wind was added back. That page was corrected on 24 December 2026.
+
+**Missing data.** All 96 hours of the four days have a forecast and metered output. Last winter, {winter_hours - len(wt)} of the {winter_hours:,} hours are left out, because the metered reading suddenly drops and comes straight back, which is a gap in the data rather than the wind. Elexon's bid volumes are also incomplete for one half-hour, at 20:30 on 26 February. About 1 GWh is missing, too little to change any figure here.
+
+**A small difference between pages.** The forecast-errors page puts last winter's switched-off wind at 5.4 TWh, not {W['off'] / 1e6:.1f}. It works in whole days, so it leaves out the two days with metering gaps. This page leaves out only the two hours.""")
+```
+
+### Sources and licences
+
+- **Elexon Insights Solution**, [data.elexon.co.uk](https://developer.data.elexon.co.uk): metered wind, settlement metering, forecasts, accepted bids and cashflows. Contains BMRS data © Elexon Limited copyright and database right.
+- **National Energy System Operator**, [Data Portal](https://www.neso.energy/data-portal): day-ahead wind forecasts, bids on wind farms, and constraint costs, flows and limits, under the [NESO Open Data Licence](https://www.neso.energy/data-portal/ngeso-open-licence).
+- **[Open-Meteo.com](https://open-meteo.com/)**: hourly wind at 100 metres from ERA5, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The animation smooths it between grid points and hours. Generated using Copernicus Climate Change Service information 2026.
+- **[Power Station Dictionary](https://github.com/OSUKED/Power-Station-Dictionary)** (OSUKED): wind farm locations, MIT licence.
+- **[Natural Earth](https://www.naturalearthdata.com/)**: coastlines, public domain.
+
+Data was retrieved on 23 and 24 December 2026.
+
+### Reproducing this analysis
+
+The repository is at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog). From the repository root:
+
+```bash
+python -m src.forecast_errors.fetch
+python -m src.grid_constraints.fetch
+python -m src.b6_winter.fetch --winter 2025 --neso
+python -m src.wind_shortfall.fetch
+python -m src.wind_shortfall.split
+python -m src.wind_shortfall.settlement
+python -m src.wind_shortfall.neso
+python -m src.wind_shortfall.map_data
+python -m src.wind_shortfall.animation_data
+quarto render projects/wind-shortfall/index.qmd
+```
+
+The first three fetch data shared with earlier projects, and the rest cover these four days. The calculations are in `src/wind_shortfall/split.py`.
+
+```{python}
+# Descriptions for screen readers, built from the same numbers as the charts
+assert set(ALT) == {"fig-split", "fig-farms", "fig-winter"}
+display(HTML(f"""<style>
+main p a, main li a, main td a {{ text-decoration: underline; }}
+#title-block-header .quarto-category, #title-block-header .quarto-title-meta-heading {{ color: #4a5563; opacity: 1; }}
+details.chart-data {{ margin: 0 0 1.5rem; }}
+details.chart-data summary {{ cursor: pointer; padding: .4rem 0; text-decoration: underline; }}
+details.chart-data[open] table {{ display: block; max-height: 24rem; overflow: auto; }}
+.ws-player {{ margin: 1.5rem 0 2rem; padding: .75rem; background: #f6efe5; border-radius: .75rem; }}
+.ws-player canvas {{ display: block; width: 100%; height: auto; }}
+.ws-player .ws-words {{ margin: .5rem 0 .75rem; padding: .75rem 1rem; background: #fff; border-radius: .6rem; min-height: 5.2rem; line-height: 1.4; }}
+.ws-player .ws-when {{ display: block; font-size: .9rem; color: #4a5563; }}
+.ws-player .ws-cap {{ font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 1.2rem; }}
+.ws-player .ws-totals {{ display: none; gap: .5rem; margin: 0 0 .75rem; }}
+.ws-player .ws-totals div {{ flex: 1; padding: .5rem .75rem; border-radius: .6rem; background: #dfecf5; }}
+.ws-player .ws-totals div + div {{ background: #ffeed8; }}
+.ws-player dt {{ font-size: .8rem; font-weight: 500; }}
+.ws-player dd {{ margin: 0; font-family: "Source Serif 4", Georgia, serif; font-weight: 700; font-size: 1.4rem; }}
+.ws-player .ws-controls {{ display: flex; gap: 1rem; align-items: center; margin-bottom: .5rem; }}
+.ws-player .ws-play {{ min-width: 7.5rem; }}
+.ws-player input {{ flex: 1; min-width: 0; height: 2rem; accent-color: #2f5d8c; }}
+.ws-player figcaption {{ color: #4a5563; }}
+@media (max-width: 640px) {{ .ws-player {{ padding: .5rem; }} .ws-player .ws-totals {{ display: flex; }} .ws-player .ws-words {{ min-height: 7rem; }} }}
+</style>
+<script>
+(function () {{
+  const alt = {json.dumps(ALT)};
+  function describe() {{
+    for (const id in alt) {{
+      const el = document.querySelector("#" + id + " .plotly-graph-div");
+      if (el) {{ el.setAttribute("role", "img"); el.setAttribute("aria-label", alt[id]); }}
+    }}
+  }}
+  describe();
+  window.addEventListener("load", describe);
+}})();
+</script>"""))
+```
+
+```{=html}
+<script src="animation.js"></script>
+```
