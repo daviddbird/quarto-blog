@@ -116,7 +116,7 @@ w_raw, w_adj = 100 * (W["forecast"] / W["metered"] - 1), 100 * (W["forecast"] / 
 w_mae_raw, w_mae_adj = (wt["forecast"] - wt["metered"]).abs().mean(), (wt["forecast"] - wt["available"]).abs().mean()
 winter_hours = int((pd.Timestamp("2026-04-01", tz="Europe/London") - pd.Timestamp("2025-11-01", tz="Europe/London")) / pd.Timedelta(hours=1))
 w_miss = (wt["forecast"] - wt["available"]).abs()
-assert abs(w_adj) < 1 and wm["adj"].abs().max() < 3 and len(wt) == winter_hours
+assert abs(w_adj) < 1 and wm["adj"].abs().max() < 3 and winter_hours - len(wt) == 2   # two hours with gaps in the metering
 
 w2 = split.second_pair("2025-11-01", "2026-03-31")
 W2 = w2[["forecast", "metered", "available"]].sum()
@@ -370,9 +370,9 @@ print(f"""**The forecast version matters a little.** The 07:30 version was lower
 
 **The switched-off volumes** had two more checks. No unit's record is repeated in Elexon's data. Of {len(wd):,} wind readings, {n_over} was more than 2% above the unit's registered capacity, by about 2 MWh.
 
-**An earlier page here differs.** [Is Britain's grid getting harder to forecast?](../forecast-errors/index.qmd) compared NESO's own forecast with operational metering, not the settlement metering it belongs with. That made last winter's forecast look too low by about 4% once switched-off wind was added back. With the right meters it is {abs(w2_adj):.1f}%.
+**Why the pairs matter.** An earlier version of [Is Britain's grid getting harder to forecast?](../forecast-errors/index.qmd) compared NESO's own forecast with operational metering, not the settlement metering it belongs with. That made forecasts look too low once switched-off wind was added back. That page was corrected on 24 December 2026.
 
-**Missing data.** There is none: all 96 hours of the four days and all {len(wt):,} hours of last winter have a forecast and metered output.""")
+**Missing data.** All 96 hours of the four days have a forecast and metered output. Last winter, {winter_hours - len(wt)} of the {winter_hours:,} hours are left out, because the metered reading suddenly drops and comes straight back, which is a gap in the data rather than the wind.""")
 ```
 
 ### Sources and licences

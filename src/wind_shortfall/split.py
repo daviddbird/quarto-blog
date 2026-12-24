@@ -68,15 +68,14 @@ def add_prices(hh, start, end):
 
 def winter(start="2025-11-01", end="2026-03-31"):
     """Hourly WINDFOR, metered wind and switched-off wind over a whole winter, MW."""
-    f = F.windfor_hh()[["start_utc", "forecast"]]
+    # windfor_hh leaves out hours where the metering has a gap (see METERED_SQL there)
+    f = F.windfor_hh().rename(columns={"outturn": "metered"})
     f["hour"] = pd.to_datetime(f["start_utc"])
-    m = duckdb.sql(f"""SELECT date_trunc('hour', startTime::TIMESTAMP) AS hour, avg(generation) AS metered
-                       FROM '{F.D}/fuelhh_wind.parquet'
-                       WHERE settlementDate BETWEEN '{start}' AND '{end}' GROUP BY 1 HAVING count(*) = 2""").df()
+    out = f.loc[pd.to_datetime(f["sdate"]).between(start, end), ["hour", "metered", "forecast"]]
     up = W.unit_periods(start, end)
     c = up[(up["fuel"] == "Wind") & (up["down_mwh"] > 0)]
     off = c.groupby(pd.to_datetime(c["startTime"]).dt.floor("h"))["down_mwh"].sum()   # MWh in the hour = mean MW
-    out = m.merge(f[["hour", "forecast"]], on="hour").sort_values("hour").reset_index(drop=True)
+    out = out.sort_values("hour").reset_index(drop=True)
     out["off"] = out["hour"].map(off).fillna(0)
     out["available"] = out["metered"] + out["off"]
     return out
