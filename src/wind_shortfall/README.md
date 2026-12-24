@@ -13,8 +13,9 @@ Prompted by a LinkedIn post by Bartolomé Mestre Fons.
 1. `python -m src.wind_shortfall.fetch`: accepted bids, metered wind and system prices (Elexon)
 2. `python -m src.wind_shortfall.split`: the split, and `split_hourly.parquet`
 3. `python -m src.wind_shortfall.settlement`: settlement metering by wind unit, for NESO's own forecast
-4. `python -m src.wind_shortfall.map_data`: wind at 100 m (Open-Meteo) and hours by wind farm
-5. `python -m src.wind_shortfall.animation_data`: `projects/wind-shortfall/animation-data.json`
+4. `python -m src.wind_shortfall.neso`: NESO's own record of wind turned down, as a check
+5. `python -m src.wind_shortfall.map_data`: wind at 100 m (Open-Meteo) and hours by wind farm
+6. `python -m src.wind_shortfall.animation_data`: `projects/wind-shortfall/animation-data.json`
 
 Forecasts come from `src.forecast_errors.fetch`, winter 2025-26 from `src.b6_winter.fetch --winter 2025`.
 

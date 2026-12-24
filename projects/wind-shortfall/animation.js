@@ -22,9 +22,9 @@ const at=(k,x)=>{const p=clamp(x-.5,0,N-1),i=Math.min(Math.floor(p),N-2);return 
 const hourAt=t=>clamp((t-INTRO)/SWEEP)*N, endAt=t=>clamp((t-INTRO-SWEEP)/.8);
 const CAP=[ // from this hour: caption with the chart, caption for the map alone (phones)
  [0,'Blue reached the grid. Amber was told to switch off.','Each amber circle is a wind farm told to turn down.'],
- [18,'A real shortfall overnight, of up to 2 GW.'],[26,'More wind was available than forecast.'],
+ [18,'A real shortfall overnight, of up to 2 GW.'],[25,'More wind was available than forecast.'],
  [54,'Amber climbs again as more is switched off.','The circles grow again as more is switched off.'],
- [66,'Over 5 GW switched off at the evening peak.'],[71,'Overnight, available wind beats the forecast.'],
+ [66,'About 5 GW is switched off this evening.'],[71,'Overnight, available wind beats the forecast.'],
  [83,'The wind drops, and less is switched off.'],[91,'Almost nothing is switched off now.']];
 function text(c,s,x,y,f,col,al='left'){c.font=f;c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)}
 
