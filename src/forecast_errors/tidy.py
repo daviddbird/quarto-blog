@@ -53,8 +53,9 @@ DEMAND_SQL = f"""
 SELECT CAST("Date" AS DATE) AS sdate, "Settlement_Period" AS sp,
        "Demand_Forecast" AS forecast, "Demand_Outturn" AS outturn,
        "TRIAD_Avoidance_Corrected_Demand_Outturn" AS outturn_triad,
-       "Demand_Forecast" - "Demand_Outturn" AS err,
-       abs("Demand_Forecast" - "Demand_Outturn") AS abs_err,
+       -- as NESO measures it: against outturn with TRIAD avoidance added back
+       "Demand_Forecast" - "TRIAD_Avoidance_Corrected_Demand_Outturn" AS err,
+       abs("Demand_Forecast" - "TRIAD_Avoidance_Corrected_Demand_Outturn") AS abs_err,
        "APE" AS ape_neso, "Absolute_Error" AS abs_err_neso,
        CAST("Publish_Datetime" AS TIMESTAMP) AS forecast_ts
 FROM '{D}/neso_da_demand_hh.parquet'
@@ -70,6 +71,23 @@ FROM '{GC}/neso_constraint_breakdown.parquet'
 """
 
 
+METERED_SQL = f"""
+-- Metered wind by half-hour, with gaps in the metering flagged. Some half-hours read zero, or
+-- drop by more than 5 GW to under 40% of the level 90 minutes either side and come straight
+-- back. The whole fleet doesn't stop like that, so these are missing data, not output.
+WITH m AS (
+    SELECT DISTINCT CAST(startTime AS TIMESTAMP) AS t, settlementDate AS sdate, settlementPeriod AS sp, generation AS mw
+    FROM '{D}/fuelhh_wind.parquet'
+)
+SELECT m.*, m.mw = 0 OR coalesce(m.mw < 0.4 * (a.mw + b.mw) / 2 AND (a.mw + b.mw) / 2 - m.mw > 5000, FALSE) AS gap
+FROM m LEFT JOIN m a ON a.t = m.t - INTERVAL 90 MINUTE LEFT JOIN m b ON b.t = m.t + INTERVAL 90 MINUTE
+"""
+
+# Wind constrained off by calendar year, MWh, wind farms only: paid to and paid by wind farms.
+# Source: Renewable Energy Foundation (www.ref.org.uk), read 24 Dec 2026. 2026 is to 30 November.
+REF_WIND = {2018: 1724188, 2019: 1940178, 2020: 3695995 + 24, 2021: 2269671 + 79338, 2022: 3879008 + 19611,
+            2023: 4363692 + 989, 2024: 8332974 + 29852, 2025: 10155396 + 85941, 2026: 10336049 + 1460623}
+
 WINDFOR_SQL = f"""
 -- WINDFOR is hourly. Day-ahead = the latest morning (07:00-11:59 UTC) publication
 -- on the UTC day before the target hour.
@@ -84,10 +102,9 @@ WITH x AS (
 SELECT x.start_utc, x.publish_utc, x.forecast, f.sdate, f.sp, f.outturn,
        x.forecast - f.outturn AS err, abs(x.forecast - f.outturn) AS abs_err
 FROM x JOIN (
-    -- metered wind averaged over the hour, both half-hours needed
-    SELECT date_trunc('hour', CAST(startTime AS TIMESTAMP)) AS start_utc, avg(generation) AS outturn,
-           min(settlementDate) AS sdate, arg_min(settlementPeriod, startTime) AS sp
-    FROM '{D}/fuelhh_wind.parquet' GROUP BY 1 HAVING count(*) = 2
+    -- metered wind averaged over the hour, both half-hours needed and neither a gap
+    SELECT date_trunc('hour', t) AS start_utc, avg(mw) AS outturn, min(sdate) AS sdate, arg_min(sp, t) AS sp
+    FROM metered WHERE NOT gap GROUP BY 1 HAVING count(*) = 2
 ) f USING (start_utc)
 """
 
@@ -97,6 +114,7 @@ def _con():
     con.sql(f"CREATE OR REPLACE VIEW wind AS {WIND_SQL}")
     con.sql(f"CREATE OR REPLACE VIEW demand AS {DEMAND_SQL}")
     con.sql(f"CREATE OR REPLACE VIEW constraints AS {CONSTRAINTS_SQL}")
+    con.sql(f"CREATE OR REPLACE VIEW metered AS {METERED_SQL}")
     con.sql(f"CREATE OR REPLACE VIEW windfor AS {WINDFOR_SQL}")
     return con
 
@@ -175,6 +193,30 @@ def net_hh():
     ORDER BY f.start_utc
     """
     return add_calendar(_query(sql))
+
+
+def metered_gaps():
+    """Half-hours where metered wind is missing rather than low (see METERED_SQL)."""
+    return _query("SELECT * FROM metered WHERE gap ORDER BY t")
+
+
+def wind_only_ratio():
+    """Share of NESO's yearly thermal volume that was wind, from REF's yearly totals."""
+    v = _query("SELECT year(sdate) AS year, -sum(thermal_volume) AS mwh FROM constraints "
+               "WHERE sdate <= DATE '2026-11-30' GROUP BY 1").set_index("year")["mwh"]
+    return {y: mwh / v[y] for y, mwh in REF_WIND.items()}
+
+
+def winter_hourly(start="2025-11-01", end="2026-03-31"):
+    """Hourly WINDFOR, metered wind and accepted bids on wind units (no daily averaging), MW."""
+    import pandas as pd
+    from src.b6_winter import tidy as b6
+    up = b6.unit_periods(start, end)
+    off = up[up["fuel"].eq("Wind")].groupby(pd.to_datetime(up["startTime"]).dt.floor("h"))["down_mwh"].sum()
+    f = windfor_hh()
+    f = f[pd.to_datetime(f["sdate"]).between(start, end)].copy()
+    f["off"] = pd.to_datetime(f["start_utc"]).map(off).fillna(0)
+    return f
 
 
 def daily():
