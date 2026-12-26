@@ -17,16 +17,17 @@ Heating in offices and shops
 
 Two traps in the trial file
 * The energy columns are running meter totals, so a day's use is the change since the day before.
-* Each reading is taken at the end of its day, so that change belongs with that day's temperature.
+* Each meter reading is taken at the end of its day, so that change belongs with that day's temperature.
+  The temperature column is different: it is the day's average.
 
 Limits
 * Volunteers' homes, 2020 to 2023, with one long cold spell (December 2022). Homes in 2050 should be better insulated.
-* Only the spread between days is tested. Within each day the CCC's own shape is kept and the extra is spread evenly,
-  which understates the evening peak.
+* Only the spread between days is tested here. Within each day the CCC's own shape is kept and the extra is spread
+  evenly: within_day.py tests that with the trial's half-hourly data.
 * Offices and shops are assumed to use heat pumps exactly as homes do, hot water included, and their total is uncertain:
   SERVICES_TWH.
-* The trial's temperature is one reading from a local weather station, not the day's average, and buildings also respond
-  to the day before. temperature_check() tests how much a mismatch would matter.
+* The trial's temperature is the day's average at a local weather station, not the UK's, and buildings also respond
+  to the day before. temperature_check() tests how much a mismatch with the UK would matter.
 * All of the CCC's response to temperature is replaced, including any small part that isn't heating, such as cars.
 """
 import time
