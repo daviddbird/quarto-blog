@@ -3,7 +3,7 @@
 **Question for page 1:** starting from the Climate Change Committee's (CCC) 2050 fleet, which assumptions turn
 "resilient" into Grid Sim's "312 hours a year with some demand unmet", and how many hours does each add?
 
-**Stage:** ready for week 2. The data, the CCC's hourly results and Grid Sim's settings have been checked. No model code yet.
+**Stage:** week 2. The model reproduces Grid Sim exactly and the CCC closely, and the first staircase is built.
 
 ## Weather data
 Bloomfield and Brayshaw (2021), University of Reading, [dataset 321](https://doi.org/10.17864/1947.000321).
@@ -114,9 +114,33 @@ settings. Its data is CC BY 4.0 and its code MIT or Apache-2.0. The "2050 plan" 
 With all those supply settings together, 2010 still has 233.5 hours short against the CCC's 10. The largest remaining difference found so far is how
 sharply demand rises in cold weather. Not yet tested directly: that needs the CCC's demand run through the same model.
 
+## Our model and the first staircase, 26 December 2026
+`model.py` is a small dispatch model. `gridsim.py` fetches Run the Grid's data file and checks the model against it.
+- **Grid Sim:** an exact match, 312.3625 hours a year, 264.95 with the top-up rule, and 919.5, 773 and 401.5 hours for 1987, 2010 and 2012.
+- **CCC:** 0, 3 and 0 hours against its 0, 10 and 0. Its flexible heating and demand response had to be assumed. Other readings give 0 to 17 hours.
+
+**What accounts for the gap** (`staircase.py`, `notebooks/grid-2050-staircase.ipynb`). Average of the three weather years, about 1 hour short with the CCC's
+assumptions and 693 with Grid Sim's:
+
+| Step | Added first | Added last | Average of all 120 orders | Share |
+| --- | --- | --- | --- | --- |
+| Demand, with its flexibility | 158 | 498 | 344 | 50% |
+| Imports in a shortage | 27 | 290 | 164 | 24% |
+| Wind and solar output | 6 | 211 | 110 | 16% |
+| Storage rule | 0 | 79 | 47 | 7% |
+| Plant availability | 3 | 42 | 26 | 4% |
+
+- **Order matters a lot,** because the steps make each other worse. The page should lead with the average of all orders, not one order.
+- **Why demand:** Grid Sim's rises by 3.3 GW for each degree colder (3 to 12C), the CCC's by 2.0 GW. On the ten coldest days of each year it peaks at
+  about 194 GW in the evening before flexible demand, against 124 GW.
+- **Limits:** three weather years, two of them the worst in Grid Sim's record, so the shares may differ in ordinary years. The model doesn't say whose
+  demand is more realistic. That is the next question.
+
 ## Files
 - `fetch.py` downloads the zip (1.8 GB) and writes the UK series to `data/interim/grid_2050/`.
 - `notebooks/grid-2050-explore.ipynb` checks columns, row counts, gaps, ranges and labels.
 - `wind_check.py` and `notebooks/grid-2050-wind-check.ipynb` compare modelled wind with recorded output. They need the
   forecast-errors data.
 - `ccc.py` and `notebooks/grid-2050-ccc.ipynb` fetch and check the CCC's capacity figures and hourly results.
+- `model.py` is the dispatch model. `gridsim.py` fetches Grid Sim's settings and data and checks the model against them.
+- `staircase.py` and `notebooks/grid-2050-staircase.ipynb` swap assumptions between the two studies.
