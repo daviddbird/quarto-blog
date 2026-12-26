@@ -4,7 +4,7 @@
 behind Run the Grid, finds demand unmet for about 312 hours a year with the same fleet. Which assumptions account for the gap?
 
 **Stage, 26 December 2026:** the method is built, independently reviewed and corrected. Since that review, three things have been added and not yet
-reviewed: the shape of demand within the day, the comparison over 36 years, and the time of year in findings 3 and 4. No page yet. See "What's next".
+reviewed: the shape of demand within the day, the comparison over 36 years, and the time of year in findings 3 and 4. The page is drafted, not yet rendered: `projects/grid-2050/index.qmd`. See "What's next".
 
 **In one sentence:** the two studies disagree less about the power stations than about how much electricity Britain needs on a freezing evening, and how
 much help it can get from Europe.
@@ -53,7 +53,7 @@ Yearly demand is much the same (767 to 775 TWh in the CCC's hourly results, 767 
 | | Hours short, CCC end | Hours short, Grid Sim end | Demand | Imports | Wind and solar | Storage | Plant |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | The CCC's three years | 2 | 693 | 49% | 24% | 16% | 7% | 4% |
-| All 36 years | 3 | 315 | 45% | 27% | 17% | 7% | 5% |
+| All 36 years | 3 | 315 | 45% | 27% | 17% | 6% | 5% |
 | Range over seven versions | 1 to 5 | 315 | 44 to 48% | 26 to 29% | 13 to 19% | 6 to 7% | 4 to 5% |
 | Mildest 12 years | 0 | 146 | 42% | 31% | 19% | 4% | 5% |
 | Hardest 12 years | 9 | 540 | 46% | 26% | 17% | 7% | 4% |
@@ -113,10 +113,15 @@ demand 442.6; storage topped up 265.0; cables, plant and storage all near the CC
 - **Grid Sim end: exact.** `model.py` gives its published 312.3625 and 264.95 hours, and the reviewer matched it to the real engine on 24 random settings.
 - **CCC end: a partial match.** For 2010 ours has 6 hours short against its 10, only 4 of them the same, and 78 GWh against 90. Its model plans ahead and ours doesn't.
 - **Three published weather years,** all worse than usual: Grid Sim's median year in 1985-2020 is about 245 hours short. The other 33 rest on our estimate.
-- **The estimate, tested by predicting each published year from the other two:** demand on days below 3C is right to 0.1 GW on average (1.4 GW on a typical
+- **The estimate, tested by predicting each published year from the other two:** demand on days below 3C is right to 0.1 GW on average (1.3 GW on a typical
   day), wind has an hourly correlation of 0.97, and each share is within about 1 point over the three years together. In a single year, some combinations are out by up to 99 hours.
   It was changed twice after the first run, which had already passed: bank holidays were added, and Reading's regions replaced its UK wind series.
 - **Its flexible heating is left out.** Moving the CCC's highest daily amount every day helped too much in the tests, so that is only a check.
+- **Backup fuel isn't limited** in our model or in Grid Sim. Grid Sim's backup produces about 87 TWh a year, against 48 to 79 in the CCC's three years. Not tested, because
+  the CCC leaves open whether it burns hydrogen or gas with carbon capture. A limit could only add hours short, and both studies' published results are as they stand.
+- **Richard Lyon's article "Flying Blind" (July 2026) uses other settings.** Its main case (`...40y-heated.toml`, engine 26eb6a0) has no help from cables and no flexible demand:
+  1,751 TWh unmet over 40 years. The website's `plan2050` (`...40y-heated-central.toml`, engine af7729f) has both: 240 TWh. Taking both away from the website's version
+  gives 1,053, so that is only part of the difference. Ask him about the rest. Don't compare the two on the page.
 - **Past weather, not a forecast.** The temperatures are as recorded, with no allowance for a warmer 2050.
 - **CCC limits are read off its results** as the highest values used. Its published flexible heating is a fixed schedule here, so it can't adapt when other steps change.
 - **Heat pump trial:** volunteers' homes, today's insulation, one long cold spell. Its temperatures are daily averages at local weather stations: if they differ from the UK average by
@@ -144,8 +149,7 @@ review couldn't check, are now read from its file. The within-day test, the 36-y
 ## What's next
 The analysis is finished.
 
-1. **Write the page:** same weather, different answers; the staircase (averages), then 36 years; the heat pump tests, by day and within the day; one real
-   week, 16 to 24 December 2010.
+1. **Review the drafted page,** then render it once `master` is merged in.
 2. **Second review,** including the 36-year estimate, then send the findings to the CCC and Richard Lyon so either can correct a misreading, then publish.
 
 **Branch:** `grid-2050`. Before the first render, merge `master` in after the wind shortfall page is published on 29 December 2026.
@@ -186,6 +190,7 @@ Data goes to `data/raw/grid_2050/` and `data/interim/grid_2050/`, both ignored b
 3. `python -m src.grid_2050.gridsim`: Grid Sim's data, then checks our model against it. It must say PASS
 4. `python -m src.grid_2050.heating`: ECUK tables. The heat pump trial CSV is downloaded by hand: see `heating.py`
 5. `python -m src.grid_2050.within_day`: tidies the trial's half-hourly CSV (2.3 GB, downloaded by hand: see `within_day.py`)
+6. `python -m src.grid_2050.page`: every figure on the page, about five minutes
 
 | Module | Notebook (`notebooks/grid-2050-...`) | What it does |
 | --- | --- | --- |
@@ -196,6 +201,7 @@ Data goes to `data/raw/grid_2050/` and `data/interim/grid_2050/`, both ignored b
 | `heating.py` | `heating` | Cold-weather demand against measured heat pumps |
 | `within_day.py` | `within-day` | When in the day the heat pumps use it |
 | `more_years.py` | `more-years` | Tests of the estimate of the CCC's side in years it didn't publish |
+| `page.py` | none | Works out every figure on the page and saves it for `index.qmd` to read |
 | `more_years.py` | `36-years` | The comparison over 1985-2020, and finding 3 allowing for time of year |
 
 ## Wording to get right

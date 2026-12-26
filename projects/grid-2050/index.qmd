@@ -1,0 +1,423 @@
+---
+title: "Britain's 2050 grid: why do two studies disagree?"
+description: "One study says the electricity system planned for 2050 copes with bad winters. Another says it would fall short for hundreds of hours a year. Most of the gap comes from two questions: how much power a freezing day will need, and how much help Europe could send."
+date: "2026-12-30"
+image: cover.svg
+open-graph:
+  image: cover.png
+twitter-card:
+  image: cover.png
+categories: [energy, electricity, net zero, public data]
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import json
+import sys
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import plotly.graph_objects as go
+from IPython.display import HTML, display
+
+ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "site_style.py").exists())
+sys.path[:0] = [str(ROOT), str(ROOT / "src")]
+import site_style  # noqa: E402  sets the site's Plotly template
+from site_style import AMBER, BLUE, INK, LIGHT_BLUE, MUTED  # noqa: E402
+
+DATA = ROOT / "data" / "interim" / "grid_2050"          # written by python -m src.grid_2050.page
+N = json.loads((DATA / "page_numbers.json").read_text())
+
+
+def read(name):
+    return duckdb.sql(f"SELECT * FROM '{(DATA / (name + '.parquet')).as_posix()}'").df()
+
+
+def show(t, escape=True):
+    display(HTML(t.to_html(border=0, classes="table table-sm", index=False, escape=escape)))
+
+
+def details(title, t):
+    """A closed-by-default table, so nobody needs colour, hovering or a mouse to get the numbers."""
+    display(HTML(f"<details class='chart-data'><summary>{title}</summary>" + t.to_html(border=0, classes="table table-sm", index=False) + "</details>"))
+
+
+def span(values, unit="", digits=0):
+    a, b = (f"{v:.{digits}f}" for v in (min(values), max(values)))
+    return f"{a}{unit}" if a == b else f"{a} to {b}{unit}"
+
+
+ALT = {}   # chart label -> description for screen readers
+STEPS = {"demand": "How much power people need, and when", "imports": "Help from Europe in a shortage", "wind": "Output from wind and solar",
+         "storage": "How storage is used", "plant": "Power station breakdowns"}
+
+years, cold, week = read("page_years"), read("page_cold").set_index("temperature"), read("page_week").set_index("time_utc")
+A = N["groups"]["all 36 years"]
+three, mild, hard = (N["groups"][k] for k in ("the CCC's three", "mildest 12", "hardest 12"))
+versions = pd.DataFrame(N["versions"]).T
+Y0, Y1, NY = int(years.year.min()), int(years.year.max()), len(years)
+assert NY == A["years"] == 36
+low, high = A["CCC end"], A["Grid Sim end"]
+order = sorted(STEPS, key=lambda s: -A[s])
+assert order == list(STEPS)                                          # biggest first, as the text says
+worst = years.set_index("year").hours
+assert set(worst.nlargest(2).index) == {1987, 2010} and (worst > 0).all()
+
+slope = pd.DataFrame(N["slopes"])
+f3, wd = pd.DataFrame(N["finding_3"]).T, pd.DataFrame(N["within_day"]).T
+CC, GS = "CCC's other assumptions", "Grid Sim's other assumptions"
+seasonal = f3[f3.index.str.startswith("Trial") & ~f3.index.str.contains("temperature only")]
+mid = seasonal[seasonal.index.str.contains("middle")]
+shaped = wd[~wd.index.str.startswith("first version") & wd.index.str.contains("shape")]
+heat_peak = shaped["1987 peak, GW"].astype(float)
+gs_peak, gs_peak_after, ccc_peak = N["gs_peak_1987"], N["gs_peak_1987_after"], N["ccc_peak_1987"]
+assert heat_peak.max() < gs_peak_after < gs_peak and heat_peak.min() > ccc_peak
+
+DAY = week.loc["2010-12-21"].mean()
+gs_short, ccc_short = int((week.gs_unmet > 1e-6).sum()), int((week.ccc_unmet > 0).sum())
+assert len(week) == 216 and ccc_short == 10 and abs(DAY.gs_supply - DAY.ccc_supply) < 1.5
+```
+
+```{python}
+# Load Plotly's JavaScript once, outside any figure, so it isn't counted as a subfigure
+from plotly.offline import init_notebook_mode
+init_notebook_mode(connected=True)
+```
+
+One plan for reaching net zero by 2050 has most homes heated by electricity and most cars charged with it. Much of that power would come from the wind. So one question matters more than most: what happens in a cold, still week in winter?
+
+Two studies have tested the same planned system against real weather from the past. The Climate Change Committee (CCC), which advises the government and drew up the plan, [says it would stay reliable](https://www.theccc.org.uk/publication/the-seventh-carbon-budget/) even in bad weather years. Grid Sim, a public simulator behind the website [Run the Grid](https://runthegrid.co.uk/), says it would fall short every year.
+
+Both are models, so the answer depends on what each one assumes. This page doesn't pick a winner. It asks something more useful: **what do they disagree about?**
+
+## The big picture
+
+```{python}
+#| output: asis
+print(f"""
+- **Same power stations, opposite answers.** Across {NY} years of real weather, Grid Sim's version of 2050 falls short for about {high:.0f} hours a year. With the CCC's assumptions instead, it's about {low:.0f}. That second figure is mostly my estimate, because the CCC published only three weather years.
+- **The biggest disagreement is about people, not power stations.** How much electricity we'll need, and when, explains {A['demand']:.0f}% of the gap. Help from Europe explains another {A['imports']:.0f}%.
+- **Real heat pumps back Grid Sim on one point, but not another.** In trial homes, demand rose with the cold about as fast as Grid Sim assumes, and much faster than in the CCC's results. But they don't support Grid Sim's very high peak.
+- **A single week shows it.** In the weather of 21 December 2010, both studies have about {DAY.gs_supply:.0f} gigawatts (GW) of wind and solar power. Grid Sim needs about {DAY.gs_demand - DAY.ccc_demand:.0f} GW more electricity.
+""")
+```
+
+## Same grid, same weather, opposite answers
+
+Both studies start from the CCC's plan for 2050: the same wind farms, solar panels, nuclear plants, batteries and backup power stations. Both then ask whether it could have met demand in the weather of past years.
+
+I counted the **hours short**: hours when some demand couldn't be met, however little.
+
+```{python}
+#| label: fig-years
+#| fig-cap: "Hours a year when the planned 2050 system can't meet all demand, in the weather of each year from 1985 to 2020. Bars show Grid Sim, from my copy of its model. Diamonds show the three years the CCC published."
+assert (Y0, Y1) == (1985, 2020)
+pub = {int(y): v["hours, CCC"] for y, v in N["checks"]["ccc"].items()}
+assert pub == {1987: 0, 2010: 10, 2012: 0}
+fig = go.Figure()
+fig.add_bar(x=years.year, y=years.hours, name="Grid Sim", marker_color=BLUE, hovertemplate="%{x}: %{y:.0f} hours")
+fig.add_scatter(x=list(pub), y=list(pub.values()), name="CCC, published years", mode="markers",
+                marker=dict(symbol="diamond", size=13, color=AMBER, line=dict(color=INK, width=1.5)), hovertemplate="%{x}: %{y:.0f} hours")
+fig.add_scatter(x=[Y0 - 0.8, Y1 + 0.8], y=[high, high], name=f"Grid Sim's average: {high:.0f}", mode="lines", line=dict(color=INK, width=1.5, dash="dash"), hoverinfo="skip")
+fig.update_yaxes(title="Hours short", range=[-28, 1.05 * worst.max()], tickvals=[0, 200, 400, 600, 800])
+fig.update_xaxes(tick0=1985, dtick=5, range=[1984.2, 2020.8])
+fig.update_layout(height=400, legend=dict(orientation="h", y=-0.14), margin=dict(t=20, l=60, r=10, b=50), hovermode="closest")
+ALT["fig-years"] = (f"Bar chart of hours short in each weather year. Grid Sim's bars range from {worst.min():.0f} hours in {worst.idxmin()} to "
+                    f"{worst.max():.0f} in {worst.idxmax()}, averaging {high:.0f}. The CCC's three published years are at 0, 10 and 0.")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+details("See every year as a table", years.assign(hours=years.hours.map("{:.0f}".format), ccc=years.year.map(lambda y: f"{pub[y]:.0f}" if y in pub else "Not published"))
+        .rename(columns={"year": "Weather year", "hours": "Grid Sim, hours short", "ccc": "CCC, hours short"}))
+```
+
+```{python}
+#| output: asis
+print(f"""In Grid Sim, {N['grid_sim']['winter_percent']:.0f}% of the hours short fall between November and March. That's when people most need heat. But it's a small part of the year's electricity: about {N['grid_sim']['unmet_percent']:.1f}% of demand goes unmet.
+
+**The CCC's 10 hours aren't a mistake.** Its system is sized for 1987, a one-in-20 bad year. It used 2010, a harsher year still, as a stress test.
+
+Those three years aren't typical, though. Grid Sim averages {three['Grid Sim end']:.0f} hours short in them, about twice its {NY}-year average. To compare the studies fairly, I needed the CCC's side for ordinary years too. So I built a stand-in that estimates what the CCC's demand, wind and solar would have been in the other {NY - 3}. **From here on, those years are my estimate, not the CCC's own results.**""")
+```
+
+## What explains the gap: demand first, then Europe
+
+I rebuilt both studies in one simple model, then swapped their assumptions one at a time, to see how much each one adds.
+
+```{python}
+#| label: fig-steps
+#| fig-cap: "What accounts for the gap between the two studies, in hours short a year, 1985 to 2020 weather. Each bar is averaged over every order in which the assumptions can be swapped. For 33 of the 36 years, the CCC's side is an estimate."
+hrs = N["steps_hours"]
+assert abs(sum(hrs.values()) - (high - low)) < 0.5
+lab = {"demand": "How much power<br>people need", "imports": "Help from<br>Europe", "wind": "Wind and<br>solar output", "storage": "How storage<br>is used", "plant": "Power station<br>breakdowns"}
+fig = go.Figure(go.Bar(y=[lab[s] for s in order], x=[hrs[s] for s in order], orientation="h", marker_color=[AMBER] + [BLUE] * 4,
+                       text=[f"{hrs[s]:.0f} ({A[s]:.0f}%)" for s in order], textposition="outside", textfont=dict(color=INK, size=13), cliponaxis=False,
+                       hovertemplate="%{x:.0f} hours a year<extra></extra>"))
+fig.update_yaxes(autorange="reversed", tickfont=dict(color=INK, size=13))
+fig.update_xaxes(range=[0, 1.55 * hrs["demand"]], title="Hours a year (share of the gap)", tickvals=[0, 50, 100, 150])
+fig.update_layout(height=360, margin=dict(t=10, l=120, r=10, b=50), showlegend=False)
+ALT["fig-steps"] = "Horizontal bar chart. " + "; ".join(f"{STEPS[s]}: {hrs[s]:.0f} hours, {A[s]:.0f}%" for s in order) + "."
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| output: asis
+print(f"""**Demand comes first.** Grid Sim takes its yearly total from the CCC's plan, so over a whole year the two use much the same amount of electricity. They differ on *when*. Grid Sim puts far more of it on the coldest days.
+
+**Then help from Europe.** Cables to other countries can carry about {N['imports']['ccc']:.0f} GW. In the CCC's results, all of it can arrive when Britain is short. Grid Sim allows {N['imports']['grid_sim']:.0f} GW, based on official estimates of how much can be relied on. Our neighbours may be cold and still at the same time.
+
+The other three matter less. Even in the same weather, the studies expect different amounts from the same wind farms and solar panels. The CCC's model plans ahead, so its batteries are full when a cold spell arrives, while Grid Sim's can't see what's coming. And Grid Sim allows for more power station breakdowns.
+
+**This isn't only about terrible winters.** Even a mild year has a few cold, still days, and that's when most of its hours short fall. In the 12 mildest years as a group, demand was still the biggest reason ({mild['demand']:.0f}%), with Europe a little closer behind ({mild['imports']:.0f}%). However I built the stand-in, demand came out at {span(versions.demand, '%')} and Europe at {span(versions.imports, '%')}.""")
+```
+
+## Real heat pumps back Grid Sim on cold days, but not on its peak
+
+If the argument is about cold days, there's evidence to turn to. Between 2020 and 2023, a government-funded trial measured heat pumps in hundreds of real homes.
+
+```{python}
+#| output: asis
+print(f"""I took the CCC's own figure for the electricity that heating will use in a year, and spread it across the days the way {N['homes']} trial homes used theirs.""")
+```
+
+```{python}
+#| label: fig-cold
+#| fig-cap: "Extra electricity demand in 2050 on a cold day, compared with a day averaging 18C at the same time of year. The shaded band covers the uncertainty about heating in offices and shops."
+x = cold.index
+fig = go.Figure()
+fig.add_scatter(x=x, y=cold.trial_high, line=dict(width=0), showlegend=False, hoverinfo="skip", mode="lines")
+fig.add_scatter(x=x, y=cold.trial_low, fill="tonexty", fillcolor="rgba(31,42,55,0.16)", line=dict(width=0), showlegend=False, hoverinfo="skip", mode="lines")
+for c, name, line in (("grid_sim", "Grid Sim", dict(color=BLUE, width=3)), ("trial_middle", "Heat pumps in real homes", dict(color=INK, width=3, dash="dash")),
+                      ("ccc", "CCC", dict(color=AMBER, width=4))):
+    fig.add_scatter(x=x, y=cold[c], name=name, mode="lines", line=line, hovertemplate="%{x:.0f}C: %{y:.0f} GW extra")
+fig.update_xaxes(title="Average UK temperature that day", ticksuffix="C", range=[-6, 18], dtick=6, tick0=-6)
+fig.update_yaxes(ticksuffix=" GW", rangemode="tozero", title="Extra demand")
+fig.update_layout(height=430, legend=dict(orientation="h", y=-0.2), margin=dict(t=20, l=70, r=15, b=60))
+z = cold.loc[-5.0]
+ALT["fig-cold"] = (f"Line chart of extra demand as days get colder. At minus 5 degrees, the CCC's line reaches {z.ccc:.0f} gigawatts, "
+                   f"the real homes {z.trial_middle:.0f} and Grid Sim {z.grid_sim:.0f}.")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| output: asis
+c = slope["-5 to 3C"]
+assert abs(c.trial_middle - c.grid_sim) < 0.3 and c.ccc < 0.4 * c.trial_middle
+print(f"""**On how fast demand rises, the real homes side with Grid Sim.** On the coldest days, each extra degree of cold adds about {span([c.trial_middle, c.grid_sim], ' GW', 1)}, both with real heat pumps and in Grid Sim. In the CCC's results it adds {c.ccc:.1f} GW.
+
+That matters a lot. Give the CCC's system this more realistic pattern of heating, change nothing else, and in my model its hours short in the three published years go from an average of {f3.loc['CCC', CC]:.0f} a year to about {span(mid[CC])}.
+
+**On the very highest demand, they don't.** On the coldest day of these 36 years, in January 1987, Grid Sim's demand peaks at {gs_peak:.0f} GW, or {gs_peak_after:.0f} GW after some of it is moved to quieter hours. Following the real heat pumps gives {span(heat_peak, ' GW')}. The CCC's highest that year is {ccc_peak:.0f} GW.
+
+The time of day makes little difference. The trial homes' extra use was spread fairly evenly through cold days, rather than bunched at teatime.""")
+```
+
+## One week in December 2010
+
+```{python}
+#| output: asis
+print(f"""December 2010 was [the UK's coldest December](https://www.netweather.tv/weather-forecasts/news/8607-) since national records began in 1910. Here is what each study says would happen if the week before Christmas came again in 2050.""")
+```
+
+```{python}
+#| label: fig-week
+#| fig-cap: "Demand, and power from wind and solar, in the 2050 system with the weather of 16 to 24 December 2010. Demand is shown after some has been moved to quieter hours. The marks along the bottom show hours short. The CCC's figures are its published results. Grid Sim's are from my copy of its model."
+fig = go.Figure()
+t = week.index
+for col, name, line in (("gs_demand", "Demand, Grid Sim", dict(color=BLUE, width=3)), ("ccc_demand", "Demand, CCC", dict(color=AMBER, width=3)),
+                        ("gs_supply", "Wind and solar, Grid Sim", dict(color=BLUE, width=1.6, dash="dot")), ("ccc_supply", "Wind and solar, CCC", dict(color="#b87a1c", width=1.6, dash="dot"))):
+    fig.add_scatter(x=t, y=week[col], name=name, mode="lines", line=line, hovertemplate="%{x|%-d %b %H:%M}: %{y:.0f} GW")
+for col, y, colour, name in (("gs_unmet", -9, BLUE, "Hours short, Grid Sim"), ("ccc_unmet", -19, "#b87a1c", "Hours short, CCC")):
+    on = week.index[week[col] > 1e-6]
+    fig.add_scatter(x=on, y=[y] * len(on), name=name, mode="markers", marker=dict(symbol="square", size=5, color=colour), hovertemplate="%{x|%-d %b %H:%M}")
+fig.update_yaxes(ticksuffix=" GW", range=[-26, 185], tickvals=[0, 50, 100, 150])
+fig.update_xaxes(tickformat="%-d Dec", dtick=2 * 86400000, tick0="2010-12-16", tickangle=0)
+fig.update_layout(height=480, legend=dict(orientation="h", y=-0.12), margin=dict(t=20, l=65, r=10, b=50), hovermode="closest")
+ALT["fig-week"] = (f"Line chart of nine days. Wind and solar fall from over 100 gigawatts on 16 December to under 20 on 21 December in both studies. Demand in Grid Sim "
+                   f"averages {DAY.gs_demand:.0f} gigawatts on 21 December, against {DAY.ccc_demand:.0f} for the CCC. Grid Sim is short for {gs_short} hours, the CCC for {ccc_short}.")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+#| output: asis
+print(f"""Look at 21 December. The wind has dropped, and the two studies agree almost exactly on what's left: about {DAY.gs_supply:.0f} GW from wind and solar. But Grid Sim's Britain needs {DAY.gs_demand:.0f} GW on average that day, and the CCC's needs {DAY.ccc_demand:.0f} GW.
+
+Over the nine days, Grid Sim is short for {gs_short} of {len(week)} hours. The CCC's results are short for {ccc_short}, all on 20 and 21 December.""")
+assert set(week.index[week.ccc_unmet > 0].day) == {20, 21}
+```
+
+```{python}
+d = week.groupby(week.index.normalize()).agg(gd=("gs_demand", "mean"), cd=("ccc_demand", "mean"), gw=("gs_supply", "mean"), cw=("ccc_supply", "mean"),
+                                             gh=("gs_unmet", lambda v: (v > 1e-6).sum()), ch=("ccc_unmet", lambda v: (v > 0).sum()))
+details("See the week as a table", pd.DataFrame({"December 2010": d.index.day, "Demand, Grid Sim (GW)": d.gd.round().astype(int), "Demand, CCC (GW)": d.cd.round().astype(int),
+        "Wind and solar, Grid Sim (GW)": d.gw.round().astype(int), "Wind and solar, CCC (GW)": d.cw.round().astype(int),
+        "Hours short, Grid Sim": d.gh.astype(int), "Hours short, CCC": d.ch.astype(int)}))
+```
+
+## Looking across the findings
+
+```{python}
+#| label: tbl-summary
+#| tbl-cap: "Where the two studies differ, and what the evidence here says."
+show(pd.DataFrame([
+    ("Demand on a freezing day", f"Rises {c.ccc:.1f} GW a degree", f"Rises {c.grid_sim:.1f} GW a degree", f"Real heat pumps: {c.trial_middle:.1f} GW, close to Grid Sim"),
+    ("Highest demand, 1987 weather", f"{ccc_peak:.0f} GW", f"{gs_peak:.0f} GW, or {gs_peak_after:.0f} after moving some", f"Real heat pumps: {span(heat_peak, ' GW')}, in between"),
+    ("Help from Europe in a shortage", f"{N['imports']['ccc']:.0f} GW", f"{N['imports']['grid_sim']:.0f} GW", "Not tested here"),
+    ("Using storage", "Plans ahead", "Can't see ahead", "Not tested here"),
+], columns=["Question", "CCC", "Grid Sim", "Evidence"]))
+```
+
+## What we still don't know
+
+```{python}
+#| output: asis
+b = N["ccc_backup_twh"]
+print(f"""
+- **Whether the lights would stay on.** Neither study shows that. An hour short means some demand isn't met in a model. In real life, some of it could be avoided by paying large users to switch off, or by building something extra.
+- **How much Europe could send.** This is the second biggest disagreement, and I haven't tested it. It depends on whether our neighbours are cold and still on the same days.
+- **Whether the backup plants would have enough fuel.** Neither my model nor Grid Sim limits it. Grid Sim's backup plants work hard, producing about {N['grid_sim']['backup_twh']:.0f} terawatt hours (TWh) a year, against {span(b.values())} in the CCC's three years. The CCC leaves open whether they would burn hydrogen, or gas with its carbon captured. A limit on fuel could only add hours short.
+- **What homes will be like.** The yearly total for heating is the CCC's, so it already assumes better insulation and new homes. If those come more slowly, Britain would need more. The pattern across the days comes from volunteers' homes with today's insulation, in a trial with one long cold spell. Better-insulated homes might behave differently.
+- **What the weather will be like.** These are past winters, not a forecast. Britain's winters are getting milder on average. But if the Atlantic currents that warm northern Europe collapsed, they could become [far colder](https://www.carbonbrief.org/ocean-current-collapse-could-trigger-profound-cooling-in-northern-europe-even-with-global-warming). Scientists disagree about how soon that could happen.
+""")
+```
+
+## What does this tell us?
+
+It would be easy to read these studies as a row about wind farms. They use the same wind farms. What they disagree about most is **us**: how much electricity we'll want on a freezing day, mostly for heat.
+
+That's good news in one way, because it can be measured. Every winter, more homes with heat pumps go through more cold days. The second question is harder, because it isn't only ours to answer: **when Britain is cold and still, will our neighbours have power to spare?**
+
+## Methods and sources
+
+### The two studies
+
+**The CCC's** results come from its [Seventh Carbon Budget](https://www.theccc.org.uk/publication/the-seventh-carbon-budget/) advice to the government, published in February 2025. It published hour-by-hour results for 2050 in three weather years: 2012 (an average year), 1987 (the one-in-20 year that the system is sized for) and 2010 (the harshest, used as a stress test). The plan is one illustration of how to reach the target, not government policy or law. A [follow-up report](https://www.theccc.org.uk/publication/supplementary-analysis-of-the-seventh-carbon-budget/) in March 2026 tested its costs and the effect of fuel prices. I didn't find any new test of cold or still weather in it.
+
+```{python}
+#| output: asis
+gp, go_ = N["checks"]["grid_sim_published"], N["checks"]["grid_sim_ours"]
+print(f"""**Grid Sim's** results come from the "2050 plan" on [Run the Grid](https://runthegrid.co.uk/), by Richard Lyon, as it stood on 26 December 2026. It covers 1985 to 2024 and averages {gp['surplus']:.0f} hours short. I use 1985 to 2020, where the weather data I need for the CCC's side stops, and run it hour by hour with each year on its own. That gives {high:.0f}.
+
+Lyon has written about [the CCC's plan himself](https://richardlyon.substack.com/p/flying-blind), and argues that it needs far more backup power stations. **His article gives much bigger shortfalls than this page, partly because it tests a harsher case.** [Its main result](https://www.gridsim.co.uk/notebook/ccc-2050-forty-weather-years/) allows no help from Europe and no moving of demand to quieter hours. The website's version, used here, allows both. His question is whether the plan is enough. Mine is why the two studies disagree.""")
+```
+
+### How to read the figures
+
+- **Hours short** counts any hour with some demand unmet, by any amount. It isn't a count of blackouts. It also isn't comparable with the government's three-hour reliability standard, which is worked out differently.
+- **The studies cover the UK**, not only Great Britain.
+- **Demand** leaves out electricity used to make hydrogen from surplus power, in both studies.
+- **Times** are in UTC, which is the same as clock time in winter.
+
+### How the gap is split
+
+I built a small model that runs hour by hour: wind, solar and always-on plants first, then other power stations, then imports, then storage. It has five settings, each of which can be the CCC's or Grid Sim's: demand, imports, wind and solar, storage, and breakdowns. That makes 32 combinations.
+
+How much each one adds depends on the order you change them in, because they work together. So each bar is the average over all 120 possible orders. The CCC's limits, such as the most that cables deliver, are read off its hourly results. Its habit of planning ahead can't be copied exactly, so my nearest match lets storage be filled by power stations with capacity to spare.
+
+### Estimating the CCC's side for other years
+
+For each hour of the day, I fitted the CCC's published demand to temperature, time of year, weekends and holidays, then added back typical misses so that extremes weren't smoothed away. Car charging goes in the hours with most spare wind and solar. Wind uses the University of Reading's record of past weather by region, matched to the CCC's output.
+
+```{python}
+#| output: asis
+k = N["checks"]
+cd = k["cold_days"]["all"]
+gap = max(abs(k["shares_held_out"][s] - k["shares_published"][s]) for s in STEPS)
+wm = [v["by hour"] for v in k["wind_match"].values()]
+print(f"""I tested this by hiding each published year in turn and predicting it from the other two:
+
+- **Demand** on days colder than 3C was right to within {abs(cd['average miss']):.1f} GW on average. On a typical day it was out by {cd["typical size of a day's miss"]:.1f} GW.
+- **Wind** matched the CCC's hour by hour with a correlation of {min(wm):.2f}.
+- **Each reason's share of the gap** came out within about {gap:.0f} percentage point of the published years', over the three together.
+
+**Single years weren't reliable enough to publish,** so I only show groups of years. I set the pass marks before running the tests. The first version passed them, but I improved it twice afterwards, by adding holidays and using wind by region.""")
+```
+
+```{python}
+#| label: tbl-versions
+#| tbl-cap: "The result under different ways of making the estimate. Shares are of the gap between the studies, 1985 to 2020."
+NAMES = {"main": "Main version", "heating": "Some heating can be moved within the day", "uk wind": "One wind series for the whole UK", "all estimated": "Every year estimated",
+         "without 1987": "Fitted without 1987", "without 2010": "Fitted without 2010", "without 2012": "Fitted without 2012"}
+show(pd.DataFrame([{"Version": NAMES[i], "Hours short, CCC side": f"{r['CCC end']:.0f}", "Demand": f"{r.demand:.0f}%", "Europe": f"{r.imports:.0f}%", "Wind and solar": f"{r.wind:.0f}%",
+                    "Storage": f"{r.storage:.0f}%", "Breakdowns": f"{r.plant:.0f}%"} for i, r in versions.iterrows()]))
+```
+
+### The heat pump test
+
+```{python}
+#| output: asis
+print(f"""The [Electrification of Heat trial](https://doi.org/10.5255/UKDA-SN-9210-1) measured heat pumps in volunteers' homes from 2020 to 2023. I left out homes that also used a boiler. I kept the CCC's yearly electricity for heating homes, and assumed that offices and shops use heat pumps as homes do. The CCC doesn't publish a figure for them, so I used a range.
+
+Demand is higher in midwinter than in spring even at the same temperature, for reasons other than cold, such as lighting. The figures allow for that. The range of {span(mid[CC])} hours comes from two ways of doing it. Allowing for offices and shops too, it's {span(seasonal[CC])}.
+
+With Grid Sim's other assumptions, the same swap gives {span(mid[GS])} hours short, against {f3.loc['Grid Sim', GS]:.0f} with its own demand and {f3.loc['CCC', GS]:.0f} with the CCC's. So on this test the evidence sits between the two, and nearer to Grid Sim.""")
+near = mid[GS].astype(float)
+assert (near - f3.loc["CCC", GS]).min() > (f3.loc["Grid Sim", GS] - near).max()
+```
+
+### Checking the figures
+
+```{python}
+#| label: tbl-check
+#| tbl-cap: "My model against each study's published results, in hours short."
+rows = [("Grid Sim, 1985 to 2024 average", f"{gp['surplus']:.2f}", f"{go_['surplus']:.2f}"),
+        ("Grid Sim, if storage can also be filled by power stations", f"{gp['top_up']:.2f}", f"{go_['top_up']:.2f}")]
+rows += [(f"CCC, {y} weather", f"{v['hours, CCC']:.0f}", f"{v['hours, ours']:.0f}") for y, v in k["ccc"].items()]
+show(pd.DataFrame(rows, columns=["Result", "Published", "This page's model"]))
+```
+
+```{python}
+#| output: asis
+v = k["ccc"]["2010"]
+print(f"""My model matches Grid Sim exactly. It only roughly matches the CCC's: in 2010 it finds {v['hours, ours']:.0f} hours short, not {v['hours, CCC']:.0f}, and only {v['hours in both']:.0f} are the same hours. The CCC's model plans ahead and mine doesn't.""")
+```
+
+### Sources and licences
+
+- **Climate Change Committee**, [The Seventh Carbon Budget](https://www.theccc.org.uk/publication/the-seventh-carbon-budget/) and the data published with it and its methodology report. Copyright Climate Change Committee, reproduced under its terms.
+- **Run the Grid and Grid Sim**, by Richard Lyon. Data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It draws on: modified Copernicus Climate Change Service information, 1985 to 2024 (neither the European Commission nor ECMWF is responsible for any use made of it); National Energy SO Open Data; BMRS data © Elexon Limited copyright and database right 2024; heat demand shapes by [Watson, Lomas and Buswell](https://doi.org/10.6084/m9.figshare.13547447.v1); heat pump performance by [Ruhnau, Hirth and Praktiknjo](https://doi.org/10.1038/s41597-019-0199-y); vehicle energy use in the cold by Wu and Zhu (2025); and public sector information under the Open Government Licence v3.0.
+- **University of Reading**, Bloomfield and Brayshaw (2021), [weather, wind and solar series from ERA5](https://doi.org/10.17864/1947.000321), 1950 to 2020, under CC BY 4.0, and [the paper that describes them](https://doi.org/10.5194/essd-14-2749-2022). I combined regions and matched them to the CCC's output.
+- **Energy Systems Catapult**, Electrification of Heat Demonstration Project, UK Data Service [SN 9210](https://doi.org/10.5255/UKDA-SN-9210-1) (daily) and [SN 9209](https://doi.org/10.5255/UKDA-SN-9209-1) (half-hourly). Open Government Licence v3.0.
+- **Department for Energy Security and Net Zero**, [Energy Consumption in the UK 2026](https://www.gov.uk/government/statistics/energy-consumption-in-the-uk-2026), for heating in offices and shops. Open Government Licence v3.0.
+
+### Reproducing this analysis
+
+The code and notebooks are at [github.com/daviddbird/quarto-blog](https://github.com/daviddbird/quarto-blog), in `src/grid_2050`. Its README lists the downloads, two of which are by hand. After those, from the repository root:
+
+```bash
+python -m src.grid_2050.page
+quarto render projects/grid-2050/index.qmd
+```
+
+The first command does the calculations, which takes a few minutes. The second draws the page.
+
+```{python}
+# Descriptions for screen readers, built from the same numbers as the charts
+assert set(ALT) == {"fig-years", "fig-steps", "fig-cold", "fig-week"}
+display(HTML(f"""<style>
+main p a, main li a, main td a {{ text-decoration: underline; }}
+#title-block-header .quarto-category, #title-block-header .quarto-title-meta-heading {{ color: #4a5563; opacity: 1; }}
+details.chart-data {{ margin: 0 0 1.5rem; }}
+details.chart-data summary {{ cursor: pointer; padding: .4rem 0; text-decoration: underline; }}
+details.chart-data[open] table {{ display: block; max-height: 24rem; overflow: auto; }}
+</style>
+<script>
+(function () {{
+  const alt = {json.dumps(ALT)};
+  function describe() {{
+    for (const id in alt) {{
+      const el = document.querySelector("#" + id + " .plotly-graph-div");
+      if (el) {{ el.setAttribute("role", "img"); el.setAttribute("aria-label", alt[id]); }}
+    }}
+  }}
+  describe();
+  window.addEventListener("load", describe);
+}})();
+</script>"""))
+```
