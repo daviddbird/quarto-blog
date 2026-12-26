@@ -15,7 +15,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from src.grid_2050 import gridsim
+from src.grid_2050 import europe, gridsim
 from src.grid_2050 import heating as ht
 from src.grid_2050 import more_years as my
 from src.grid_2050 import staircase as st
@@ -129,6 +129,9 @@ def main():
                gs_peak_1987_after=st.after_flexibility(data[1987], gs)["Grid Sim"].max(), ccc_peak_1987=data[1987]["ccc_demand"].max(),
                imports={"ccc": st.CCC_IMPORTS, "grid_sim": gs.imports},
                ccc_backup_twh={y: x["backup"] for y, x in backup_ccc().items()})
+    out["heating_scaled"] = heating_scaled(data, gs, w, trial)
+    print("Europe...")
+    out["europe"], out["europe_count"] = europe.compare(europe.load(), europe.short_hours(gs))
     print("Checks...")
     out["checks"] = checks(w, pub, data, gs)
     save(years, "page_years")
@@ -136,6 +139,14 @@ def main():
     save(week(data, gs), "page_week")
     (OUT / "page_numbers.json").write_text(json.dumps(plain(out), indent=1))
     print("Saved page_numbers.json")
+
+
+def heating_scaled(data, gs, w, trial):
+    """Hours short, three-year average, with the CCC's other assumptions, if homes need less or more electricity for heating."""
+    def hours(homes, swap):
+        x = my.retime_with_season(data, w, trial, swap_season=swap, homes=homes)[0]
+        return np.mean([hours_short(st.simulate(v, gs, []), 1) for v in x.values()])
+    return {f"{homes:.1f}": [hours(homes, swap) for swap in (False, True)] for homes in (0.9, 1.0, 1.1)}
 
 
 def backup_ccc():

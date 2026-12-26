@@ -3,8 +3,8 @@
 **Question for page 1:** the Climate Change Committee (CCC) says its 2050 power system copes with a 1-in-20 adverse weather year. Grid Sim, the engine
 behind Run the Grid, finds demand unmet for about 312 hours a year with the same fleet. Which assumptions account for the gap?
 
-**Stage, 26 December 2026:** the method is built, independently reviewed and corrected. Since that review, three things have been added and not yet
-reviewed: the shape of demand within the day, the comparison over 36 years, and the time of year in findings 3 and 4. The page is drafted, not yet rendered: `projects/grid-2050/index.qmd`. See "What's next".
+**Stage, 26 December 2026:** the method is built, independently reviewed and corrected. Since that review, four things have been added and not yet
+reviewed: the shape of demand within the day, the comparison over 36 years, the time of year in findings 3 and 4, and the neighbours' weather. The page is drafted, not yet rendered: `projects/grid-2050/index.qmd`. See "What's next".
 
 **In one sentence:** the two studies disagree less about the power stations than about how much electricity Britain needs on a freezing evening, and how
 much help it can get from Europe.
@@ -105,7 +105,23 @@ peak isn't tested.
 **Corrected on 26 December 2026,** as in finding 3. The first version gave 52, 58 and 74 hours, and 503, 499 and 500. The conclusion is the same, but the first
 version moved one peak to 08:00 and this doesn't. Use section 5 of the notebook, not sections 2 to 4.
 
-### 5. What moves Grid Sim's own answer
+### 5. The neighbours are often cold and still too
+In Grid Sim's hours short, 1985-2020, against a normal winter (November to March). Cold and still: coldest quarter and least windy quarter of that country's own winters.
+
+| | Cold and still, normal winter | Cold and still, Britain short |
+| --- | --- | --- |
+| Netherlands, Belgium, Germany | 10% | 43 to 47% |
+| Denmark | 11% | 31% |
+| Norway, Ireland, France | 8 to 10% | 25 to 27% |
+
+- **Weather only.** It doesn't show how much power they'd have to spare, so it doesn't say whether 28 or 17 GW is right.
+- **The CCC's model simulates European power systems in the same weather** (methodology report, chapter 10), so its imports already allow for this. Say so on the page.
+- The pattern holds with onshore wind only, and with cold and still set at a tenth or a third.
+
+**If homes need less or more electricity for heating** than the CCC expects, with real heat pumps' pattern and its other assumptions: 10% less gives 32 to 36 hours short,
+as expected 69 to 75, 10% more 124 to 139.
+
+### 6. What moves Grid Sim's own answer
 One change at a time, 40-year average, from 312.4 hours: cables deliver everything 156.6; all plant always available 201.9; no cables 752.5; no flexible
 demand 442.6; storage topped up 265.0; cables, plant and storage all near the CCC's 95.3. Full table: `gridsim.one_change()`.
 
@@ -133,7 +149,7 @@ demand 442.6; storage topped up 265.0; cables, plant and storage all near the CC
 Done in a fresh chat on commit 7c6ee26. All main results reproduced. Fixed since: the CCC's flexible heating is now its published schedule, not an assumed
 rule (this was the main error); the CCC check compares which hours, not just how many; the one-change table is calculated in code; shares have a range; offices
 and shops are treated like homes and their range has a source; the 1987 clock; one method for the temperature response. The CCC dataset figures, which the
-review couldn't check, are now read from its file. The within-day test, the 36-year comparison and the time of year in findings 3 and 4 came after this review.
+review couldn't check, are now read from its file. The within-day test, the 36-year comparison, the time of year in findings 3 and 4, and the neighbours' weather came after this review.
 **A second review is needed on the finished page, before merging.**
 
 ## Conditions on the Reading weather data (dataset 321)
@@ -201,6 +217,7 @@ Data goes to `data/raw/grid_2050/` and `data/interim/grid_2050/`, both ignored b
 | `heating.py` | `heating` | Cold-weather demand against measured heat pumps |
 | `within_day.py` | `within-day` | When in the day the heat pumps use it |
 | `more_years.py` | `more-years` | Tests of the estimate of the CCC's side in years it didn't publish |
+| `europe.py` | none | The neighbours' weather when Grid Sim's Britain is short |
 | `page.py` | none | Works out every figure on the page and saves it for `index.qmd` to read |
 | `more_years.py` | `36-years` | The comparison over 1985-2020, and finding 3 allowing for time of year |
 

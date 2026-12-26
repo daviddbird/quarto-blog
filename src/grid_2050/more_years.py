@@ -419,26 +419,31 @@ def calendar(w):
     return pd.concat([days(y, frame(y, w), w) for y in YEARS])[["season"] + OFF]
 
 
-def responses(data, w, trial, services=ht.SERVICES_TWH["middle"]):
-    """What cold and time of year each add to demand, GW: {"ccc" or "trial": (cold, season)}, as functions."""
+def responses(data, w, trial, services=ht.SERVICES_TWH["middle"], homes=1.0):
+    """What cold and time of year each add to demand, GW: {"ccc" or "trial": (cold, season)}, as functions.
+
+    homes scales the CCC's electricity for heating homes.
+    """
     q = st.daily(data, w["temp_recorded"])
     q = q[~q.index.duplicated()].join(calendar(w), how="inner")
     ccc_cold, ccc_season, _ = split_fit(q["temperature"], q["season"], q["ccc_demand"], q[OFF].values)
     home_cold, home_season, warm = split_fit(trial["temperature"], day_season(trial["day"]), trial["electricity"])
     y2012 = w["temp_recorded"]["2012"].resample("D").mean()
     used = home_cold(y2012.values) + home_season(day_season(y2012.index)) + warm
-    gw = (ht.homes_twh() + services) * 1e9 / used.sum() / 24 / 1e6 * ht.losses()        # GW for each kWh a day per home
+    gw = (homes * ht.homes_twh() + services) * 1e9 / used.sum() / 24 / 1e6 * ht.losses()        # GW for each kWh a day per home
     return {"ccc": (ccc_cold, ccc_season), "trial": (lambda t: gw * home_cold(t), lambda s: gw * home_season(s))}
 
 
-def retime_with_season(data, w, trial, services=ht.SERVICES_TWH["middle"], swap_season=False):
+def retime_with_season(data, w, trial, services=ht.SERVICES_TWH["middle"], swap_season=False, homes=1.0):
     """heating.retime(), but with cold weather and time of year told apart in both the CCC's demand and the trial.
 
     By default only the response to cold is swapped and the CCC's own seasonal pattern stays. With swap_season, the
     trial's seasonal pattern replaces the CCC's too. That is too much, because some of the CCC's isn't heating (lighting,
     for example), so the two versions sit either side of the right answer for the season.
+
+    homes=0.9 is a Britain whose homes need 10% less electricity for heating than the CCC expects, with all else the same.
     """
-    r = responses(data, w, trial, services)
+    r = responses(data, w, trial, services, homes)
     (ccc_cold, ccc_season), (cold, season) = r["ccc"], r["trial"]
     daily, out = w["temp_recorded"].resample("D").mean(), {}
     for y, x in data.items():
@@ -449,6 +454,7 @@ def retime_with_season(data, w, trial, services=ht.SERVICES_TWH["middle"], swap_
             new = new - ccc_season(s) + season(s)
         out[y] = x.assign(ccc_demand=new)
     level = (data[2012]["ccc_demand"].sum() - out[2012]["ccc_demand"].sum()) / len(out[2012])
+    level += (homes - 1) * ht.homes_twh() * ht.losses() * 1000 / len(out[2012])         # GW: the year's total moves too
     slope = {"3 to 12C": (cold([3.0])[0] - cold([12.0])[0]) / 9, "-5 to 3C": (cold([-5.0])[0] - cold([3.0])[0]) / 8}
     return {y: x.assign(ccc_demand=x["ccc_demand"] + level) for y, x in out.items()}, slope
 

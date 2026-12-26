@@ -80,6 +80,10 @@ assert heat_peak.max() < gs_peak_after < gs_peak and heat_peak.min() > ccc_peak
 
 DAY = week.loc["2010-12-21"].mean()
 gs_short, ccc_short = int((week.gs_unmet > 1e-6).sum()), int((week.ccc_unmet > 0).sum())
+EU = pd.DataFrame(N["europe"]).T
+NB = EU.drop("UK").sort_values("cold and still, short", ascending=False)
+near = ["Netherlands", "Belgium", "Germany"]
+assert list(NB.index[:3]) == near and NB["cold and still, short"].min() > 2 * NB["cold and still, winter"].max()
 assert len(week) == 216 and ccc_short == 10 and abs(DAY.gs_supply - DAY.ccc_supply) < 1.5
 ```
 
@@ -103,6 +107,7 @@ print(f"""
 - **Same power stations, opposite answers.** Across {NY} years of real weather, Grid Sim's version of 2050 falls short for about {high:.0f} hours a year. With the CCC's assumptions instead, it's about {low:.0f}. That second figure is mostly my estimate, because the CCC published only three weather years.
 - **The biggest disagreement is about people, not power stations.** How much electricity we'll need, and when, explains {A['demand']:.0f}% of the gap. Help from Europe explains another {A['imports']:.0f}%.
 - **Real heat pumps back Grid Sim on one point, but not another.** In trial homes, demand rose with the cold about as fast as Grid Sim assumes, and much faster than in the CCC's results. But they don't support Grid Sim's very high peak.
+- **Our nearest neighbours are often cold and still when we are.** That was true of the Netherlands, Belgium and Germany for nearly half of Grid Sim's hours short, against about a tenth of a normal winter.
 - **A single week shows it.** In the weather of 21 December 2010, both studies have about {DAY.gs_supply:.0f} gigawatts (GW) of wind and solar power. Grid Sim needs about {DAY.gs_demand - DAY.ccc_demand:.0f} GW more electricity.
 """)
 ```
@@ -170,7 +175,7 @@ fig.show(config={"displayModeBar": False})
 #| output: asis
 print(f"""**Demand comes first.** Grid Sim takes its yearly total from the CCC's plan, so over a whole year the two use much the same amount of electricity. They differ on *when*. Grid Sim puts far more of it on the coldest days.
 
-**Then help from Europe.** Cables to other countries can carry about {N['imports']['ccc']:.0f} GW. In the CCC's results, all of it can arrive when Britain is short. Grid Sim allows {N['imports']['grid_sim']:.0f} GW, based on official estimates of how much can be relied on. Our neighbours may be cold and still at the same time.
+**Then help from Europe.** Cables to other countries can carry about {N['imports']['ccc']:.0f} GW. In the CCC's results, all of it can arrive when Britain is short. Its model works out what Europe could send, using the same weather. Grid Sim allows a flat {N['imports']['grid_sim']:.0f} GW, based on official estimates of how much can be relied on.
 
 The other three matter less. Even in the same weather, the studies expect different amounts from the same wind farms and solar panels. The CCC's model plans ahead, so its batteries are full when a cold spell arrives, while Grid Sim's can't see what's coming. And Grid Sim allows for more power station breakdowns.
 
@@ -208,14 +213,55 @@ fig.show(config={"displayModeBar": False})
 ```{python}
 #| output: asis
 c = slope["-5 to 3C"]
+HS = N["heating_scaled"]
+assert span(HS["1.0"]) == span(mid[CC])                      # the same test, unscaled
 assert abs(c.trial_middle - c.grid_sim) < 0.3 and c.ccc < 0.4 * c.trial_middle
 print(f"""**On how fast demand rises, the real homes side with Grid Sim.** On the coldest days, each extra degree of cold adds about {span([c.trial_middle, c.grid_sim], ' GW', 1)}, both with real heat pumps and in Grid Sim. In the CCC's results it adds {c.ccc:.1f} GW.
 
-That matters a lot. Give the CCC's system this more realistic pattern of heating, change nothing else, and in my model its hours short in the three published years go from an average of {f3.loc['CCC', CC]:.0f} a year to about {span(mid[CC])}.
+That matters a lot. Give the CCC's system this more realistic pattern of heating, change nothing else, and in my model its hours short in the three published years go from an average of {f3.loc['CCC', CC]:.0f} a year to about {span(mid[CC])}. The amount of heating matters too. If homes needed 10% less electricity for heating than the CCC expects, that would fall to {span(HS['0.9'])}. If they needed 10% more, it would rise to {span(HS['1.1'])}.
 
 **On the very highest demand, they don't.** On the coldest day of these 36 years, in January 1987, Grid Sim's demand peaks at {gs_peak:.0f} GW, or {gs_peak_after:.0f} GW after some of it is moved to quieter hours. Following the real heat pumps gives {span(heat_peak, ' GW')}. The CCC's highest that year is {ccc_peak:.0f} GW.
 
 The time of day makes little difference. The trial homes' extra use was spread fairly evenly through cold days, rather than bunched at teatime.""")
+```
+
+## When Britain is short, its nearest neighbours are often cold and still too
+
+Britain has cables to several other countries, with more being built. How much they could send in a crisis is the second biggest disagreement.
+
+I can't test that directly. But I can look at the weather. For each hour when Grid Sim's Britain is short, I checked whether each neighbour was **cold and still**: in the coldest quarter of its own winter hours, and the least windy quarter.
+
+```{python}
+#| label: fig-europe
+#| fig-cap: "How often each country was both cold and still, compared with its own normal winter: in all hours from November to March, and in the hours when Grid Sim's 2050 Britain is short of power. Weather of 1985 to 2020."
+fig = go.Figure()
+for col, name, colour in (("cold and still, winter", "Normal winter", LIGHT_BLUE), ("cold and still, short", "When Britain is short", AMBER)):
+    fig.add_bar(y=NB.index, x=NB[col], name=name, orientation="h", marker_color=colour, text=NB[col].map("{:.0f}%".format), textposition="outside",
+                textfont=dict(color=INK, size=12), cliponaxis=False, hovertemplate="%{y}: %{x:.0f}% of hours")
+fig.update_yaxes(autorange="reversed", tickfont=dict(color=INK, size=13))
+fig.update_xaxes(ticksuffix="%", range=[0, 1.14 * NB["cold and still, short"].max()], title="Share of hours")
+fig.update_layout(height=470, bargap=0.28, bargroupgap=0.06, legend=dict(orientation="h", y=-0.17, traceorder="normal"), margin=dict(t=10, l=95, r=15, b=55))
+ALT["fig-europe"] = ("Bar chart of how often each country was cold and still, in a normal winter and when Grid Sim's Britain is short. "
+                     + "; ".join(f"{i}: {v['cold and still, winter']:.0f}% and {v['cold and still, short']:.0f}%" for i, v in NB.iterrows()) + ".")
+fig.show(config={"displayModeBar": False})
+```
+
+```{python}
+details("See wind and temperature as a table", pd.DataFrame({"Country": EU.index,
+        "Wind output, normal winter": EU["wind, winter"].map("{:.0f}%".format), "Wind output, when Britain is short": EU["wind, short"].map("{:.0f}%".format),
+        "Temperature, normal winter": EU["temperature, winter"].map("{:.1f}C".format), "Temperature, when Britain is short": EU["temperature, short"].map("{:.1f}C".format)}))
+```
+
+```{python}
+#| output: asis
+ec = N["europe_count"]
+v = NB["cold and still, short"]
+print(f"""**The nearest neighbours tend to share our bad weather.** The Netherlands, Belgium and Germany were cold and still for {span(v[near], '%')} of these hours. In Dutch and Belgian wind farms, output was {span(EU.loc[near[:2], 'wind, short'], '%')} of the maximum, against {span(EU.loc[near[:2], 'wind, winter'], '%')} in a normal winter.
+
+**Norway, Ireland and France do so less often,** at {span(v[['Norway', 'Ireland', 'France']], '%')}. Still, some neighbour usually was: in only {ec['none, short']:.0f}% of these hours was none of the seven cold and still, against {ec['none, winter']:.0f}% of a normal winter. In {ec['four or more, short']:.0f}%, four or more were.
+
+This is a reason for caution about help from Europe, but it doesn't show which study is right. It only covers the weather. France has nuclear power and Norway has hydro, which don't depend on the wind. And the CCC's model already allows for the weather across Europe, and still finds enough power to fill the cables on its hardest days.""")
+assert v[["Norway", "Ireland", "France"]].max() < 30 and list(NB.index[3:4]) == ["Denmark"]
 ```
 
 ## One week in December 2010
@@ -268,7 +314,7 @@ details("See the week as a table", pd.DataFrame({"December 2010": d.index.day, "
 show(pd.DataFrame([
     ("Demand on a freezing day", f"Rises {c.ccc:.1f} GW a degree", f"Rises {c.grid_sim:.1f} GW a degree", f"Real heat pumps: {c.trial_middle:.1f} GW, close to Grid Sim"),
     ("Highest demand, 1987 weather", f"{ccc_peak:.0f} GW", f"{gs_peak:.0f} GW, or {gs_peak_after:.0f} after moving some", f"Real heat pumps: {span(heat_peak, ' GW')}, in between"),
-    ("Help from Europe in a shortage", f"{N['imports']['ccc']:.0f} GW", f"{N['imports']['grid_sim']:.0f} GW", "Not tested here"),
+    ("Help from Europe in a shortage", f"{N['imports']['ccc']:.0f} GW", f"{N['imports']['grid_sim']:.0f} GW", "Nearest neighbours are often cold and still too, but that doesn't settle it"),
     ("Using storage", "Plans ahead", "Can't see ahead", "Not tested here"),
 ], columns=["Question", "CCC", "Grid Sim", "Evidence"]))
 ```
@@ -280,7 +326,7 @@ show(pd.DataFrame([
 b = N["ccc_backup_twh"]
 print(f"""
 - **Whether the lights would stay on.** Neither study shows that. An hour short means some demand isn't met in a model. In real life, some of it could be avoided by paying large users to switch off, or by building something extra.
-- **How much Europe could send.** This is the second biggest disagreement, and I haven't tested it. It depends on whether our neighbours are cold and still on the same days.
+- **How much Europe could send.** Our neighbours' weather is only part of it. The rest depends on what they build, how much they need themselves, and who else is asking.
 - **Whether the backup plants would have enough fuel.** Neither my model nor Grid Sim limits it. Grid Sim's backup plants work hard, producing about {N['grid_sim']['backup_twh']:.0f} terawatt hours (TWh) a year, against {span(b.values())} in the CCC's three years. The CCC leaves open whether they would burn hydrogen, or gas with its carbon captured. A limit on fuel could only add hours short.
 - **What homes will be like.** The yearly total for heating is the CCC's, so it already assumes better insulation and new homes. If those come more slowly, Britain would need more. The pattern across the days comes from volunteers' homes with today's insulation, in a trial with one long cold spell. Better-insulated homes might behave differently.
 - **What the weather will be like.** These are past winters, not a forecast. Britain's winters are getting milder on average. But if the Atlantic currents that warm northern Europe collapsed, they could become [far colder](https://www.carbonbrief.org/ocean-current-collapse-could-trigger-profound-cooling-in-northern-europe-even-with-global-warming). Scientists disagree about how soon that could happen.
@@ -297,7 +343,7 @@ That's good news in one way, because it can be measured. Every winter, more home
 
 ### The two studies
 
-**The CCC's** results come from its [Seventh Carbon Budget](https://www.theccc.org.uk/publication/the-seventh-carbon-budget/) advice to the government, published in February 2025. It published hour-by-hour results for 2050 in three weather years: 2012 (an average year), 1987 (the one-in-20 year that the system is sized for) and 2010 (the harshest, used as a stress test). The plan is one illustration of how to reach the target, not government policy or law. A [follow-up report](https://www.theccc.org.uk/publication/supplementary-analysis-of-the-seventh-carbon-budget/) in March 2026 tested its costs and the effect of fuel prices. I didn't find any new test of cold or still weather in it.
+**The CCC's** results come from its [Seventh Carbon Budget](https://www.theccc.org.uk/publication/the-seventh-carbon-budget/) advice to the government, published in February 2025. It published hour-by-hour results for 2050 in three weather years: 2012 (an average year), 1987 (the one-in-20 year that the system is sized for) and 2010 (the harshest, used as a stress test). Its model covers the UK and the European power systems it connects to, in the same weather ([methodology report](https://www.theccc.org.uk/wp-content/uploads/2025/05/Methodology-report-CCC-carbon-budgets-advice-2025.pdf), chapter 10). The plan is one illustration of how to reach the target, not government policy or law. A [follow-up report](https://www.theccc.org.uk/publication/supplementary-analysis-of-the-seventh-carbon-budget/) in March 2026 tested its costs and the effect of fuel prices. I didn't find any new test of cold or still weather in it.
 
 ```{python}
 #| output: asis
@@ -361,6 +407,12 @@ near = mid[GS].astype(float)
 assert (near - f3.loc["CCC", GS]).min() > (f3.loc["Grid Sim", GS] - near).max()
 ```
 
+### The neighbours' weather
+
+Wind output and temperature come from the same University of Reading record, by country. Wind is for present and proposed wind farms, with onshore and offshore counted equally. Ireland has onshore only. Each country is compared with its own winters, so "cold" in Norway is colder than "cold" in France.
+
+If cold and stillness were unrelated, a country would be both for about 6% of winter hours. In fact it's about a tenth, because they tend to come together. Using onshore wind only, or a stricter or looser definition of cold and still, changes the percentages but not the pattern.
+
 ### Checking the figures
 
 ```{python}
@@ -399,7 +451,7 @@ The first command does the calculations, which takes a few minutes. The second d
 
 ```{python}
 # Descriptions for screen readers, built from the same numbers as the charts
-assert set(ALT) == {"fig-years", "fig-steps", "fig-cold", "fig-week"}
+assert set(ALT) == {"fig-years", "fig-steps", "fig-cold", "fig-europe", "fig-week"}
 display(HTML(f"""<style>
 main p a, main li a, main td a {{ text-decoration: underline; }}
 #title-block-header .quarto-category, #title-block-header .quarto-title-meta-heading {{ color: #4a5563; opacity: 1; }}
