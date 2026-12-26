@@ -3,7 +3,7 @@
 **Question for page 1:** starting from the Climate Change Committee's (CCC) 2050 fleet, which assumptions turn
 "resilient" into Grid Sim's "312 hours a year with some demand unmet", and how many hours does each add?
 
-**Stage:** week 1. The weather data and the CCC's hourly results have been checked. No model code yet.
+**Stage:** ready for week 2. The data, the CCC's hourly results and Grid Sim's settings have been checked. No model code yet.
 
 ## Weather data
 Bloomfield and Brayshaw (2021), University of Reading, [dataset 321](https://doi.org/10.17864/1947.000321).
@@ -38,7 +38,7 @@ The open conditions below still apply.
 | 2 | UK solar has to be built from the 12 regions | **Open** | Installed solar by region, then a check against published UK output |
 | 3 | Long still spells are captured well | **Passed for 2018-2020** | Limits: under three years, and the longest deep lull was understated. State both on the page |
 | 4 | The record stops in 2020 | **Settled** | Validation uses 2020 or earlier. State on the page that it matches 36 of Grid Sim's 40 years |
-| 5 | The national series is for the UK, but Northern Ireland has a separate grid | **Half settled** | The CCC's figures cover the whole UK. Still to find: the area Grid Sim covers |
+| 5 | The national series is for the UK, but Northern Ireland has a separate grid | **Settled** | Use the UK throughout. The CCC's figures cover the UK, and Grid Sim's published 2050 scenario uses them unadjusted |
 
 Condition 1 could change the answer, so settle it before running the staircase.
 
@@ -58,11 +58,11 @@ From `wind_check.py` and `notebooks/grid-2050-wind-check.ipynb`. No pass mark wa
 From `ccc.py` and `notebooks/grid-2050-ccc.ipynb`. The CCC published hourly results for 2012 (average), 1987 (1-in-20, used
 to size the fleet) and 2010 (the most adverse year).
 - **Shortfalls with the 2050 fleet:** none in 2012 or 1987. In 2010, 10 hours on 20 and 21 December, 89.5 GWh in total and 14.9 GW at
-  worst. So weather years alone are unlikely to explain Grid Sim's 312 hours a year. To be tested.
+  worst.
 - **Imports are assumed close to fully available when it matters:** 27.7 to 28.2 GW in all 10 hours, against 27.9 GW of capacity.
 - **Backup** peaks at 36.0 GW of 38.3 GW. **Electrolysis** is almost off in the hardest 100 hours of each year (under 2 GW).
-- **Demand** is 767 to 775 TWh before electrolysis, with a peak of 131 to 138 GW. That is close to the 767 TWh in the simulator, so the
-  plan's comparison with 692 TWh should be dropped. The two CCC figures probably differ by network losses: not confirmed.
+- **Demand** is 767 to 775 TWh before electrolysis, with a peak of 131 to 138 GW. The yearly total is close to the simulator's 767 TWh, which
+  includes network losses, so drop the plan's comparison with 692 TWh. **The shape is very different: see the next section.**
 - **Wind level:** offshore is 90% to 94% of the Reading series and onshore 120% to 127%. The CCC's wind is probably shown after curtailment.
 - **Calm hours:** the CCC's calmest hours are windier than the Reading series. It matters less than it sounds: in the CCC's 100
   hardest hours of each year the two are within 3 GW on average. A possible minor step in the staircase.
@@ -70,6 +70,49 @@ to size the fleet) and 2010 (the most adverse year).
 - **Clock:** the hours fit Central European clock time, and leap years drop 31 December. The workbook doesn't say so.
 
 **An extra check for the model:** given the CCC's own demand, wind and settings, it should reproduce the CCC's 0, 0 and 10 hours.
+
+## What Grid Sim assumes, 26 December 2026
+Read from Run the Grid (https://runthegrid.co.uk, engine 0.2.0, commit af7729fd7671), which runs Grid Sim in the browser and carries its full
+settings. Its data is CC BY 4.0 and its code MIT or Apache-2.0. The "2050 plan" preset reproduces the published figures: 312.4 hours a year, 265.0 and
+547.9 under the other two storage rules. The scenario file it names (`ccc-cb7-bp-2050-40y-heated-central.toml`) isn't in the public repository.
+
+**Same weather, different verdicts.** Hours with demand unmet:
+
+| Weather year | CCC | Grid Sim |
+| --- | --- | --- |
+| 1987 | 0 | 919.5 |
+| 2010 | 10 | 773 |
+| 2012 | 0 | 401.5 |
+
+1987 and 2010 are also Grid Sim's two worst years of 1985-2024. So the choice of weather years doesn't explain the gap.
+
+**Settings side by side**
+
+| Assumption | CCC, from its hourly results | Grid Sim |
+| --- | --- | --- |
+| Highest demand, same three years | 131 to 138 GW, partly smoothed by flexible car charging | 192 to 231 GW before flexible demand, 160 to 198 GW after |
+| Coldest days of January 1987, daily average | 120 GW | 158 GW |
+| Imports in a shortage | about 28 GW, all of it | 17.2 GW (61.59%), and none at any other time |
+| Low-carbon backup, highest output | 36.0 GW | 34.6 GW |
+| Nuclear, highest output | not shown alone: 11.7 GW with biomass | 8.3 GW, plus 1.1 GW of biomass with carbon capture |
+| Storage | a least-cost model: how far ahead it sees is still to check | charges on surplus, no foresight |
+
+**One change at a time in Grid Sim** (hours a year, average of 40 years; base 312.4)
+
+| Change | Hours |
+| --- | --- |
+| Cables deliver all 28 GW in a shortage | 156.7 |
+| No cables | 752.5 |
+| All plant always available | 201.9 |
+| Demand 10% lower in every hour | 138.5 |
+| Nuclear and biomass with carbon capture at 95% | 273.6 |
+| Backup at 94% | 287.6 |
+| Top-up storage rule | 264.9 |
+| No flexible demand | 442.6 |
+| Cables at 100%, nuclear and other firm plant at 95%, backup at 94%, top-up storage, together | 94.8 |
+
+With all those supply settings together, 2010 still has 233.5 hours short against the CCC's 10. The largest remaining difference found so far is how
+sharply demand rises in cold weather. Not yet tested directly: that needs the CCC's demand run through the same model.
 
 ## Files
 - `fetch.py` downloads the zip (1.8 GB) and writes the UK series to `data/interim/grid_2050/`.
