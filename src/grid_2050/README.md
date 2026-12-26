@@ -3,7 +3,7 @@
 **Question for page 1:** starting from the Climate Change Committee's (CCC) 2050 fleet, which assumptions turn
 "resilient" into Grid Sim's "312 hours a year with some demand unmet", and how many hours does each add?
 
-**Stage:** week 1. The weather data has been checked and accepted. Next: the CCC workbook. No model code yet.
+**Stage:** week 1. The weather data and the CCC's hourly results have been checked. No model code yet.
 
 ## Weather data
 Bloomfield and Brayshaw (2021), University of Reading, [dataset 321](https://doi.org/10.17864/1947.000321).
@@ -34,11 +34,11 @@ The open conditions below still apply.
 
 | # | Condition | Status | What settles it |
 | --- | --- | --- | --- |
-| 1 | Average wind output is set to the right level | **Open** | Too high against official figures for 2010-2019 (see below). Choose the correction for today's grid, and get the CCC's 2050 capacity factors from its workbook. Show the effect on the page |
+| 1 | Average wind output is set to the right level | **2050 mostly settled, today open** | 2050: for the same weather the CCC's total wind is 2% to 5% below the Reading series (see below). Today: choose between the two estimates below, and show the effect |
 | 2 | UK solar has to be built from the 12 regions | **Open** | Installed solar by region, then a check against published UK output |
 | 3 | Long still spells are captured well | **Passed for 2018-2020** | Limits: under three years, and the longest deep lull was understated. State both on the page |
 | 4 | The record stops in 2020 | **Settled** | Validation uses 2020 or earlier. State on the page that it matches 36 of Grid Sim's 40 years |
-| 5 | The national series is for the UK, but Northern Ireland has a separate grid | **Open** | The area covered by the CCC and Grid Sim figures. Region UKN can be left out if needed |
+| 5 | The national series is for the UK, but Northern Ireland has a separate grid | **Half settled** | The CCC's figures cover the whole UK. Still to find: the area Grid Sim covers |
 
 Condition 1 could change the answer, so settle it before running the staircase.
 
@@ -54,8 +54,26 @@ From `wind_check.py` and `notebooks/grid-2050-wind-check.ipynb`. No pass mark wa
 - **Shape of the correction:** comparing like-ranked hours, the ratio is fairly even (0.92 to 1.01) except in the stillest
   1% of hours (0.83). One multiplier may be good enough. Test how much the choice changes the hours of shortfall.
 
+## What the CCC's own model shows, 26 December 2026
+From `ccc.py` and `notebooks/grid-2050-ccc.ipynb`. The CCC published hourly results for 2012 (average), 1987 (1-in-20, used
+to size the fleet) and 2010 (the most adverse year).
+- **Shortfalls with the 2050 fleet:** none in 2012 or 1987. In 2010, 10 hours on 20 and 21 December, 89.5 GWh in total and 14.9 GW at
+  worst. So weather years alone are unlikely to explain Grid Sim's 312 hours a year. To be tested.
+- **Imports are assumed close to fully available when it matters:** 27.7 to 28.2 GW in all 10 hours, against 27.9 GW of capacity.
+- **Backup** peaks at 36.0 GW of 38.3 GW. **Electrolysis** is almost off in the hardest 100 hours of each year (under 2 GW).
+- **Demand** is 767 to 775 TWh before electrolysis, with a peak of 131 to 138 GW. That is close to the 767 TWh in the simulator, so the
+  plan's comparison with 692 TWh should be dropped. The two CCC figures probably differ by network losses: not confirmed.
+- **Wind level:** offshore is 90% to 94% of the Reading series and onshore 120% to 127%. The CCC's wind is probably shown after curtailment.
+- **Calm hours:** the CCC's calmest hours are windier than the Reading series. It matters less than it sounds: in the CCC's 100
+  hardest hours of each year the two are within 3 GW on average. A possible minor step in the staircase.
+- **Same weather:** 1987 and 2010 are the two least windy years of 1985-2020 in the Reading series too.
+- **Clock:** the hours fit Central European clock time, and leap years drop 31 December. The workbook doesn't say so.
+
+**An extra check for the model:** given the CCC's own demand, wind and settings, it should reproduce the CCC's 0, 0 and 10 hours.
+
 ## Files
 - `fetch.py` downloads the zip (1.8 GB) and writes the UK series to `data/interim/grid_2050/`.
 - `notebooks/grid-2050-explore.ipynb` checks columns, row counts, gaps, ranges and labels.
 - `wind_check.py` and `notebooks/grid-2050-wind-check.ipynb` compare modelled wind with recorded output. They need the
   forecast-errors data.
+- `ccc.py` and `notebooks/grid-2050-ccc.ipynb` fetch and check the CCC's capacity figures and hourly results.
