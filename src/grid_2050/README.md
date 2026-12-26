@@ -3,7 +3,7 @@
 **Question for page 1:** starting from the Climate Change Committee's (CCC) 2050 fleet, which assumptions turn
 "resilient" into Grid Sim's "312 hours a year with some demand unmet", and how many hours does each add?
 
-**Stage:** week 2. The model reproduces Grid Sim exactly and the CCC closely, and the first staircase is built.
+**Stage:** week 2. The first staircase is built, and cold-weather demand has been tested against measured heat pumps.
 
 ## Weather data
 Bloomfield and Brayshaw (2021), University of Reading, [dataset 321](https://doi.org/10.17864/1947.000321).
@@ -136,6 +136,30 @@ assumptions and 693 with Grid Sim's:
 - **Limits:** three weather years, two of them the worst in Grid Sim's record, so the shares may differ in ordinary years. The model doesn't say whose
   demand is more realistic. That is the next question.
 
+## Whose cold days are more believable? 26 December 2026
+From `heating.py` and `notebooks/grid-2050-heating.ipynb`. Measured heat pumps: Electrification of Heat trial, daily data 2020-2023, UK Data
+Service SN 9210, Open Government Licence. 585 homes used, 151 left out because they also have a boiler.
+- **Real heat pumps:** about 82 watts more per home for each degree colder, and the same in the coldest weather (-15 to 3C) as in mild (3 to 12C).
+  Heat per unit of electricity falls from about 3.1 at 9C to 2.1 at -5C.
+- **The test:** keep the CCC's own yearly electricity for heating homes (140 TWh in 2050) and spread it across the days as the trial homes did.
+  Demand then rises by 2.9 to 4.1 GW for each degree colder (3 to 12C). The CCC has 2.1 and Grid Sim 3.6. The range is for heating in offices and
+  shops, which the CCC doesn't publish separately: 0, 20 or 40 TWh.
+- **So on day-to-day response, the evidence is nearer Grid Sim.** The CCC's demand levels off below 3C, to 1.3 GW a degree. Averaging temperature
+  over five days raises its response a little, but it stays at about half of Grid Sim's.
+- **It doesn't support Grid Sim's peak.** The test gives 157 to 177 GW for 1987, against 231 GW before flexible demand (198 after). But the test
+  keeps the CCC's shape within each day, so it understates the evening peak.
+
+Hours short, average of 1987, 2010 and 2012:
+
+| Demand | CCC's other assumptions | Grid Sim's other assumptions |
+| --- | --- | --- |
+| CCC | 1 | 195 |
+| CCC's heating, spread like the trial homes | 38 (22 to 87) | 477 (363 to 594) |
+| Grid Sim | 159 | 693 |
+
+**Limits:** volunteers' homes, one long cold spell, today's insulation. Shape within the day not tested. Offices and shops assumed to behave like homes.
+**To do:** find a source for heating in offices and shops; test the shape within the day with the trial's 30-minute data (SN 9209).
+
 ## Files
 - `fetch.py` downloads the zip (1.8 GB) and writes the UK series to `data/interim/grid_2050/`.
 - `notebooks/grid-2050-explore.ipynb` checks columns, row counts, gaps, ranges and labels.
@@ -144,3 +168,4 @@ assumptions and 693 with Grid Sim's:
 - `ccc.py` and `notebooks/grid-2050-ccc.ipynb` fetch and check the CCC's capacity figures and hourly results.
 - `model.py` is the dispatch model. `gridsim.py` fetches Grid Sim's settings and data and checks the model against them.
 - `staircase.py` and `notebooks/grid-2050-staircase.ipynb` swap assumptions between the two studies.
+- `heating.py` and `notebooks/grid-2050-heating.ipynb` test cold-weather demand against measured heat pumps.
