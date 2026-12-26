@@ -29,13 +29,21 @@ How the shape is used
     Each day's total demand stays exactly as in heating.retime(): only its timing changes. By default the trial's shape
     is applied to the heating added on top of the CCC's own. With whole=True, all of the CCC's hour-by-hour response to
     temperature is replaced by the trial's.
+
+Cold or winter?
+    The first version read the shape off temperature alone, so some of winter's own pattern counted as cold. The functions
+    ending _with_season fit temperature and time of year together, hour by hour, to match more_years.retime_with_season().
+    The first version is kept to show what changed.
 """
 import duckdb
 import numpy as np
 import pandas as pd
 
 from src.grid_2050 import heating as ht
+from src.grid_2050 import more_years as my
+from src.grid_2050 import staircase as st
 from src.grid_2050.fetch import OUT, RAW
+from src.grid_2050.model import hours_short
 
 CSV = RAW / "eoh" / "UKDA-9209-csv" / "csv" / "eoh_cleaned_half_hourly.csv"
 TIDY = OUT / "eoh_days_by_hour.parquet"
@@ -154,6 +162,111 @@ def response_by_hour(data, response, d, daily, temperature, low, high):
     r = shape(d, ends) * response(ends)[:, None]
     out["Trial"] = (r[0] - r[1]) / (high - low)
     return pd.DataFrame(out, index=pd.Index(range(24), name="hour (UTC)"))
+
+
+# ---------- with cold and time of year told apart ----------
+
+def trial_hours(d):
+    """For each hour of the day, what cold and time of year each add per home, kWh: two lists of 24 functions."""
+    season = my.day_season(d["day"])
+    fits = [my.split_fit(d["temperature"], season, d[name]) for name in HOURS]
+    return [f[0] for f in fits], [f[1] for f in fits]
+
+
+def study_hours(data, w, column):
+    """The same for a study's demand, GW, with weekends and holidays allowed for."""
+    cal, temperature, hourly = my.calendar(w), w["temp_recorded"].resample("D").mean(), []
+    for x in data.values():
+        v = x[column]
+        by_day = v.groupby([v.index.normalize(), v.index.hour]).mean().unstack().iloc[1:-1]
+        hourly.append(by_day.interpolate(axis=1, limit_direction="both"))       # the spring clock change, as above
+    hourly = pd.concat(hourly).join(cal, how="inner")
+    t = temperature.reindex(hourly.index)
+    fits = [my.split_fit(t, hourly["season"], hourly[h], hourly[my.OFF].values) for h in range(24)]
+    return [f[0] for f in fits], [f[1] for f in fits]
+
+
+def _table(functions, x):
+    return np.column_stack([f(x) for f in functions])
+
+
+def shape_with_season(cold, temperature, blur=False):
+    """shape(), from the response to cold alone. cold is the first list from trial_hours()."""
+    r = _table(cold, np.clip(np.asarray(temperature, dtype="float64"), *SHAPE_LIMITS))
+    s = r / r.mean(axis=1, keepdims=True)
+    return (s + np.roll(s, 1, axis=1)) / 2 if blur else s
+
+
+def reshape_with_season(data, w, trial, d, services=ht.SERVICES_TWH["middle"], swap_season=False, whole=False, blur=False):
+    """more_years.retime_with_season(), with the trial's shape within each day. Each day's total is unchanged.
+    (Clock-change days, 23 or 25 hours long in UTC, move by up to 5 GWh.)
+
+    whole=False gives the trial's shape to the heating added for cold, and leaves the rest as it was.
+    whole=True replaces all of the CCC's hour-by-hour response to cold, and to time of year too with swap_season.
+    """
+    even, _ = my.retime_with_season(data, w, trial, services, swap_season)
+    r = my.responses(data, w, trial, services)
+    (ccc_cold, _), (cold, _) = r["ccc"], r["trial"]
+    home_cold, home_season = trial_hours(d)
+    ccc_hours, ccc_seasons = study_hours(data, w, "ccc_demand") if whole else (None, None)
+    # GW for each kWh an hour per home, so the trial's seasonal pattern is on the same scale as its response to cold
+    scale = (cold([0.0])[0] / _table(home_cold, [0.0]).mean()) if whole and swap_season else None
+    days, out = w["temp_recorded"].resample("D").mean(), {}
+
+    def apart(functions, x, row, hour):         # each hour less its day's average
+        v = _table(functions, x)
+        return (v - v.mean(axis=1, keepdims=True))[row, hour]
+    for y, x in even.items():
+        day = x.index.normalize()
+        t, hour, row = days.reindex(day).values, x.index.hour.values, np.arange(len(x))
+        s = shape_with_season(home_cold, t, blur)[row, hour]
+        if whole:
+            change = (s - 1) * cold(t) - apart(ccc_hours, t, row, hour)
+            if swap_season:
+                change += scale * apart(home_season, my.day_season(day), row, hour) - apart(ccc_seasons, my.day_season(day), row, hour)
+        else:
+            change = (s - 1) * (cold(t) - ccc_cold(t))
+        out[y] = x.assign(ccc_demand=x["ccc_demand"].values + change)
+    return out
+
+
+def response_by_hour_with_season(data, w, trial, d, low, high, services=ht.SERVICES_TWH["middle"]):
+    """GW more for each degree colder in each hour, at the same time of year: both studies and the trial."""
+    ends, out = np.array([low, high], dtype="float64"), {}
+    for name, column in (("CCC", "ccc_demand"), ("Grid Sim", "gs_demand")):
+        v = _table(study_hours(data, w, column)[0], ends)
+        out[name] = (v[0] - v[1]) / (high - low)
+    v = shape_with_season(trial_hours(d)[0], ends) * my.responses(data, w, trial, services)["trial"][0](ends)[:, None]
+    out["Trial"] = (v[0] - v[1]) / (high - low)
+    return pd.DataFrame(out, index=pd.Index(range(24), name="hour (UTC)"))
+
+
+def season_test(data, gs, w, trial, d):
+    """Hours short, average of the three years, and 1987's peak: spread evenly, then with the trial's shape."""
+    others = {"CCC's other assumptions": [], "Grid Sim's other assumptions": ["imports", "wind", "storage", "plant"]}
+    spell, rows = d["day"].between("2022-12-07", "2022-12-18"), {}
+
+    def add(name, x):
+        peak = x[1987]["ccc_demand"]
+        rows[name] = {**{k: np.mean([hours_short(st.simulate(v, gs, steps), 1) for v in x.values()]) for k, steps in others.items()},
+                      "1987 peak, GW": round(peak.max(), 1), "when (UTC)": peak.idxmax()}
+    q = st.daily(data, w["temp_recorded"])
+    even, response = ht.retime(data, q, w["temp_recorded"], trial)
+    first = (data, even, response, d, q, w["temp_recorded"])
+    add(("first version, middle", "spread evenly"), even)
+    add(("first version, middle", "shape on the added heating"), reshape(*first))
+    add(("first version, middle", "shape on the whole response"), reshape(*first, whole=True))
+    for size, services in ht.SERVICES_TWH.items():
+        for swap, label in ((False, "CCC's own season"), (True, "trial's season")):
+            args = dict(services=services, swap_season=swap)
+            add((f"{size}, {label}", "spread evenly"), my.retime_with_season(data, w, trial, **args)[0])
+            add((f"{size}, {label}", "shape on the added heating"), reshape_with_season(data, w, trial, d, **args))
+            add((f"{size}, {label}", "shape on the whole response"), reshape_with_season(data, w, trial, d, whole=True, **args))
+    for label, part, blur in (("meters half an hour out", d, True), ("without 7-18 Dec 2022", d[~spell], False),
+                              ("cold days only from 7-18 Dec 2022", d[spell | (d["temperature"] > 3)], False)):
+        add(("middle, CCC's own season", f"shape on the added heating, {label}"), reshape_with_season(data, w, trial, part, blur=blur))
+        add(("middle, CCC's own season", f"shape on the whole response, {label}"), reshape_with_season(data, w, trial, part, whole=True, blur=blur))
+    return pd.DataFrame(rows).T.infer_objects()
 
 
 if __name__ == "__main__":

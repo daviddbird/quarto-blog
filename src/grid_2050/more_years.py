@@ -47,6 +47,7 @@ CAR_LIMIT = 32.6            # GW, the CCC's highest flexible car charging
 HEAT_LIMIT, HEAT_DAY = 13.8, 57.2       # GW and GWh a day, the most heating the CCC's results move
 DRAWS = 20
 HOLIDAYS = True
+OFF = ["saturday", "sunday", "holiday", "festive"]
 
 
 def weather():
@@ -408,6 +409,28 @@ def split_fit(temperature, season, value, others=None):
     return (lambda t: ht._bends(t) @ c[:n] - warm), (lambda s: _seasons(np.asarray(s)) @ c[n:n + 4]), warm
 
 
+def day_season(when):
+    """Time of year as an angle, for each date."""
+    return 2 * np.pi * (pd.DatetimeIndex(when).dayofyear.values - 1) / 365.25
+
+
+def calendar(w):
+    """Time of year, weekends and holidays for each day of the published years."""
+    return pd.concat([days(y, frame(y, w), w) for y in YEARS])[["season"] + OFF]
+
+
+def responses(data, w, trial, services=ht.SERVICES_TWH["middle"]):
+    """What cold and time of year each add to demand, GW: {"ccc" or "trial": (cold, season)}, as functions."""
+    q = st.daily(data, w["temp_recorded"])
+    q = q[~q.index.duplicated()].join(calendar(w), how="inner")
+    ccc_cold, ccc_season, _ = split_fit(q["temperature"], q["season"], q["ccc_demand"], q[OFF].values)
+    home_cold, home_season, warm = split_fit(trial["temperature"], day_season(trial["day"]), trial["electricity"])
+    y2012 = w["temp_recorded"]["2012"].resample("D").mean()
+    used = home_cold(y2012.values) + home_season(day_season(y2012.index)) + warm
+    gw = (ht.homes_twh() + services) * 1e9 / used.sum() / 24 / 1e6 * ht.losses()        # GW for each kWh a day per home
+    return {"ccc": (ccc_cold, ccc_season), "trial": (lambda t: gw * home_cold(t), lambda s: gw * home_season(s))}
+
+
 def retime_with_season(data, w, trial, services=ht.SERVICES_TWH["middle"], swap_season=False):
     """heating.retime(), but with cold weather and time of year told apart in both the CCC's demand and the trial.
 
@@ -415,28 +438,18 @@ def retime_with_season(data, w, trial, services=ht.SERVICES_TWH["middle"], swap_
     trial's seasonal pattern replaces the CCC's too. That is too much, because some of the CCC's isn't heating (lighting,
     for example), so the two versions sit either side of the right answer for the season.
     """
-    q = st.daily(data, w["temp_recorded"])
-    q = q[~q.index.duplicated()]
-    cal = pd.concat([days(y, frame(y, w), w) for y in YEARS])[["season", "saturday", "sunday", "holiday", "festive"]]
-    q = q.join(cal, how="inner")
-    off = q[["saturday", "sunday", "holiday", "festive"]].values
-    ccc_cold, ccc_season, _ = split_fit(q["temperature"], q["season"], q["ccc_demand"], off)
-    season = 2 * np.pi * (pd.to_datetime(trial["day"]).dt.dayofyear - 1) / 365.25
-    home_cold, home_season, warm = split_fit(trial["temperature"], season, trial["electricity"])
-    daily = w["temp_recorded"].resample("D").mean()
-    y2012 = daily[daily.index.year == 2012]
-    used = home_cold(y2012.values) + home_season(2 * np.pi * (y2012.index.dayofyear.values - 1) / 365.25) + warm
-    gw = (ht.homes_twh() + services) * 1e9 / used.sum() / 24 / 1e6 * ht.losses()        # GW for each kWh a day per home
-    out = {}
+    r = responses(data, w, trial, services)
+    (ccc_cold, ccc_season), (cold, season) = r["ccc"], r["trial"]
+    daily, out = w["temp_recorded"].resample("D").mean(), {}
     for y, x in data.items():
         day = x.index.normalize()
-        t, s = daily.reindex(day).values, 2 * np.pi * (day.dayofyear.values - 1) / 365.25
-        new = x["ccc_demand"].values - ccc_cold(t) + gw * home_cold(t)
+        t, s = daily.reindex(day).values, day_season(day)
+        new = x["ccc_demand"].values - ccc_cold(t) + cold(t)
         if swap_season:
-            new = new - ccc_season(s) + gw * home_season(s)
+            new = new - ccc_season(s) + season(s)
         out[y] = x.assign(ccc_demand=new)
     level = (data[2012]["ccc_demand"].sum() - out[2012]["ccc_demand"].sum()) / len(out[2012])
-    slope = {"3 to 12C": gw * (home_cold([3.0])[0] - home_cold([12.0])[0]) / 9, "-5 to 3C": gw * (home_cold([-5.0])[0] - home_cold([3.0])[0]) / 8}
+    slope = {"3 to 12C": (cold([3.0])[0] - cold([12.0])[0]) / 9, "-5 to 3C": (cold([-5.0])[0] - cold([3.0])[0]) / 8}
     return {y: x.assign(ccc_demand=x["ccc_demand"] + level) for y, x in out.items()}, slope
 
 
