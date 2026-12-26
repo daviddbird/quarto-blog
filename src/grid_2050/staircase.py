@@ -11,8 +11,9 @@ Each is set either the CCC's way or Grid Sim's way:
 * storage  whether storage can be topped up from spare plant (the CCC's model plans ahead: this is the nearest
            simple rule) or only charges from surplus wind and solar
 
-The CCC settings are read off its hourly results, not published as limits, so they are a judgement. CCC_HEAT and
-CCC_TURN_DOWN matter most to the CCC end: see variants().
+The CCC's limits are read off its hourly results: they are the highest values it used, not published limits. Its
+flexible heating is published by the hour, so that is used as it stands. That schedule suited the CCC's own system and
+can't adapt when other steps are swapped, which may make the CCC's demand look slightly less flexible than it would be.
 """
 from itertools import combinations
 from math import factorial
@@ -34,7 +35,6 @@ CCC_IMPORTS = 28.16
 CCC_NUCLEAR_BIOMASS, CCC_ALWAYS_ON = 11.7, 7.8
 CCC_OTHER, CCC_BACKUP = 2.4, 36.03
 CCC_TURN_DOWN = 4.2             # demand response: customers paid to use less
-CCC_HEAT = (13.8, 24)           # the most heating demand moved in an hour, and within how many hours (assumed)
 
 
 def inputs():
@@ -48,14 +48,18 @@ def inputs():
     for y, x in c.groupby("weather_year"):
         t = x["time_utc"].where(x["time_utc"].notna(), x["time_utc"].shift(1) + pd.Timedelta(hours=1))
         out[int(y)] = pd.DataFrame({
-            "ccc_demand": x["demand"].values, "ccc_hydro": x["hydro"].values,
+            "ccc_demand": x["demand"].values, "ccc_heat_flex": x["heat_flex"].values, "ccc_hydro": x["hydro"].values,
             "ccc_supply": x[["wind_onshore", "wind_offshore", "solar"]].sum(axis=1).values,
+            "ccc_unmet": x["unmet_gw"].clip(lower=0).values,
             "gs_demand": demand.reindex(t).values, "gs_supply": supply.reindex(t).values}, index=pd.DatetimeIndex(t, name="time_utc"))
     return out, gridsim.settings(preset)
 
 
-def simulate(x, gs, swapped, heat=CCC_HEAT, turn_down=CCC_TURN_DOWN):
-    """Demand unmet in each hour, with the steps in `swapped` set Grid Sim's way and the rest the CCC's."""
+def simulate(x, gs, swapped, heat="published", turn_down=CCC_TURN_DOWN, backup=CCC_BACKUP):
+    """Demand unmet in each hour, with the steps in `swapped` set Grid Sim's way and the rest the CCC's.
+
+    heat is "published" for the CCC's own hourly schedule, or (GW, hours) to let that much move freely.
+    """
     unknown = set(swapped) - set(STEPS)
     if unknown:
         raise ValueError(f"unknown steps: {unknown}")
@@ -63,24 +67,28 @@ def simulate(x, gs, swapped, heat=CCC_HEAT, turn_down=CCC_TURN_DOWN):
     if "demand" in swapped:
         demand, s = x["gs_demand"], Settings(stores=gs.stores, flexible=gs.flexible, flexible_hours=gs.flexible_hours)
     else:
-        demand, s, extra = x["ccc_demand"], Settings(stores=gs.stores, flexible=heat[0], flexible_hours=heat[1]), turn_down
+        s, extra = Settings(stores=gs.stores), turn_down
+        if heat == "published":     # positive when heating is supplied from store, so it comes off demand
+            demand = x["ccc_demand"] - x["ccc_heat_flex"]
+        else:
+            demand, s = x["ccc_demand"], s.but(flexible=heat[0], flexible_hours=heat[1])
     supply = x["gs_supply"] if "wind" in swapped else x["ccc_supply"]
     if "plant" in swapped:
         s = s.but(must_run=gs.must_run, plant=gs.plant + extra)
     else:
-        s = s.but(must_run=CCC_ALWAYS_ON, plant=CCC_NUCLEAR_BIOMASS - CCC_ALWAYS_ON + CCC_OTHER + CCC_BACKUP + extra)
+        s = s.but(must_run=CCC_ALWAYS_ON, plant=CCC_NUCLEAR_BIOMASS - CCC_ALWAYS_ON + CCC_OTHER + backup + extra)
         supply = supply + x["ccc_hydro"]
     s = s.but(imports=gs.imports if "imports" in swapped else CCC_IMPORTS,
               storage_rule="surplus" if "storage" in swapped else "top_up")
     return run(demand.values, supply.values, s, step=1)
 
 
-def every_combination(data, gs):
+def every_combination(data, gs, **choices):
     """Hours short in each weather year for all 32 combinations of the five steps."""
     rows = {}
     for n in range(len(STEPS) + 1):
         for k in combinations(STEPS, n):
-            rows[frozenset(k)] = {y: hours_short(simulate(x, gs, k), 1) for y, x in data.items()}
+            rows[frozenset(k)] = {y: hours_short(simulate(x, gs, k, **choices), 1) for y, x in data.items()}
     return rows
 
 
@@ -111,14 +119,23 @@ def contributions(table):
     return d.sort_values("average of all orders", ascending=False)
 
 
-def variants(data, gs):
-    """How much the CCC end depends on the two settings that had to be assumed."""
+def against_ccc(data, gs, **choices):
+    """Our CCC end against the CCC's own results: not just how many hours are short, but which, and by how much."""
     rows = {}
-    for name, heat, turn_down in [("used here", CCC_HEAT, CCC_TURN_DOWN), ("heating moved within 12 hours", (13.8, 12), 4.2),
-                                  ("heating moved within 8 hours", (13.8, 8), 4.2), ("no heating moved", (0, 24), 4.2),
-                                  ("no demand turned down", CCC_HEAT, 0), ("neither", (0, 24), 0)]:
-        rows[name] = {y: hours_short(simulate(x, gs, [], heat, turn_down), 1) for y, x in data.items()}
+    for y, x in data.items():
+        ours, theirs = simulate(x, gs, [], **choices), x["ccc_unmet"].values
+        a, b = ours > 1e-6, theirs > 0.05
+        rows[y] = {"hours, CCC": b.sum(), "hours, ours": a.sum(), "hours in both": (a & b).sum(), "GWh, CCC": theirs[b].sum(),
+                   "GWh, ours": ours.sum(), "largest GW, CCC": theirs[b].max(initial=0), "largest GW, ours": ours.max()}
     return pd.DataFrame(rows).T
+
+
+def share_range(data, gs):
+    """Each step's share of the gap, in %, under other reasonable readings."""
+    same_total = {y: x.assign(gs_demand=x["gs_demand"] * x["ccc_demand"].sum() / x["gs_demand"].sum()) for y, x in data.items()}
+    cases = {"used here": (data, {}), "CCC heating can't move": (data, {"heat": (0, 24)}), "no demand turned down": (data, {"turn_down": 0}),
+             "CCC backup at 90%": (data, {"backup": 38.28 * 0.9}), "Grid Sim's demand scaled to the CCC's yearly total": (same_total, {})}
+    return pd.DataFrame({name: 100 * contributions(every_combination(d, gs, **k))["share of the gap"] for name, (d, k) in cases.items()}).T[STEPS]
 
 
 def daily(data, temperature):
@@ -132,5 +149,5 @@ def daily(data, temperature):
 
 def after_flexibility(x, gs):
     """Demand once each study's flexible demand has moved, for charts."""
-    return pd.DataFrame({"CCC": shift(x["ccc_demand"], *CCC_HEAT),
+    return pd.DataFrame({"CCC": x["ccc_demand"] - x["ccc_heat_flex"],
                          "Grid Sim": shift(x["gs_demand"], gs.flexible, gs.flexible_hours)}, index=x.index)

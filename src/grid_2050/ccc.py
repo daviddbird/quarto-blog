@@ -2,19 +2,21 @@
 
 Source: CCC, The Seventh Carbon Budget (February 2025) and its methodology report (May 2025).
 * Charts and data in the report: Figure 7.5.3 gives capacity and generation by technology, 2023 to 2050
+* Full dataset: yearly electricity by sector and subsector
 * Methodology report, accompanying data, electricity supply: hourly results from the BID3 model, for
   three weather years (1987, 2010 and 2012) and every fifth year from 2025 to 2050
 Reuse: "The text of this document ... may be reproduced free of charge in any format or medium provided
 that it is reproduced accurately and not in a misleading context", acknowledged as Climate Change
 Committee copyright with the document title.
 
-Run from the repo root (about 40 MB, then a minute or so to read the hourly sheet):
+Run from the repo root (about 60 MB, then a few minutes to read the sheets):
     python -m src.grid_2050.ccc                 # download, then tidy
     python -m src.grid_2050.ccc --tidy-only     # tidy again without downloading
 
 Outputs
     data/raw/grid_2050/ccc/*.xlsx                     as downloaded
     data/interim/grid_2050/ccc_hourly.parquet         one row per weather year, model year and hour, GW
+    data/interim/grid_2050/ccc_electricity.parquet    yearly electricity (TWh) by sector and subsector, UK
     data/interim/grid_2050/ccc_mix.parquet            capacity (GW) and generation (TWh) by technology
 
 What the hourly file means, from its Key sheet
@@ -23,8 +25,9 @@ What the hourly file means, from its Key sheet
 * Demand is met to within rounding, except in a few hours. unmet_gw is demand minus all supply.
 * There is no curtailment column, so wind and solar are probably shown after any curtailment.
 * Hours run 1 to 8,760 and the workbook doesn't say which clock they use. Compared with the Reading series
-  they fit Central European clock time, with summer time, in all three weather years. Leap years keep
-  29 February and drop 31 December. time_utc converts to UTC and marks the start of the hour. One hour a year
+  they fit Central European clock time in all three weather years, with today's rule for summer time (last Sunday
+  in March to last Sunday in October) even in 1987, when Europe's clocks really went back in September. Leap years
+  keep 29 February and drop 31 December. time_utc converts to UTC and marks the start of the hour. One hour a year
   has no UTC time, because the clocks skip it in spring.
 """
 import argparse
@@ -40,6 +43,7 @@ FILES = {
     "charts": f"{UPLOADS}/02/The-Seventh-Carbon-Budget-Charts-and-data-in-the-report-v2.xlsx",
     "hourly": f"{UPLOADS}/05/The-Seventh-Carbon-Budget-methodology-accompanying-data-electricity-supply-hourly-results.xlsx",
     "method": f"{UPLOADS}/05/The-Seventh-Carbon-Budget-methodology-accompanying-data-v2-2025.xlsx",
+    "dataset": f"{UPLOADS}/02/The-Seventh-Carbon-Budget-full-dataset.xlsx",
 }
 FOLDER = RAW / "ccc"
 
@@ -103,8 +107,15 @@ def read_hourly():
 def clock(year):
     """UTC start of each of the 8,760 hours, which are on Central European clock time."""
     t = pd.date_range(f"{year}-01-01", periods=8760, freq="h")
-    first = [True] * len(t)     # when the clocks go back, the file has one of the two hours: take the first
-    return t.tz_localize("Europe/Paris", ambiguous=first, nonexistent="NaT").tz_convert("UTC").tz_localize(None)
+
+    def last_sunday(month):
+        end = pd.Timestamp(year, month, 31)
+        return end - pd.Timedelta(days=(end.dayofweek + 1) % 7)
+
+    spring, autumn = last_sunday(3) + pd.Timedelta(hours=2), last_sunday(10) + pd.Timedelta(hours=3)
+    summer = (t >= spring) & (t < autumn)       # in autumn the file has one of the two repeated hours: take the first
+    utc = pd.Series(t - pd.to_timedelta(1 + summer.astype(int), unit="h"))
+    return pd.DatetimeIndex(utc.where(t != spring))
 
 
 def times(d):
@@ -128,6 +139,26 @@ def read_mix():
     return pd.DataFrame(out).pivot_table(index=["technology", "year"], columns="measure", values="value").reset_index()
 
 
+def read_electricity():
+    """Yearly electricity by sector and subsector: pathway and baseline, UK."""
+    book, out = openpyxl.load_workbook(path("dataset"), read_only=True, data_only=True), []
+    for sheet in ("Sector-level data", "Subsector-level data"):
+        names = None
+        for row in book[sheet].iter_rows(values_only=True):
+            if names is None:
+                if "scenario" in row:
+                    names = {n: i for i, n in enumerate(row) if n}
+                continue
+            if row[names["country"]] == "United Kingdom" and row[names["variable"]] == "Energy: gross demand electricity":
+                out.append({"scenario": row[names["scenario"]], "sector": row[names["sector"]],
+                            "subsector": row[names["subsector"]] if "subsector" in names else "All",
+                            "year": int(row[names["year"]]), "twh": float(row[names["value"]] or 0)})
+        if names is None:
+            raise ValueError(f"header row not found in {sheet}")
+    book.close()
+    return pd.DataFrame(out)
+
+
 def tidy():
     OUT.mkdir(parents=True, exist_ok=True)
     print("Reading the hourly results (a minute or so)...")
@@ -141,6 +172,11 @@ def tidy():
     print("Saving...")
     save(h, "ccc_hourly")
     save(mix, "ccc_mix")
+    e = read_electricity()
+    save(e, "ccc_electricity")
+    now = e[(e["scenario"] == "Balanced Pathway") & (e["year"] == 2050)]
+    print(f"  2050 electricity: all sectors {now[now['subsector'] == 'All']['twh'].sum():.1f} TWh")
+    print(now[now["sector"].str.contains("buildings")].groupby(["sector", "subsector"])["twh"].sum().round(1).to_string())
 
 
 def main():

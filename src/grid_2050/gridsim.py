@@ -126,6 +126,39 @@ def check():
     print("PASS" if good else "CHECK: these should match. Has the site's data changed?")
 
 
+def one_change():
+    """Change one of Grid Sim's settings at a time: hours a year short, 40-year average, and in the three shared years."""
+    d, info = load()
+    preset, years = info["presets"][PRESET], d.index.year
+    supply, demand = renewables(d, preset), d["demand_gw"].values
+
+    def plant(available, everything=False):
+        p = json.loads(json.dumps(preset))
+        for x in p["settings"]["plant"]:
+            x["availability"] = 1.0 if everything else available.get(x["technology"], x["availability"])
+        return settings(p)
+
+    base, cables = settings(preset), preset["settings"]["cables"]["capacity_gw"]
+    firm = {"nuclear": 0.95, "beccs": 0.95}
+    cases = {
+        "As published": (base, demand),
+        "Cables deliver all 27.9 GW in a shortage": (base.but(imports=cables), demand),
+        "No cables": (base.but(imports=0.0), demand),
+        "All plant always available": (plant({}, everything=True), demand),
+        "Demand 10% lower in every half-hour": (base, demand * 0.9),
+        "Nuclear and biomass with carbon capture 95% available": (plant(firm), demand),
+        "Low-carbon backup 94% available": (plant({"low_carbon_dispatchable": 0.94}), demand),
+        "Storage topped up from spare plant": (base.but(storage_rule="top_up"), demand),
+        "No flexible demand": (base.but(flexible=0.0), demand),
+        "Cables at 100%, nuclear and all biomass and other plant at 95%, backup at 94%, storage topped up": (
+            plant({**firm, "other_generation": 0.95, "low_carbon_dispatchable": 0.94}).but(imports=cables, storage_rule="top_up"), demand)}
+    rows = {}
+    for name, (s, use) in cases.items():
+        unmet = run(use, supply, s)
+        rows[name] = {"average": hours_short(unmet) / years.nunique(), **{y: hours_short(unmet[years == y]) for y in PUBLISHED_YEARS}}
+    return pd.DataFrame(rows).T
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--tidy-only", action="store_true", help="use the file already downloaded")
