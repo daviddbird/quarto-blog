@@ -383,7 +383,7 @@ def christmas_dinner() -> str:
 
 
 def grid_2050() -> str:
-    """One pylon between two rows of the same houses on a snowy night: fully lit on one side, mostly dark on the other."""
+    """One pylon between two rows of the same houses on a snowy night: fully lit on one side, a few windows dark on the other."""
     ground, cx = 560, W / 2
     parts = [f'<rect x="0" y="{ground}" width="{W}" height="{H - ground}" fill="{PALE}"/>']
 
@@ -399,7 +399,7 @@ def grid_2050() -> str:
     sizes = [(60, 110, 130), (195, 125, 165), (345, 105, 120)]              # distance from the edge, width, height
     for k, (x, w, h) in enumerate(sizes):
         parts += house(x, w, h, BLUE, [AMBER] * 4)
-        parts += house(W - x - w, w, h, BLUE, [AMBER if n == (2, 1, 3)[k] else INK for n in range(4)])
+        parts += house(W - x - w, w, h, BLUE, [INK if n == (2, 1, 3)[k] else AMBER for n in range(4)])
     arms = [(190, 78), (265, 112), (340, 78)]
     for y, reach in arms:                                                   # the same wires run to both sides
         for side in (-1, 1):
@@ -412,7 +412,7 @@ def grid_2050() -> str:
     for y, reach in arms:
         parts.append(f'<path d="M{cx - reach} {y} L{cx + reach} {y}" {leg}/>')
         parts += [circle(cx + side * reach, y + 14, 8, INK) for side in (-1, 1)]
-    return svg("\n".join(parts), "One pylon between two identical rows of houses, with every window lit on one side and most of them dark on the other")
+    return svg("\n".join(parts), "One pylon between two identical rows of houses, with every window lit on one side and a few dark on the other")
 
 
 COVERS = {

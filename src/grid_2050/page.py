@@ -130,8 +130,12 @@ def main():
                imports={"ccc": st.CCC_IMPORTS, "grid_sim": gs.imports},
                ccc_backup_twh={y: x["backup"] for y, x in backup_ccc().items()})
     out["heating_scaled"] = heating_scaled(data, gs, w, trial)
+    out["extra_backup"], out["cold_kept"] = extra_backup(data, gs, w, trial), cold_kept(data, gs, w, trial)
+    out["daily_amounts"] = daily_amounts(data, gs)
     print("Europe...")
-    out["europe"], out["europe_count"] = europe.compare(europe.load(), europe.short_hours(gs))
+    e = europe.load()
+    out["europe"], out["europe_count"] = europe.compare(e, europe.short_hours(gs))
+    out["ccc_short"] = ccc_short(e)
     print("Checks...")
     out["checks"] = checks(w, pub, data, gs)
     save(years, "page_years")
@@ -147,6 +151,57 @@ def heating_scaled(data, gs, w, trial):
         x = my.retime_with_season(data, w, trial, swap_season=swap, homes=homes)[0]
         return np.mean([hours_short(st.simulate(v, gs, []), 1) for v in x.values()])
     return {f"{homes:.1f}": [hours(homes, swap) for swap in (False, True)] for homes in (0.9, 1.0, 1.1)}
+
+
+def average_short(data, gs, swapped=(), **k):
+    return np.mean([hours_short(st.simulate(x, gs, swapped, **k), 1) for x in data.values()])
+
+
+def extra_backup(data, gs, w, trial):
+    """Hours short with the trial homes' pattern of heating and the CCC's other assumptions, if the plan had more backup.
+
+    The CCC sized its backup for its own demand, so changing demand alone is a harsh test of its plan. GW is output at
+    its highest; both ways of handling the season are given.
+    """
+    made = [my.retime_with_season(data, w, trial, swap_season=swap)[0] for swap in (False, True)]
+    return {str(gw): [average_short(x, gs, backup=st.CCC_BACKUP + gw) for x in made] for gw in (0, 10, 20)}
+
+
+def cold_kept(data, gs, w, trial):
+    """The same test with part of the CCC's own response to cold kept as well, since not all of it is heating."""
+    made, cold = my.retime_with_season(data, w, trial)[0], my.responses(data, w, trial)["ccc"][0]
+    daily, out = w["temp_recorded"].resample("D").mean(), {}
+    for share in (0.25, 0.5):
+        x = {y: v.assign(ccc_demand=v["ccc_demand"].values + share * cold(daily.reindex(v.index.normalize()).values)) for y, v in made.items()}
+        level = (data[2012]["ccc_demand"].sum() - x[2012]["ccc_demand"].sum()) / len(x[2012])
+        out[str(share)] = average_short({y: v.assign(ccc_demand=v["ccc_demand"] + level) for y, v in x.items()}, gs)
+    return out
+
+
+def daily_amounts(data, gs):
+    """How much of the demand step comes from how much is used each day, in %, rather than when in the day.
+
+    Gives the CCC's demand Grid Sim's average for each day and keeps the CCC's pattern within it.
+    """
+    made = {}
+    for y, x in data.items():
+        after, day = st.after_flexibility(x, gs), np.arange(len(x)) // 24
+        gap = after["Grid Sim"].groupby(day).transform("mean").values - after["CCC"].groupby(day).transform("mean").values
+        made[y] = x.assign(ccc_demand=x["ccc_demand"].values + gap)
+    out = {}
+    for name, others in (("CCC", []), ("Grid Sim", ["imports", "wind", "storage", "plant"])):
+        low, high = average_short(data, gs, others), average_short(data, gs, [*others, "demand"])
+        out[name] = 100 * (average_short(made, gs, others) - low) / (high - low)
+    return out
+
+
+def ccc_short(e):
+    """The hours when the CCC's own results are short: what the cables delivered, and which neighbours were cold and still."""
+    import duckdb
+    d = duckdb.sql(f"""SELECT time_utc, imports FROM '{(OUT / 'ccc_hourly.parquet').as_posix()}'
+                       WHERE year = 2050 AND unmet_gw > 0.05 ORDER BY 1""").df().set_index("time_utc")
+    return {"hours": len(d), "imports_least": d["imports"].min(),
+            "cold_and_still": {name: 100 * europe.cold_and_still(e, c)[2].reindex(d.index).mean() for c, name in europe.NEIGHBOURS.items()}}
 
 
 def backup_ccc():

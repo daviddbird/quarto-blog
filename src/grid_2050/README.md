@@ -3,8 +3,8 @@
 **Question for page 1:** the Climate Change Committee (CCC) says its 2050 power system copes with a 1-in-20 adverse weather year. Grid Sim, the engine
 behind Run the Grid, finds demand unmet for about 312 hours a year with the same fleet. Which assumptions account for the gap?
 
-**Stage, 26 December 2026:** the method is built, independently reviewed and corrected. Since that review, four things have been added and not yet
-reviewed: the shape of demand within the day, the comparison over 36 years, the time of year in findings 3 and 4, and the neighbours' weather. The page is drafted, not yet rendered: `projects/grid-2050/index.qmd`. See "What's next".
+**Stage, 26 December 2026:** the method is built, independently reviewed and corrected. A second review, of the drafted page and
+everything added since, was done the same day: see below. The page is corrected but not yet rendered: `projects/grid-2050/index.qmd`. See "What's next".
 
 **In one sentence:** the two studies disagree less about the power stations than about how much electricity Britain needs on a freezing evening, and how
 much help it can get from Europe.
@@ -68,8 +68,11 @@ Keep the CCC's own electricity for heating homes (140.1 TWh in 2050) and spread 
 - Allowing for time of year, a trial home used 54 watts more for each degree colder between 3 and 12C, and 78 between -5 and 3C, so demand didn't level
   off in the coldest weather.
 - Demand then rises by 2.5 GW a degree at 3 to 12C (2.3 to 2.7) and 3.6 GW at -5 to 3C (3.4 to 3.9). Grid Sim has 2.6 and 3.6; the CCC 1.0 and 1.1.
-- It doesn't support Grid Sim's peak: 167 to 177 GW in 1987 with the extra spread evenly through each day, against 231 before flexible demand.
-  Spreading it evenly understates the peak a little: see the next section.
+- The 1987 peak is 169 to 183 GW with the trial's shape within the day. Compare that with Grid Sim's 198 after flexible demand, not its 231 before: it is between the
+  studies and nearer to Grid Sim than to the CCC's 138.
+- **It's a harsh test of the CCC's plan,** which sized its backup for its own demand. With its other assumptions, 10 GW more backup cuts 69 to 75 hours to 15 to 16, and 20 GW to 6.
+- Keeping a quarter to a half of the CCC's own response to cold as well gives 106 to 139 hours, so replacing all of it isn't harsh.
+- Which study the result is nearer to depends on the other assumptions: slightly nearer to the CCC with its own, nearer to Grid Sim with Grid Sim's.
 
 | Demand | Hours short, CCC's other assumptions | Hours short, Grid Sim's other assumptions |
 | --- | --- | --- |
@@ -105,7 +108,7 @@ peak isn't tested.
 **Corrected on 26 December 2026,** as in finding 3. The first version gave 52, 58 and 74 hours, and 503, 499 and 500. The conclusion is the same, but the first
 version moved one peak to 08:00 and this doesn't. Use section 5 of the notebook, not sections 2 to 4.
 
-### 5. The neighbours are often cold and still too
+### 5. Some neighbours are often cold and still too
 In Grid Sim's hours short, 1985-2020, against a normal winter (November to March). Cold and still: coldest quarter and least windy quarter of that country's own winters.
 
 | | Cold and still, normal winter | Cold and still, Britain short |
@@ -116,6 +119,8 @@ In Grid Sim's hours short, 1985-2020, against a normal winter (November to March
 
 - **Weather only.** It doesn't show how much power they'd have to spare, so it doesn't say whether 28 or 17 GW is right.
 - **The CCC's model simulates European power systems in the same weather** (methodology report, chapter 10), so its imports already allow for this. Say so on the page.
+- In the CCC's own 10 hours short, all in December 2010, the cables were almost full although six of the seven neighbours were mostly cold and still. France never was.
+- Don't call the Netherlands, Belgium and Germany the "nearest" neighbours: Ireland and France are nearer.
 - The pattern holds with onshore wind only, and with cold and still set at a tenth or a third.
 
 **If homes need less or more electricity for heating** than the CCC expects, with real heat pumps' pattern and its other assumptions: 10% less gives 32 to 36 hours short,
@@ -150,7 +155,17 @@ Done in a fresh chat on commit 7c6ee26. All main results reproduced. Fixed since
 rule (this was the main error); the CCC check compares which hours, not just how many; the one-change table is calculated in code; shares have a range; offices
 and shops are treated like homes and their range has a source; the 1987 clock; one method for the temperature response. The CCC dataset figures, which the
 review couldn't check, are now read from its file. The within-day test, the 36-year comparison, the time of year in findings 3 and 4, and the neighbours' weather came after this review.
-**A second review is needed on the finished page, before merging.**
+
+## Page review, 26 December 2026
+Done in a fresh chat on commit 6fefa9d. The main result held up in its own separate code: demand 45 to 47%, imports 27 to 30%. Fixed since, on the page:
+- the peak is compared like for like (198 GW, not 231), which changed that finding
+- the heat pump result is given under both sets of other assumptions, and with extra backup
+- "nearest neighbours" is gone, and the CCC's 10 hours are described more fully
+- the CCC's reliability standard is mentioned, and "about 3 hours" has its range (1 to 5)
+- Lyon's figures are said not to be comparable. Even his most generous case leaves more demand unmet than the website version
+
+Not taken up: crediting the CCC with a 30-day wind drought test. Carbon Brief describes that for its earlier work on 2035, and it isn't confirmed for 2050.
+**Still to check after rendering:** the changed parts, layout, phone width and accessibility.
 
 ## Conditions on the Reading weather data (dataset 321)
 
@@ -165,8 +180,8 @@ review couldn't check, are now read from its file. The within-day test, the 36-y
 ## What's next
 The analysis is finished.
 
-1. **Review the drafted page,** then render it once `master` is merged in.
-2. **Second review,** including the 36-year estimate, then send the findings to the CCC and Richard Lyon so either can correct a misreading, then publish.
+1. **Recheck the changed parts,** then render the page once `master` is merged in, and check its layout.
+2. **Send the findings** to the CCC and Richard Lyon so either can correct a misreading, then publish.
 
 **Branch:** `grid-2050`. Before the first render, merge `master` in after the wind shortfall page is published on 29 December 2026.
 Don't run `quarto render` on this branch before then.
