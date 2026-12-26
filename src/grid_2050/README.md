@@ -3,8 +3,8 @@
 **Question for page 1:** the Climate Change Committee (CCC) says its 2050 power system copes with a 1-in-20 adverse weather year. Grid Sim, the engine
 behind Run the Grid, finds demand unmet for about 312 hours a year with the same fleet. Which assumptions account for the gap?
 
-**Stage, 26 December 2026:** the method is built, independently reviewed and corrected, and the shape of demand within the day has since been tested
-(not yet reviewed). No page yet. See "What's next".
+**Stage, 26 December 2026:** the method is built, independently reviewed and corrected. Since that review, three things have been added and not yet
+reviewed: the shape of demand within the day, the comparison over 36 years, and the time of year in finding 3. No page yet. See "What's next".
 
 **In one sentence:** the two studies disagree less about the power stations than about how much electricity Britain needs on a freezing evening, and how
 much help it can get from Europe.
@@ -40,31 +40,54 @@ The ranking holds in every case tried. Order matters a lot (demand adds 157 hour
 | --- | --- | --- |
 | Highest demand in 1987 | 138 GW, with some car charging already moved | 231 GW before flexible demand, 198 GW after |
 | 12 January 1987, daily average | 114 GW | 158 GW |
-| Extra demand per degree colder, 3 to 12C | 2.1 GW | 3.6 GW |
-| Extra demand per degree colder, -5 to 3C | 1.3 GW | 3.8 GW |
+| Extra demand per degree colder, 3 to 12C, allowing for time of year | 1.0 GW | 2.6 GW |
+| Extra demand per degree colder, -5 to 3C, allowing for time of year | 1.1 GW | 3.6 GW |
 | Imports in a shortage | about 28 GW, all of it | 17.2 GW (61.59%), and none at other times |
 | Low-carbon backup, highest output | 36.0 GW | 34.6 GW |
 | Storage | a least-cost model that plans ahead | charges on surplus, no foresight |
 
 Yearly demand is much the same (767 to 775 TWh in the CCC's hourly results, 767 on average in Grid Sim). Only its timing differs.
 
+**Over 36 years, 1985-2020, the reasons hold.** The rule was set first: demand largest, imports second, demand's share within 10 points of 49%.
+
+| | Hours short, CCC end | Hours short, Grid Sim end | Demand | Imports | Wind and solar | Storage | Plant |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| The CCC's three years | 2 | 693 | 49% | 24% | 16% | 7% | 4% |
+| All 36 years | 3 | 315 | 45% | 27% | 17% | 7% | 5% |
+| Range over seven versions | 1 to 5 | 315 | 44 to 48% | 26 to 29% | 13 to 19% | 6 to 7% | 4 to 5% |
+| Mildest 12 years | 0 | 146 | 42% | 31% | 19% | 4% | 5% |
+| Hardest 12 years | 9 | 540 | 46% | 26% | 17% | 7% | 4% |
+
+- **33 of the 36 years use our estimate of the CCC's demand, wind and solar, not its own results.** Always say so on the page.
+- Lead the page with the 36-year gap. The three published years make it look about twice as big.
+- **Never publish a single year's shares:** the tests show they aren't reliable. Groups of years are fine.
+- Grid Sim's end is 315 here, not 312: it covers 1985-2020 instead of 1985-2024, by the hour, with each year on its own.
+
 ### 3. Whose cold days are more believable?
 Keep the CCC's own electricity for heating homes (140.1 TWh in 2050) and spread it across the days as 585 trial homes with heat pumps used theirs.
-- Real heat pumps used about 82 watts more per home for each degree colder, and didn't level off in the coldest weather.
-- Demand then rises by 3.6 GW a degree (3.4 to 3.9), close to Grid Sim's 3.6 and well above the CCC's 2.1.
-- It doesn't support Grid Sim's peak: 165 to 174 GW in 1987 with the extra spread evenly through each day, against 231 before flexible demand.
+- Allowing for time of year, a trial home used 54 watts more for each degree colder between 3 and 12C, and 78 between -5 and 3C, so demand didn't level
+  off in the coldest weather.
+- Demand then rises by 2.5 GW a degree at 3 to 12C (2.3 to 2.7) and 3.6 GW at -5 to 3C (3.4 to 3.9). Grid Sim has 2.6 and 3.6; the CCC 1.0 and 1.1.
+- It doesn't support Grid Sim's peak: 167 to 177 GW in 1987 with the extra spread evenly through each day, against 231 before flexible demand.
   Spreading it evenly understates the peak a little: see the next section.
 
 | Demand | Hours short, CCC's other assumptions | Hours short, Grid Sim's other assumptions |
 | --- | --- | --- |
 | CCC | 2 | 194 |
-| CCC's heating, spread like the trial homes | 52 (37 to 88) | 503 (462 to 571) |
+| CCC's heating, spread like the trial homes | 69 to 75 (52 to 115) | 540 to 550 (503 to 621) |
 | Grid Sim | 159 | 693 |
 
-The range is for heating in offices and shops, which the CCC doesn't publish. `services_estimate()` gives 19, 42 and 45 TWh three ways; 20, 30 and 45 are used.
+The two middle figures keep the CCC's own seasonal pattern, or use the trial's. The range in brackets adds heating in offices and shops, which the CCC doesn't
+publish. `services_estimate()` gives 19, 42 and 45 TWh three ways; 20, 30 and 45 are used.
+
+**Corrected on 26 December 2026.** The first version used temperature alone, so it counted some of winter's extra demand as a response to cold: 2.1 and 1.3 GW a
+degree for the CCC, 3.6 and 3.8 for Grid Sim, 3.6 for the trial, and 52 and 503 hours short. The conclusion is the same and a little stronger.
 
 ### 4. When in the day doesn't change the answer much
 The trial's half-hourly data shows which hours take the extra electricity, so the CCC's heating can be given that shape. Each day's total stays the same.
+
+**These figures still use finding 3's first version, with temperature alone.** Compare them with each other, not with the table above. Redo them before
+quoting any on the page.
 
 - On cold days the extra is fairly flat: each hour is 0.80 to 1.26 times the average hour, highest at 08:00 (UTC). 18:00 is 1.06.
 - The 1987 peak rises to 169 to 180 GW with the trial's shape on the extra heating, and to 171 to 184 with its shape on the whole response to cold
@@ -88,10 +111,15 @@ demand 442.6; storage topped up 265.0; cables, plant and storage all near the CC
 ## How far to trust it
 - **Grid Sim end: exact.** `model.py` gives its published 312.3625 and 264.95 hours, and the reviewer matched it to the real engine on 24 random settings.
 - **CCC end: a partial match.** For 2010 ours has 6 hours short against its 10, only 4 of them the same, and 78 GWh against 90. Its model plans ahead and ours doesn't.
-- **Three weather years,** two of them the worst on record in Grid Sim. Shares may differ in ordinary years.
+- **Three published weather years,** all worse than usual: Grid Sim's median year in 1985-2020 is about 245 hours short. The other 33 rest on our estimate.
+- **The estimate, tested by predicting each published year from the other two:** demand on days below 3C is right to 0.1 GW on average (1.4 GW on a typical
+  day), wind has an hourly correlation of 0.97, and each share is within about 1 point over the three years together. In a single year, some combinations are out by up to 99 hours.
+  It was changed twice after the first run, which had already passed: bank holidays were added, and Reading's regions replaced its UK wind series.
+- **Its flexible heating is left out.** Moving the CCC's highest daily amount every day helped too much in the tests, so that is only a check.
+- **Past weather, not a forecast.** The temperatures are as recorded, with no allowance for a warmer 2050.
 - **CCC limits are read off its results** as the highest values used. Its published flexible heating is a fixed schedule here, so it can't adapt when other steps change.
 - **Heat pump trial:** volunteers' homes, today's insulation, one long cold spell. Its temperatures are daily averages at local weather stations: if they differ from the UK average by
-  1C, the 3.6 GW becomes 3.2 to 4.0. Any CCC response to temperature that isn't heating is replaced too (in the within-day test, only in the
+  1C, the first version's 3.6 GW becomes 3.2 to 4.0. Any CCC response to temperature that isn't heating is replaced too (in the within-day test, only in the
   "whole response" case).
 - **Wind:** the Reading series tracks recorded output well (0.96 by hour, 2018-2020) but understated the longest deep lull, 88 hours against 118.
 
@@ -99,7 +127,7 @@ demand 442.6; storage topped up 265.0; cables, plant and storage all near the CC
 Done in a fresh chat on commit 7c6ee26. All main results reproduced. Fixed since: the CCC's flexible heating is now its published schedule, not an assumed
 rule (this was the main error); the CCC check compares which hours, not just how many; the one-change table is calculated in code; shares have a range; offices
 and shops are treated like homes and their range has a source; the 1987 clock; one method for the temperature response. The CCC dataset figures, which the
-review couldn't check, are now read from its file. The within-day test came after this review.
+review couldn't check, are now read from its file. The within-day test, the 36-year comparison and the time of year in finding 3 came after this review.
 **A second review is needed on the finished page, before merging.**
 
 ## Conditions on the Reading weather data (dataset 321)
@@ -113,16 +141,18 @@ review couldn't check, are now read from its file. The within-day test came afte
 | 5 | UK or Great Britain | Settled. Both studies use UK figures |
 
 ## What's next
-1. **Go beyond three weather years.** Fit the CCC's demand to temperature and extend it to 1985-2020, to see whether the shares hold.
-2. **Write the page:** same weather, different answers; the staircase (averages); the heat pump tests, by day and within the day; one real week,
-   16 to 24 December 2010.
-3. **Second review**, then send the findings to the CCC and Richard Lyon so either can correct a misreading, then publish.
+1. **Redo the within-day test (finding 4)** with the time of year allowed for, as in finding 3.
+2. **Write the page:** same weather, different answers; the staircase (averages), then 36 years; the heat pump tests, by day and within the day; one real
+   week, 16 to 24 December 2010.
+3. **Second review,** including the 36-year estimate, then send the findings to the CCC and Richard Lyon so either can correct a misreading, then publish.
 
 **Branch:** `grid-2050`. Before the first render, merge `master` in after the wind shortfall page is published on 29 December 2026.
 Don't run `quarto render` on this branch before then.
 
 ## Traps already found
 - The CCC's hours are on Central European clock time, with today's summer-time dates even in 1987, and leap years drop 31 December. Its workbook doesn't say so.
+- The CCC's demand includes flexible car charging its model has already placed, mostly in windy or sunny hours. Take it off before fitting demand to temperature.
+- Demand is higher in midwinter than in spring at the same temperature. Fit the time of year too, or cold gets the credit.
 - In the CCC's hourly file, `heat_flex` is a supply column. Positive means heating is being supplied from store.
 - The CCC's 692 TWh leaves out network losses. Its hourly results (767 TWh) include them. The plan's comparison of 692 with the simulator's 767 was wrong.
 - The Reading README swaps onshore and offshore for some files; the file names are right. Its solar values cover the hour before the label. The Fisher zone is
@@ -163,6 +193,8 @@ Data goes to `data/raw/grid_2050/` and `data/interim/grid_2050/`, both ignored b
 | `model.py`, `gridsim.py`, `staircase.py` | `staircase` | The dispatch model and the swaps between studies |
 | `heating.py` | `heating` | Cold-weather demand against measured heat pumps |
 | `within_day.py` | `within-day` | When in the day the heat pumps use it |
+| `more_years.py` | `more-years` | Tests of the estimate of the CCC's side in years it didn't publish |
+| `more_years.py` | `36-years` | The comparison over 1985-2020, and finding 3 allowing for time of year |
 
 ## Wording to get right
 - **"Hours short", not blackouts.** Any hour with some demand unmet counts.
