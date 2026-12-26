@@ -6,7 +6,7 @@ behind Run the Grid, finds demand unmet for about 312 hours a year with the same
 **Stage, 26 December 2026:** the method is built, independently reviewed and corrected. A second review, of the drafted page and
 everything added since, was done the same day: see below. The page is corrected but not yet rendered: `projects/grid-2050/index.qmd`. See "What's next".
 
-**In one sentence:** the two studies disagree less about the power stations than about how much electricity Britain needs on a freezing evening, and how
+**In one sentence:** the two studies disagree less about the power stations than about how much electricity Britain needs on a freezing day, and how
 much help it can get from Europe.
 
 ## Findings so far
@@ -69,8 +69,11 @@ Keep the CCC's own electricity for heating homes (140.1 TWh in 2050) and spread 
   off in the coldest weather.
 - Demand then rises by 2.5 GW a degree at 3 to 12C (2.3 to 2.7) and 3.6 GW at -5 to 3C (3.4 to 3.9). Grid Sim has 2.6 and 3.6; the CCC 1.0 and 1.1.
 - The 1987 peak is 169 to 183 GW with the trial's shape within the day. Compare that with Grid Sim's 198 after flexible demand, not its 231 before: it is between the
-  studies and nearer to Grid Sim than to the CCC's 138.
-- **It's a harsh test of the CCC's plan,** which sized its backup for its own demand. With its other assumptions, 10 GW more backup cuts 69 to 75 hours to 15 to 16, and 20 GW to 6.
+  studies and nearer to Grid Sim than to the CCC's 141 (after its flexible heating) in 17 of 18 versions.
+- **It's a harsh test of the CCC's plan,** which sized its backup for its own demand. With its other assumptions, 20 GW more backup cuts 69 to 75 hours to 6, and getting
+  back to the 2 hours of its own demand takes about 26 GW (23 to 31 over the range for offices and shops). The plan has 38 GW.
+- **The CCC says it itself:** section 7.5 of its report gives a further 21 GW by 2050 to meet a higher standard, judged against its most adverse weather year. That is for its
+  own demand, so don't add it to our 26.
 - Keeping a quarter to a half of the CCC's own response to cold as well gives 106 to 139 hours, so replacing all of it isn't harsh.
 - Which study the result is nearer to depends on the other assumptions: slightly nearer to the CCC with its own, nearer to Grid Sim with Grid Sim's.
 
@@ -165,7 +168,10 @@ Done in a fresh chat on commit 6fefa9d. The main result held up in its own separ
 - Lyon's figures are said not to be comparable. Even his most generous case leaves more demand unmet than the website version
 
 Not taken up: crediting the CCC with a 30-day wind drought test. Carbon Brief describes that for its earlier work on 2035, and it isn't confirmed for 2050.
-**Still to check after rendering:** the changed parts, layout, phone width and accessibility.
+
+A recheck of commit 0fc8025 the same day found two errors, both fixed: 20 GW of backup was said to cover the trial homes' extra demand (it takes about 26), and the CCC's
+own 21 GW was missing. The daily amounts are 69% of the demand step on average, 46 to 78% at the two ends.
+**Still to check after rendering:** layout, phone width and accessibility.
 
 ## Conditions on the Reading weather data (dataset 321)
 
@@ -180,7 +186,7 @@ Not taken up: crediting the CCC with a 30-day wind drought test. Carbon Brief de
 ## What's next
 The analysis is finished.
 
-1. **Recheck the changed parts,** then render the page once `master` is merged in, and check its layout.
+1. **Render the page** once `master` is merged in, and check its layout.
 2. **Send the findings** to the CCC and Richard Lyon so either can correct a misreading, then publish.
 
 **Branch:** `grid-2050`. Before the first render, merge `master` in after the wind shortfall page is published on 29 December 2026.

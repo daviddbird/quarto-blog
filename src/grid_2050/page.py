@@ -11,6 +11,8 @@ Outputs, in data/interim/grid_2050/
 The notebooks explain the method. This only gathers the results.
 """
 import json
+from itertools import combinations
+from math import factorial
 
 import numpy as np
 import pandas as pd
@@ -126,12 +128,13 @@ def main():
     within.index = [" | ".join(k) for k in within.index]
     out.update(slopes=slopes(lines), finding_3=my.finding_3(data, gs, w, trial), within_day=within,
                homes=int(trial["home"].nunique()), gs_peak_1987=data[1987]["gs_demand"].max(),
-               gs_peak_1987_after=st.after_flexibility(data[1987], gs)["Grid Sim"].max(), ccc_peak_1987=data[1987]["ccc_demand"].max(),
+               gs_peak_1987_after=st.after_flexibility(data[1987], gs)["Grid Sim"].max(),
+               ccc_peak_1987=st.after_flexibility(data[1987], gs)["CCC"].max(),
                imports={"ccc": st.CCC_IMPORTS, "grid_sim": gs.imports},
                ccc_backup_twh={y: x["backup"] for y, x in backup_ccc().items()})
     out["heating_scaled"] = heating_scaled(data, gs, w, trial)
     out["extra_backup"], out["cold_kept"] = extra_backup(data, gs, w, trial), cold_kept(data, gs, w, trial)
-    out["daily_amounts"] = daily_amounts(data, gs)
+    out["backup_needed"], out["daily_amounts"] = backup_needed(data, gs, w, trial), daily_amounts(data, gs)
     print("Europe...")
     e = europe.load()
     out["europe"], out["europe_count"] = europe.compare(e, europe.short_hours(gs))
@@ -164,7 +167,29 @@ def extra_backup(data, gs, w, trial):
     its highest; both ways of handling the season are given.
     """
     made = [my.retime_with_season(data, w, trial, swap_season=swap)[0] for swap in (False, True)]
-    return {str(gw): [average_short(x, gs, backup=st.CCC_BACKUP + gw) for x in made] for gw in (0, 10, 20)}
+    out = {str(gw): [average_short(x, gs, backup=st.CCC_BACKUP + gw) for x in made] for gw in (0, 20)}
+    out["2010, 20"] = [average_short({2010: x[2010]}, gs, backup=st.CCC_BACKUP + 20) for x in made]
+    return out
+
+
+def backup_needed(data, gs, w, trial):
+    """Extra backup, GW, that brings the trial homes' pattern back to the hours short of the CCC's own demand in this model.
+
+    The extra is output that never breaks down. One pair for each figure for offices and shops, by how season is handled.
+    """
+    target, out = average_short(data, gs), {}
+    for size, services in ht.SERVICES_TWH.items():
+        out[size] = []
+        for swap in (False, True):
+            x, low, high = my.retime_with_season(data, w, trial, services, swap)[0], 0.0, 60.0
+            for _ in range(10):
+                mid = (low + high) / 2
+                if average_short(x, gs, backup=st.CCC_BACKUP + mid) > target + 1e-6:
+                    low = mid
+                else:
+                    high = mid
+            out[size].append(high)
+    return {"target": target, "gw": out}
 
 
 def cold_kept(data, gs, w, trial):
@@ -181,18 +206,24 @@ def cold_kept(data, gs, w, trial):
 def daily_amounts(data, gs):
     """How much of the demand step comes from how much is used each day, in %, rather than when in the day.
 
-    Gives the CCC's demand Grid Sim's average for each day and keeps the CCC's pattern within it.
+    Gives the CCC's demand Grid Sim's average for each day and keeps the CCC's pattern within it. "average" weights the
+    settings of the other four steps as staircase.contributions() does; "range" is with all four the CCC's, then Grid Sim's.
     """
-    made = {}
+    made, others = {}, [s for s in st.STEPS if s != "demand"]
     for y, x in data.items():
         after, day = st.after_flexibility(x, gs), np.arange(len(x)) // 24
         gap = after["Grid Sim"].groupby(day).transform("mean").values - after["CCC"].groupby(day).transform("mean").values
         made[y] = x.assign(ccc_demand=x["ccc_demand"].values + gap)
-    out = {}
-    for name, others in (("CCC", []), ("Grid Sim", ["imports", "wind", "storage", "plant"])):
-        low, high = average_short(data, gs, others), average_short(data, gs, [*others, "demand"])
-        out[name] = 100 * (average_short(made, gs, others) - low) / (high - low)
-    return out
+    part, whole, ends = 0.0, 0.0, []
+    for n in range(len(others) + 1):
+        for k in combinations(others, n):
+            low = average_short(data, gs, k)
+            a, b = average_short(made, gs, k) - low, average_short(data, gs, [*k, "demand"]) - low
+            weight = factorial(n) * factorial(len(others) - n) / factorial(len(others) + 1)
+            part, whole = part + weight * a, whole + weight * b
+            if n in (0, len(others)):
+                ends.append(100 * a / b)
+    return {"average": 100 * part / whole, "range": ends}
 
 
 def ccc_short(e):

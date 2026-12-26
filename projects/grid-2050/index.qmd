@@ -78,10 +78,13 @@ shaped = wd[~wd.index.str.startswith("first version") & wd.index.str.contains("s
 heat_peak = shaped["1987 peak, GW"].astype(float)
 gs_peak, gs_peak_after, ccc_peak = N["gs_peak_1987"], N["gs_peak_1987_after"], N["ccc_peak_1987"]
 assert ccc_peak < heat_peak.min() and heat_peak.max() < gs_peak_after < gs_peak
-assert heat_peak.min() > (ccc_peak + gs_peak_after) / 2           # nearer to Grid Sim's peak, like for like
+closer = (heat_peak > (ccc_peak + gs_peak_after) / 2).sum()        # nearer to Grid Sim's peak, like for like
+assert closer == len(heat_peak) - 1                                # "nearly every version"
 
-HS, XB = N["heating_scaled"], N["extra_backup"]
-assert max(XB["20"]) < 0.1 * min(XB["0"]) and 0.45 < 20 / 38.28 < 0.55      # 20 GW covers it, and is "half as much again"
+HS, XB, BN = N["heating_scaled"], N["extra_backup"], N["backup_needed"]
+ND = sum(BN["gw"]["middle"]) / 2
+assert all(abs(3 * a - b) < 0.01 for a, b in zip(XB["20"], XB["2010, 20"]))     # all in 2010 weather
+assert f"{BN['target']:.0f}" == f"{f3.loc['CCC', CC]:.0f}" and span(BN["gw"]["middle"]) == f"{ND:.0f}"      # one figure will do
 DAY = week.loc["2010-12-21"].mean()
 gs_short, ccc_short = int((week.gs_unmet > 1e-6).sum()), int((week.ccc_unmet > 0).sum())
 EU = pd.DataFrame(N["europe"]).T
@@ -110,7 +113,7 @@ Both are models, so the answer depends on what each one assumes. This page doesn
 print(f"""
 - **Same power stations, opposite answers.** Across {NY} years of real weather, Grid Sim's version of 2050 falls short for about {high:.0f} hours a year. Put the CCC's assumptions into my model instead, and it's about {low:.0f} ({VE}, depending on the method). That second figure is mostly my estimate, because the CCC published only three weather years.
 - **The biggest disagreement is about people, not power stations.** How much electricity we'll need, and when, explains {A['demand']:.0f}% of the gap. Help from Europe explains another {A['imports']:.0f}%.
-- **Heat pumps in trial homes came out closer to Grid Sim.** They suggest that demand rises about as fast as Grid Sim assumes on the coldest days, and that its peak lands between the two studies. If the CCC's other assumptions hold, covering that extra demand would take about 20 gigawatts (GW) more backup power, or half as much again as its plan has.
+- **Trial homes' demand came out closer to Grid Sim's.** Heat pumps in real homes suggest that demand rises about as fast as Grid Sim assumes on the coldest days, and that its peak lands between the two studies. To cope with that as well as it does with its own demand, the CCC's plan would need about {ND:.0f} gigawatts (GW) more backup power, if its other assumptions hold.
 - **Some of our neighbours are often cold and still when we are.** That was true of the Netherlands, Belgium and Germany for nearly half of Grid Sim's hours short, against about a tenth of a normal winter.
 - **A single week shows it.** In the weather of 21 December 2010, both studies have about {DAY.gs_supply:.0f} GW of wind and solar power. Grid Sim needs about {DAY.gs_demand - DAY.ccc_demand:.0f} GW more electricity.
 """)
@@ -186,7 +189,7 @@ The other three matter less. Even in the same weather, the studies expect differ
 **This isn't only about terrible winters.** Even a mild year has a few cold, still days, and that's when most of its hours short fall. In the 12 mildest years as a group, demand was still the biggest reason ({mild['demand']:.0f}%), with Europe a little closer behind ({mild['imports']:.0f}%). However I built the stand-in, demand came out at {span(versions.demand, '%')} and Europe at {span(versions.imports, '%')}.""")
 ```
 
-## Heat pumps in trial homes came out closer to Grid Sim
+## Trial homes' demand came out closer to Grid Sim's
 
 If the argument is about cold days, there's evidence to turn to. Between 2020 and 2023, a government-funded trial measured heat pumps in hundreds of real homes.
 
@@ -221,11 +224,13 @@ assert span(HS["1.0"]) == span(mid[CC])                      # the same test, un
 assert abs(c.trial_middle - c.grid_sim) < 0.3 and c.ccc < 0.4 * c.trial_middle
 print(f"""**Demand rises about as fast as Grid Sim assumes.** On the coldest days, each extra degree of cold adds about {span([c.trial_middle, c.grid_sim], ' GW', 1)}, both with the trial homes' pattern and in Grid Sim. In the CCC's results it adds {c.ccc:.1f} GW.
 
-**The peak lands in between, but nearer to Grid Sim's.** On the coldest day of these 36 years, in January 1987, the trial homes' pattern gives a peak of {span(heat_peak, ' GW')}. Grid Sim's is {gs_peak_after:.0f} GW once some demand has been moved to quieter hours ({gs_peak:.0f} GW before). The CCC's highest that year is {ccc_peak:.0f} GW.
+**The peak lands in between, and in nearly every version nearer to Grid Sim's.** On the coldest day of these 36 years, in January 1987, the trial homes' pattern gives a peak of {span(heat_peak, ' GW')}. Grid Sim's is {gs_peak_after:.0f} GW once some demand has been moved to quieter hours ({gs_peak:.0f} GW before). The CCC's highest that year is {ccc_peak:.0f} GW.
 
 That matters a lot. Give the CCC's system the pattern measured in the trial homes, change nothing else, and in my model its hours short in the three published years go from an average of {f3.loc['CCC', CC]:.0f} a year to about {span(mid[CC])}. If homes needed 10% less electricity for heating than the CCC expects, that would fall to {span(HS['0.9'])}. If they needed 10% more, it would rise to {span(HS['1.1'])}.
 
-**But that's a harsh test, because the CCC sized its backup power stations for its own demand.** Its plan has 38 GW of them. With 10 GW more, the {span(mid[CC])} hours fall to about {span(XB['10'])}. With 20 GW more, or about half as much again, they fall to about {span(XB['20'])}. That's with the CCC's other assumptions, including its help from Europe. I haven't worked out what it would cost.
+**But that's a harsh test, because the CCC sized its backup power stations for its own demand.** Its plan has 38 GW of them. With 20 GW more, the {span(mid[CC])} hours fall to about {span(XB['20'])}, all of them in 2010 weather. Getting back to {BN['target']:.0f} takes about {ND:.0f} GW, or {span([v for x in BN['gw'].values() for v in x])} depending on how much heating offices and shops need. That assumes that the extra power never breaks down, and that the CCC's other assumptions hold, including its help from Europe. I haven't worked out what it would cost.
+
+The CCC has raised the need for more capacity itself. It says that [a higher standard of reliability](https://www.theccc.org.uk/publication/the-seventh-carbon-budget/), judged against the most adverse weather year in its data, would need a further 21 GW by 2050 if it all came from supply. It leaves that choice to the government. Its figure is for its own demand and mine is for the trial homes', so the two shouldn't be added together.
 
 The time of day makes little difference to the hours short. The trial homes' extra use peaked in the early morning, not at teatime.""")
 ```
@@ -275,7 +280,7 @@ assert v[["Norway", "Ireland", "France"]].max() < 30 and list(NB.index[3:4]) == 
 
 ```{python}
 #| output: asis
-print(f"""December 2010 was the UK's coldest in more than 100 years, [according to the Met Office](https://www.ncdc.noaa.gov/sotc/global/201012). Here is what each study says would happen if the week before Christmas came again in 2050.""")
+print(f"""December 2010 was the UK's coldest in more than 100 years, according to Met Office figures [quoted by NOAA](https://www.ncdc.noaa.gov/sotc/global/201012), the US weather agency. Here is what each study says would happen if the week before Christmas came again in 2050.""")
 ```
 
 ```{python}
@@ -346,7 +351,7 @@ print(f"""
 
 It would be easy to read these studies as a row about wind farms. They use the same wind farms. What they disagree about most is **us**: how much electricity we'll want, and when, with much of it for heat.
 
-That's good news in one way, because it can be measured. Every winter, more homes with heat pumps go through more cold days. The trial homes suggest that those days will be harder than the CCC's results show, and that the plan would need more backup to match. The second question is harder, because it isn't only ours to answer: **when Britain is cold and still, will our neighbours have power to spare?**
+That's good news in one way, because it can be measured. Every winter, more homes with heat pumps go through more cold days. The trial homes suggest that those days will be harder than the CCC's results show, and that the plan would need more backup, or more flexible demand, to match. The second question is harder, because it isn't only ours to answer: **when Britain is cold and still, will our neighbours have power to spare?**
 
 ## Methods and sources
 
@@ -376,7 +381,7 @@ I built a small model that runs hour by hour: wind, solar and always-on plants f
 ```{python}
 #| output: asis
 da = N["daily_amounts"]
-print(f"""How much each one adds depends on the order you change them in, because they work together. So each bar is the average over all 120 possible orders. The CCC's limits, such as the most that cables deliver, are read off its hourly results. The demand step covers how much is used each day, when in the day, and how much of it can move. In the three published years, the daily amounts alone account for {span(da.values(), '%')} of it.
+print(f"""How much each one adds depends on the order you change them in, because they work together. So each bar is the average over all 120 possible orders. The CCC's limits, such as the most that cables deliver, are read off its hourly results. The demand step covers how much is used each day, when in the day, and how much of it can move. In the three published years, the daily amounts alone account for {da['average']:.0f}% of it on average ({span(da['range'], '%')}, depending on the other assumptions).
 
 The CCC's model plans ahead. That can't be copied exactly, so my nearest match lets storage be filled by power stations with capacity to spare.""")
 ```
