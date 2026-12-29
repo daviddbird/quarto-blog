@@ -9,3 +9,4 @@ pyxlsb
 requests
 odfpy   # reads .ods tables (classroom-to-career)
 openpyxl   # reads .xlsx tables (classroom-to-career)
+h5py   # reads netCDF-4 weather files (grid-2050)

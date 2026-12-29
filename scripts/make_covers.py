@@ -405,6 +405,39 @@ def wind_shortfall() -> str:
     return svg("\n".join(parts), "Turbines standing still in a strong wind, each with an amber disc")
 
 
+def grid_2050() -> str:
+    """One pylon between two rows of the same houses on a snowy night: fully lit on one side, a few windows dark on the other."""
+    ground, cx = 560, W / 2
+    parts = [f'<rect x="0" y="{ground}" width="{W}" height="{H - ground}" fill="{PALE}"/>']
+
+    def house(x, w, h, wall, windows):
+        top, roof = ground - h, 0.55 * w
+        out = [f'<rect x="{x}" y="{top}" width="{w}" height="{h}" fill="{wall}"/>',
+               f'<path d="M{x - 14} {top} L{x + w / 2} {top - roof:.0f} L{x + w + 14} {top} Z" fill="{wall}"/>']
+        size = w * 0.24
+        for n, (i, j) in enumerate([(0.18, 0.16), (0.58, 0.16), (0.18, 0.56), (0.58, 0.56)]):
+            window = windows[n]
+            out.append(f'<rect x="{x + i * w:.0f}" y="{top + j * h:.0f}" width="{size:.0f}" height="{size:.0f}" fill="{window}"/>')
+        return out
+    sizes = [(60, 110, 130), (195, 125, 165), (345, 105, 120)]              # distance from the edge, width, height
+    for k, (x, w, h) in enumerate(sizes):
+        parts += house(x, w, h, BLUE, [AMBER] * 4)
+        parts += house(W - x - w, w, h, BLUE, [INK if n == (2, 1, 3)[k] else AMBER for n in range(4)])
+    arms = [(190, 78), (265, 112), (340, 78)]
+    for y, reach in arms:                                                   # the same wires run to both sides
+        for side in (-1, 1):
+            x0, x1 = cx + side * reach, cx + side * (cx + 20)
+            parts.append(f'<path d="M{x0:.0f} {y + 16} Q{(x0 + x1) / 2:.0f} {y + 92} {x1:.0f} {y - 14}" fill="none" stroke="{LIGHT}" stroke-width="5"/>')
+    leg = f'fill="none" stroke="{INK}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"'
+    parts.append(f'<path d="M{cx - 74} {ground} L{cx - 20} 190 L{cx} 120 L{cx + 20} 190 L{cx + 74} {ground}" {leg}/>')
+    parts.append(f'<path d="M{cx - 60} 480 L{cx + 40} 340 M{cx + 60} 480 L{cx - 40} 340 M{cx - 40} 340 L{cx + 28} 225 M{cx + 40} 340 L{cx - 28} 225" '
+                 f'fill="none" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>')
+    for y, reach in arms:
+        parts.append(f'<path d="M{cx - reach} {y} L{cx + reach} {y}" {leg}/>')
+        parts += [circle(cx + side * reach, y + 14, 8, INK) for side in (-1, 1)]
+    return svg("\n".join(parts), "One pylon between two identical rows of houses, with every window lit on one side and a few dark on the other")
+
+
 COVERS = {
     "plastic-exports": plastic_exports,
     "waste-operators": waste_operators,
@@ -418,6 +451,7 @@ COVERS = {
     "classroom-to-career": classroom_to_career,
     "christmas-dinner": christmas_dinner,
     "wind-shortfall": wind_shortfall,
+    "grid-2050": grid_2050,
 }
 
 if __name__ == "__main__":
