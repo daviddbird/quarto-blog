@@ -1,7 +1,7 @@
 ---
 title: "Britain's 2050 grid: why do two studies disagree?"
 description: "One study says the electricity system planned for 2050 copes with bad winters. Another says it would fall short for hundreds of hours a year. Most of the gap comes from two questions: how much power we'll need, and when; and how much help Europe could send."
-date: "2026-12-30"
+date: "2027-01-19"
 image: cover.svg
 open-graph:
   image: cover.png
@@ -164,7 +164,7 @@ I rebuilt both studies in one simple model, then swapped their assumptions one a
 
 ```{python}
 #| label: fig-steps
-#| fig-cap: "What accounts for the gap between the two studies, in hours short a year, 1985 to 2020 weather. Each bar is averaged over every order in which the assumptions can be swapped. For 33 of the 36 years, the CCC's side is an estimate."
+#| fig-cap: "What accounts for the gap between the two studies, in hours short a year, 1985 to 2020 weather, with the share of the gap in brackets. Each bar is averaged over every order in which the assumptions can be swapped. For 33 of the 36 years, the CCC's side is an estimate."
 hrs = N["steps_hours"]
 assert abs(sum(hrs.values()) - (high - low)) < 0.5
 lab = {"demand": "How much power<br>people need", "imports": "Help from<br>Europe", "wind": "Wind and<br>solar output", "storage": "How storage<br>is used", "plant": "Power station<br>breakdowns"}
@@ -172,7 +172,7 @@ fig = go.Figure(go.Bar(y=[lab[s] for s in order], x=[hrs[s] for s in order], ori
                        text=[f"{hrs[s]:.0f} ({A[s]:.0f}%)" for s in order], textposition="outside", textfont=dict(color=INK, size=13), cliponaxis=False,
                        hovertemplate="%{x:.0f} hours a year<extra></extra>"))
 fig.update_yaxes(autorange="reversed", tickfont=dict(color=INK, size=13))
-fig.update_xaxes(range=[0, 1.55 * hrs["demand"]], title="Hours a year (share of the gap)", tickvals=[0, 50, 100, 150])
+fig.update_xaxes(range=[0, 1.55 * hrs["demand"]], title="Hours short a year", tickvals=[0, 50, 100, 150])
 fig.update_layout(height=360, margin=dict(t=10, l=120, r=10, b=50), showlegend=False)
 ALT["fig-steps"] = "Horizontal bar chart. " + "; ".join(f"{STEPS[s]}: {hrs[s]:.0f} hours, {A[s]:.0f}%" for s in order) + "."
 fig.show(config={"displayModeBar": False})
@@ -294,7 +294,7 @@ for col, name, line in (("gs_demand", "Demand, Grid Sim", dict(color=BLUE, width
 for col, y, colour, name in (("gs_unmet", -9, BLUE, "Hours short, Grid Sim"), ("ccc_unmet", -19, "#b87a1c", "Hours short, CCC")):
     on = week.index[week[col] > 1e-6]
     fig.add_scatter(x=on, y=[y] * len(on), name=name, mode="markers", marker=dict(symbol="square", size=5, color=colour), hovertemplate="%{x|%-d %b %H:%M}")
-fig.update_yaxes(ticksuffix=" GW", range=[-26, 185], tickvals=[0, 50, 100, 150])
+fig.update_yaxes(title="GW", range=[-26, 185], tickvals=[0, 50, 100, 150])
 fig.update_xaxes(tickformat="%-d Dec", dtick=2 * 86400000, tick0="2010-12-16", tickangle=0)
 fig.update_layout(height=480, legend=dict(orientation="h", y=-0.12), margin=dict(t=20, l=65, r=10, b=50), hovermode="closest")
 ALT["fig-week"] = (f"Line chart of nine days. Wind and solar fall from over 100 gigawatts on 16 December to under 20 on 21 December in both studies. Demand in Grid Sim "
@@ -490,8 +490,17 @@ details.chart-data[open] table {{ display: block; max-height: 24rem; overflow: a
       if (el) {{ el.setAttribute("role", "img"); el.setAttribute("aria-label", alt[id]); }}
     }}
   }}
+  function scrollers() {{                                // wide tables scroll on a phone: let the keyboard reach them
+    for (const el of document.querySelectorAll("main .cell-output-display")) {{
+      if (el.querySelector("table") && el.scrollWidth > el.clientWidth + 1) {{
+        el.tabIndex = 0; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Table, scrolls sideways");
+      }}
+    }}
+  }}
   describe();
   window.addEventListener("load", describe);
+  window.addEventListener("load", scrollers);
+  window.addEventListener("resize", scrollers);
 }})();
 </script>"""))
 ```

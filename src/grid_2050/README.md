@@ -4,7 +4,7 @@
 behind Run the Grid, finds demand unmet for about 312 hours a year with the same fleet. Which assumptions account for the gap?
 
 **Stage, 26 December 2026:** the method is built, independently reviewed and corrected. A second review, of the drafted page and
-everything added since, was done the same day: see below. The page is corrected but not yet rendered: `projects/grid-2050/index.qmd`. See "What's next".
+everything added since, was done the same day: see below. The page is rendered on this branch, for a Netlify preview: `projects/grid-2050/index.qmd`. See "What's next".
 
 **In one sentence:** the two studies disagree less about the power stations than about how much electricity Britain needs on a freezing day, and how
 much help it can get from Europe.
@@ -171,7 +171,7 @@ Not taken up: crediting the CCC with a 30-day wind drought test. Carbon Brief de
 
 A recheck of commit 0fc8025 the same day found two errors, both fixed: 20 GW of backup was said to cover the trial homes' extra demand (it takes about 26), and the CCC's
 own 21 GW was missing. The daily amounts are 69% of the demand step on average, 46 to 78% at the two ends.
-**Still to check after rendering:** layout, phone width and accessibility.
+Layout, phone width and accessibility were checked on the rendered page on 29 December 2026 and fixed. The two problems left are in the site's search box, on every page.
 
 ## Conditions on the Reading weather data (dataset 321)
 
@@ -184,13 +184,13 @@ own 21 GW was missing. The daily amounts are 69% of the demand step on average, 
 | 5 | UK or Great Britain | Settled. Both studies use UK figures |
 
 ## What's next
-The analysis is finished.
+The analysis is finished, and `master` has been merged in since the wind shortfall page was published on 29 December 2026.
 
-1. **Render the page** once `master` is merged in, and check its layout.
-2. **Send the findings** to the CCC and Richard Lyon so either can correct a misreading, then publish.
+1. **Open the pull request** for a Netlify preview, but don't merge it.
+2. **Send the emails** to the CCC and Richard Lyon with the preview link, about 5 January 2027, asking for corrections by 15 January.
+3. **Publish on 19 January 2027** by merging the pull request. If that date moves, change `date` in the page and render again.
 
-**Branch:** `grid-2050`. Before the first render, merge `master` in after the wind shortfall page is published on 29 December 2026.
-Don't run `quarto render` on this branch before then.
+**Branch:** `grid-2050`.
 
 ## Traps already found
 - The CCC's hours are on Central European clock time, with today's summer-time dates even in 1987, and leap years drop 31 December. Its workbook doesn't say so.

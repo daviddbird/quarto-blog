@@ -1,7 +1,8 @@
 [
   {
-    "listing": "/projects/index.html",
+    "listing": "/index.html",
     "items": [
+      "/projects/grid-2050/index.html",
       "/projects/wind-shortfall/index.html",
       "/projects/christmas-dinner/index.html",
       "/projects/classroom-to-career/index.html",
@@ -17,8 +18,9 @@
     ]
   },
   {
-    "listing": "/index.html",
+    "listing": "/projects/index.html",
     "items": [
+      "/projects/grid-2050/index.html",
       "/projects/wind-shortfall/index.html",
       "/projects/christmas-dinner/index.html",
       "/projects/classroom-to-career/index.html",
